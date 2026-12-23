@@ -74,7 +74,7 @@ PDF → text → mask personal data → user checks masked text → Claude extra
 ## Training a small local model (experiment)
 
 1. Test set and practice-lease generator: **done**.
-2. Score untrained Bielik 4.5B and today's Bielik 11B on the development set.
+2. Score untrained Bielik 4.5B and today's Bielik 11B on the development set: **done**, 13 and 4 of 24. See the README.
 3. Train a small add-on (LoRA) for Bielik 4.5B with MLX on the Mac.
 4. Score all three once on the locked set. If training doesn't help, say so and keep the 11B.
 

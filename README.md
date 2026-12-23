@@ -94,6 +94,25 @@ uv run python training/generate.py                      # writes training/data/
 - **Every practice label is proven.** All 1,000 pass the same quote and number checks as a real AI answer.
 - **What this can't show.** One author wrote the test leases, the practice phrases and the rules, so scores will look better than on real leases. Only the two templates come from outside.
 
+### Starting scores, before any training
+
+2026-12-23, one run each on the 24 development leases, on an Apple M4 with 16 GB.
+
+| | Bielik 4.5B v3.0 (8-bit, 5.1 GB) | Bielik 11B v3.2 (6.7 GB) |
+|---|---|---|
+| Every finding right, nothing extra | **13 of 24** | 4 of 24 |
+| Both main findings right, ignoring extras | 14 of 24 | 15 of 24 |
+| Planted problems called fine | **1 of 19** | 0 of 19 |
+| Planted problems "could not determine" | 7 of 19 | 7 of 19 |
+| False alarms | 1 | 17 |
+| Quotes not in the lease (all rejected) | 2 | 0 |
+| Typical time per lease | about 27 seconds | about 34 seconds |
+
+- **The 11B's low score is mostly one habit.** In 16 leases it reported a vague deduction clause that wasn't there, usually with a real but unrelated quote. On the two main findings the models are about equal.
+- **The 4.5B's most serious mistake:** it called "repainting the whole flat regardless of its condition" an ordinary deduction, so the app raised no warning.
+- **Both struggle with when the deadline starts.** They often answer "moving out" when the lease says something else or nothing. The code catches most of these, which is why they show as "could not determine".
+- **24 leases is a small sample,** and these scores are for development only. The locked set has not been used.
+
 ## How a contract moves through the code
 
 | Step | File |
