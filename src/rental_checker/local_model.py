@@ -22,6 +22,17 @@ URL = "http://127.0.0.1:11434/api/chat"  # fixed on purpose: "local" must always
 CONTEXT = 16_384  # tokens for the contract and the answer together
 
 
+def build_messages(text: str) -> list[dict]:
+    """What the model is shown. Training data uses this too, so practice looks exactly like real use."""
+    tag = f"umowa-{secrets.token_hex(4)}"
+    schema = json.dumps(ContractFacts.model_json_schema())
+    return [
+        {"role": "system", "content": f"{SYSTEM}\n\nAnswer with JSON that follows this schema:\n{schema}"},
+        {"role": "user", "content": f"<{tag}>\n{text}\n</{tag}>\n\nCopy out the monthly rent and everything "
+                                    "about the deposit from this lease."},
+    ]
+
+
 class LocalExtractor:
     kind = "local"
 
@@ -31,20 +42,14 @@ class LocalExtractor:
             raise ValueError(f"{self.model} runs in Ollama's cloud, not on this computer")
 
     def extract(self, text: str) -> ContractFacts:
-        schema = ContractFacts.model_json_schema()
-        tag = f"umowa-{secrets.token_hex(4)}"
         reply = self._ask({
             "model": self.model,
             "stream": False,
             "think": False,
-            "format": schema,
+            "format": ContractFacts.model_json_schema(),
             "truncate": False, "shift": False,  # fail if the contract is too long, never cut it silently
             "options": {"num_ctx": CONTEXT, "num_predict": 2_000, "temperature": 0, "seed": 1},
-            "messages": [
-                {"role": "system", "content": f"{SYSTEM}\n\nAnswer with JSON that follows this schema:\n{json.dumps(schema)}"},
-                {"role": "user", "content": f"<{tag}>\n{text}\n</{tag}>\n\nCopy out the monthly rent and everything "
-                                            "about the deposit from this lease."},
-            ],
+            "messages": build_messages(text),
         })
         if not reply.get("done") or reply.get("done_reason") != "stop" or reply.get("prompt_eval_count", 0) >= CONTEXT:
             log.warning("Local model stopped with %s", reply.get("done_reason"))

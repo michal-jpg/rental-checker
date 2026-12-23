@@ -3,7 +3,7 @@ from decimal import Decimal as D
 import pytest
 
 from conftest import make_facts
-from rental_checker.verify import amounts_in, quote_in_contract, verify
+from rental_checker.verify import amounts_in, deadlines_in, quote_in_contract, verify
 
 TEXT = """§ 3. Czynsz najmu wynosi 2 500,00 zł
 miesięcznie. § 4. Najemca wpłaci kaucję w wysokości 20 000,00 zł. Strony podpisały."""
@@ -60,7 +60,7 @@ def test_other_currency_is_not_read_as_zloty():
     ("kaucję w wysokości dwukrotności miesięcznego czynszu", 2),
     ("kaucję w wysokości sześciokrotności miesięcznego czynszu", 6),
     ("kaucję w wysokości 7-krotności miesięcznego czynszu", 7),
-    ("kaucję równą trzem miesięcznym czynszom", None),        # unsupported wording: unknown, not a guess
+    ("kaucję równą trzem miesięcznym czynszom", 3),
 ])
 def test_multiples_must_also_appear_in_the_quote(words, months):
     v = verify(make_facts(months=months or 3, deposit_quote=words, rent_status="not_found"), f"Najemca wpłaci {words}.")
@@ -107,3 +107,40 @@ def test_calculated_multiple_alone_is_not_accepted():
     quote = "Najemca wpłaci kaucję przy podpisaniu"
     v = verify(make_facts(months=2, deposit_quote=quote, rent_status="not_found"), f"{quote}.")
     assert v.deposit_months is None
+
+
+@pytest.mark.parametrize("text, deadline", [
+    ("sześć tygodni po opuszczeniu lokalu", (6, "weeks")),
+    ("dwa miesiące od wydania lokalu", (2, "months")),
+    ("dwadzieścia jeden dni od wydania lokalu", (21, "days")),
+    ("zwrot kaucji: miesiąc, licząc od opróżnienia lokalu", (1, "months")),
+    ("miesiąc od opróżnienia lokalu", (1, "months")),
+    ("termin to 1 tydzień od wydania lokalu", (1, "weeks")),
+])
+def test_deadlines_in_basic_word_forms(text, deadline):
+    assert deadlines_in(text) == {(D(deadline[0]), deadline[1])}
+
+
+@pytest.mark.parametrize("text", ["czynsz za miesiąc z góry", "ostatni miesiąc najmu"])
+def test_a_month_that_is_not_a_deadline(text):
+    assert deadlines_in(text) == set()
+
+
+@pytest.mark.parametrize("quote, months", [
+    ("Kaucja jest równa dwóm miesięcznym czynszom", 2),
+    ("Kaucja stanowi równowartość trzech czynszów", 3),
+    ("Kaucja w wysokości 2 miesięcznych czynszów", 2),
+])
+def test_multiple_written_without_the_word_krotnosc(quote, months):
+    v = verify(make_facts(months=months, deposit_quote=quote, rent_status="not_found"), f"{quote}.")
+    assert v.deposit_months == D(months)
+
+
+@pytest.mark.parametrize("text, named", [
+    ("Wynajmujący nie pobiera kaucji.", False),
+    ("Kaucja nie jest pobierana.", False),
+    ("Najem odbywa się bez kaucji.", False),
+    ("Kaucja wynosi 2 000 zł. Za klucze nie pobiera się kaucji.", True),
+])
+def test_a_contract_that_says_there_is_no_deposit(text, named):
+    assert verify(make_facts(deposit_status="not_found", rent_status="not_found"), text).names_deposit is named

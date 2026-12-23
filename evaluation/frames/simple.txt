@@ -1,0 +1,14 @@
+Umowa wynajmu mieszkania
+
+Wynajmujący: Marta Wymyślona, tel. 501 222 333
+Najemca: Piotr Pozorny, tel. 502 333 444
+Mieszkanie: ul. Testowa 8/2, 80-100 Gdańsk, 38 m2, III piętro, z piwnicą
+
+Wynajmujemy mieszkanie na rok, od 1 września 2027 r. Klucze (2 komplety) przekazujemy pierwszego dnia najmu.
+
+Ustalenia finansowe:
+{clauses}
+
+Prąd i gaz Najemca opłaca sam, na podstawie własnych umów z dostawcami.
+W mieszkaniu nie palimy. Zwierzęta tylko za zgodą właścicielki.
+Na usunięcie awarii właścicielka ma 7 dni od zgłoszenia.

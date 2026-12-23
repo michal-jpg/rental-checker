@@ -71,6 +71,29 @@ Then open http://127.0.0.1:8765. Set `RENTAL_CHECKER_MODEL` to try another model
 - **What it can't show.** We wrote both the contracts and the rules, and used these cases to fix the code. The planned 60-contract test, with some kept aside, is the real measurement.
 - **Claude:** read one contract correctly for the first rule. Not yet tried on the second.
 
+## Test leases and practice leases
+
+A small local model could be trained for the reading step. No public set of labelled Polish leases turned up, so both parts are made here and kept strictly apart, like an exam and its practice questions.
+
+| | What | Used for |
+|---|---|---|
+| `evaluation/dev.json` | 24 short made-up leases | Finding and fixing mistakes |
+| `evaluation/locked.json` | 16 more, plus 2 real public templates (`python evaluation/public.py` downloads them) | The final score only |
+| `training/generate.py` | Writes 900 practice leases and 100 for watching progress | Training. **No model has been trained yet** |
+
+```bash
+uv run python evaluation/score.py --ai local            # development set
+uv run python evaluation/score.py --ai local --locked   # final test, logged each time
+uv run python training/generate.py                      # writes training/data/
+```
+
+- **Answers come first.** Each test lease had its expected findings written before any AI read it. A test feeds the perfect answers through the app and expects exactly those findings.
+- **That test found gaps in our own code.** Perfect answers failed on 5 of the 40 made-up leases, because the app didn't understand wordings such as "sześć tygodni". The fixes came before any model was scored. One of the five was a locked lease with the same cause as a development one.
+- **The locked set stays honest.** Its checksum is tested, every run is logged, and only totals are printed, so nobody tunes on its details.
+- **No leakage.** A test fails if any practice lease shares 7 words in a row with a test lease (numbers and dates count as equal).
+- **Every practice label is proven.** All 1,000 pass the same quote and number checks as a real AI answer.
+- **What this can't show.** One author wrote the test leases, the practice phrases and the rules, so scores will look better than on real leases. Only the two templates come from outside.
+
 ## How a contract moves through the code
 
 | Step | File |

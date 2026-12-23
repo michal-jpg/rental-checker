@@ -66,10 +66,17 @@ PDF → text → mask personal data → user checks masked text → Claude extra
 ## How we prove it works
 
 - **60 contracts:** about 25 with planted problems, 20 clean, 15 public templates. Expected findings are written before the first run.
-- **40 for development, 20 locked away** for one final test.
+- **40 for development, 20 locked away** for one final test. *Built so far (2026-12-23): 24 for development, 16 locked plus 2 public templates. More templates are still needed.*
 - **Measured:** problems missed, false alarms, wrong citations, quotes not in the contract (target: 0).
 - **Comparison:** the same contracts go to a general chatbot with one fixed prompt, scored the same way. If we don't beat it, the README says so.
 - **Known weakness:** we write both the contracts and the rules, so results will look better than in real life. The public templates reduce this but do not remove it.
+
+## Training a small local model (experiment)
+
+1. Test set and practice-lease generator: **done**.
+2. Score untrained Bielik 4.5B and today's Bielik 11B on the development set.
+3. Train a small add-on (LoRA) for Bielik 4.5B with MLX on the Mac.
+4. Score all three once on the locked set. If training doesn't help, say so and keep the 11B.
 
 ## Before any public launch
 

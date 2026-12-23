@@ -1,0 +1,19 @@
+UMOWA NAJMU MIESZKANIA NR 14/2027
+Strony:
+Wynajmujący: Zofia Teoretyczna, NIP 525-000-11-22, rachunek 12 1020 1111 0000 2222 3333 4444
+Najemca: Adam Hipotetyczny, dowód osobisty XYZ 654321, adam.hipotetyczny@example.org
+I. POSTANOWIENIA WSTĘPNE
+Przedmiotem najmu jest lokal nr 21 w budynku przy al. Przykładowej 100 w Poznaniu, składający się z salonu z aneksem, sypialni i łazienki, o łącznej powierzchni 47,5 m2, wyposażony zgodnie z listą w załączniku nr 1.
+II. CZAS OBOWIĄZYWANIA
+Umowa obowiązuje przez 24 miesiące, licząc od 15 maja 2027 r.
+III. PRAWA I OBOWIĄZKI
+Najemca nie może podnająć lokalu bez pisemnej zgody. Za każdy przypadek naruszenia tego zakazu zapłaci karę umowną 1 000 zł.
+Wynajmujący może obejrzeć lokal po zapowiedzi z wyprzedzeniem co najmniej 48 godzin.
+Zagubienie karty wstępu do garażu kosztuje 150 zł.
+IV. ROZLICZENIA
+{clauses}
+V. ZAKOŃCZENIE
+Każda ze stron może wypowiedzieć umowę w przypadkach wskazanych w załączniku nr 2, z zachowaniem trzymiesięcznego okresu wypowiedzenia.
+Po ustaniu najmu Najemca usuwa swoje rzeczy i przekazuje komplet kluczy.
+VI. INNE
+W sprawach nieuregulowanych stosuje się Kodeks cywilny. Zmiany wymagają formy pisemnej.

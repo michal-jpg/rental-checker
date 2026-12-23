@@ -25,19 +25,28 @@ NUMBER_WORDS = {
     "siedmiu": 7, "ośmiu": 8, "dziewięciu": 9, "dziesięciu": 10, "dwunastu": 12, "czternastu": 14,
     "piętnastu": 15, "dwudziestu": 20, "trzydziestu": 30, "czterdziestu": 40, "pięćdziesięciu": 50,
     "sześćdziesięciu": 60, "dziewięćdziesięciu": 90, "półtora": Decimal("1.5"),
+    # The same numbers in their basic forms, as in "sześć tygodni po opuszczeniu lokalu".
+    "dwa": 2, "dwie": 2, "trzy": 3, "cztery": 4, "pięć": 5, "sześć": 6, "siedem": 7, "osiem": 8, "dziewięć": 9,
+    "dziesięć": 10, "dwanaście": 12, "czternaście": 14, "piętnaście": 15, "dwadzieścia": 20, "trzydzieści": 30,
+    "czterdzieści": 40, "pięćdziesiąt": 50, "sześćdziesiąt": 60, "dziewięćdziesiąt": 90,
 }
 _WORD = rf"(?:{'|'.join(NUMBER_WORDS)})"
 DEADLINE = re.compile(
     rf"(?:(?<![\d.,])(?P<digits>\d{{1,3}}(?:,\d)?)(?:-(?:tu|stu|go|ego|ch|ech|u|ciu|miu))?|\b(?P<words>{_WORD}(?:\s+{_WORD})?))"
     r"(?:\s*\([^)]*\))?[\s-]*"
-    r"(?:(?P<working>dni\s+robocz)|(?P<days>dni\b|dniow)|(?P<weeks>tygodni|tygodnie)|(?P<months>miesi(?:ąca|ąc|ęcy|ące)\b))")
+    r"(?:(?P<working>dni\s+robocz)|(?P<days>dni\b|dniow)|(?P<weeks>tygodni|tygodnie|tydzień)|(?P<months>miesi(?:ąca|ąc|ęcy|ące)\b))")
 # "w ciągu miesiąca" means one month without saying "one".
 ONE = re.compile(r"\b(?:w ciągu|w terminie|do|przez|po upływie)\s+(?:(?P<months>miesiąca\b)|(?P<weeks>tygodnia\b))|"
-                 r"\b(?P<monthly>terminie miesięcznym|miesięcznym terminie)")
+                 r"\b(?P<monthly>terminie miesięcznym|miesięcznym terminie|miesiąc(?=,? (?:licząc )?od\b))")
+# "równa dwóm miesięcznym czynszom" is a multiple too.
+RENTS = re.compile(rf"(?:(?<![\d.,])(?<!\d )(?P<digits>\d{{1,2}})|\b(?P<word>{_WORD}|dwóm|trzem|czterem))"
+                   r"\s+(?:miesięczn\w+\s+)?czynsz(?:e|y|ów|om)\b")
 
 NAMES_DEPOSIT = re.compile(r"kaucj|depozyt|zabezpiecz", re.I)
 NAMES_VACATING = re.compile(
     r"opróżni|opuszcz|wyprowadz|zwolnieni|wydani|zdani|przekazani|zwrot\w* (?:przedmiotu|lokal|mieszkani)", re.I)
+NO_DEPOSIT = re.compile(r"nie (?:jest |będzie )?(?:pobiera\w*|wymaga\w*)(?: się)? kaucji|kaucj\w+ nie (?:jest |będzie )?"
+                        r"(?:się )?(?:pobiera|wymaga)\w*|\bbez (?:pobierania )?kaucji", re.I)
 NEVER_RETURNED = re.compile(r"bezzwrotn|nie (?:podlega|będzie podlegał?a?) zwrotowi|nie (?:zostanie|będzie|jest) zwr[aó]c", re.I)
 CONDITION = re.compile(r"\b(?:w przypadku|w razie|jeżeli|jeśli|gdy|chyba|o ile|do czasu|przed)\b", re.I)
 NAMES_INDEXATION = re.compile(r"walory|indeks|nominaln|tej samej (?:wysokości|kwocie)|niezmienion", re.I)
@@ -108,6 +117,8 @@ def amounts_in(text: str) -> set[Decimal]:
 
 def _multiples_in(text: str) -> set[Decimal]:
     found = {Decimal(n) for n in re.findall(r"\b(\d{1,2})\s?-?\s?krotnoś", text)}
+    for match in RENTS.finditer(_squash(text).lower()):
+        found.add(Decimal(match["digits"] or (NUMBER_WORDS | {"dwóm": 2, "trzem": 3, "czterem": 4})[match["word"]]))
     return found | {Decimal(n) for stem, n in MULTIPLES.items() if re.search(rf"\b{stem}", text.lower())}
 
 
@@ -167,7 +178,7 @@ def verify(facts: ContractFacts, contract: str) -> VerifiedFacts:
     dep, rent = facts.deposit, facts.rent
     ded, idx = facts.deductions, facts.indexation
     out = {
-        "names_deposit": bool(NAMES_DEPOSIT.search(contract)),
+        "names_deposit": bool(NAMES_DEPOSIT.search(NO_DEPOSIT.sub("", _squash(contract)))),
         "deposit_return": _verify_return(facts.deposit_return, contract),
         "deductions": _verify_clause(ded.status == "stated", ded.scope != "owed_by_tenant", ded.quote, contract),
         # Only a claim that indexation is excluded matters, and only if the contract mentions it anywhere.

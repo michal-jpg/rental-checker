@@ -13,3 +13,7 @@ node_modules/
 *.docx
 !contracts/synthetic/*.pdf
 !contracts/synthetic/*.docx
+
+# Made by scripts, so not kept.
+training/data/
+evaluation/runs/
