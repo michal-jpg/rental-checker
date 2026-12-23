@@ -1,0 +1,33 @@
+[project]
+name = "rental-checker"
+version = "0.1.0"
+description = "Checks Polish rental contracts before signing: AI reads, code checks."
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.25.0",
+    "fastapi>=0.168.4",
+    "jinja2>=3.1.6",
+    "pypdf>=7.4.2",
+    "python-multipart>=0.0.37",
+    "uvicorn>=0.58.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rental_checker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]  # works even if macOS hides the .pth file in .venv
+addopts = "-m 'not live'"
+markers = ["live: calls the real Claude API (costs money, needs credentials)"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "reportlab>=5.2.0",
+]

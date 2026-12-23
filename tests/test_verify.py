@@ -1,0 +1,91 @@
+from decimal import Decimal as D
+
+import pytest
+
+from conftest import make_facts
+from rental_checker.verify import amounts_in, quote_in_contract, verify
+
+TEXT = """§ 3. Czynsz najmu wynosi 2 500,00 zł
+miesięcznie. § 4. Najemca wpłaci kaucję w wysokości 20 000,00 zł. Strony podpisały."""
+RENT_Q = "Czynsz najmu wynosi 2 500,00 zł miesięcznie"
+DEP_Q = "Najemca wpłaci kaucję w wysokości 20 000,00 zł"
+
+
+def test_quote_may_differ_only_in_whitespace():
+    assert quote_in_contract(RENT_Q, TEXT)                    # line break in the contract
+    assert quote_in_contract(RENT_Q.replace(" ", "\u00a0"), TEXT)
+
+
+@pytest.mark.parametrize("bad", [
+    "Czynsz najmu wynosi 2 600,00 zł miesięcznie",            # changed number
+    "czynsz najmu wynosi 2 500,00 zł miesięcznie",            # changed letter case
+    "Czynsz najmu wynosi ... miesięcznie",                    # shortened
+    "Najemca zapłaci karę umowną 5 000 zł",                   # invented
+    "zł", "", None,                                           # too short to prove anything
+])
+def test_other_quotes_are_rejected(bad):
+    assert not quote_in_contract(bad, TEXT)
+
+
+def test_good_facts_pass():
+    v = verify(make_facts(20000, 2500, deposit_quote=DEP_Q, rent_quote=RENT_Q), TEXT)
+    assert (v.deposit, v.rent) == (D(20000), D(2500))
+    assert (v.deposit_quote, v.rent_quote) == (DEP_Q, RENT_Q)
+
+
+def test_invented_quote_drops_the_fact_and_the_quote():
+    v = verify(make_facts(99999, 2500, deposit_quote="Kaucja wynosi 99 999 zł", rent_quote=RENT_Q), TEXT)
+    assert v.deposit is None and v.deposit_quote is None
+    assert v.rent == D(2500)
+
+
+def test_real_quote_with_a_wrong_number_drops_the_fact():
+    v = verify(make_facts(2000, 2500, deposit_quote=DEP_Q, rent_quote=RENT_Q), TEXT)
+    assert v.deposit is None and v.deposit_quote is None
+
+
+def test_unclear_status_drops_the_fact():
+    v = verify(make_facts(20000, 2500, deposit_quote=DEP_Q, rent_quote=RENT_Q,
+                          deposit_status="unclear"), TEXT)
+    assert v.deposit is None
+
+
+def test_other_currency_is_not_read_as_zloty():
+    text = "Najemca wpłaci kaucję w wysokości 2 000 EUR przy podpisaniu."
+    v = verify(make_facts(2000, deposit_quote="kaucję w wysokości 2 000 EUR", rent_status="not_found"), text)
+    assert v.deposit is None
+
+
+@pytest.mark.parametrize("words, months", [
+    ("kaucję w wysokości dwukrotności miesięcznego czynszu", 2),
+    ("kaucję w wysokości sześciokrotności miesięcznego czynszu", 6),
+    ("kaucję w wysokości 7-krotności miesięcznego czynszu", 7),
+    ("kaucję równą trzem miesięcznym czynszom", None),        # unsupported wording: unknown, not a guess
+])
+def test_multiples_must_also_appear_in_the_quote(words, months):
+    v = verify(make_facts(months=months or 3, deposit_quote=words, rent_status="not_found"), f"Najemca wpłaci {words}.")
+    assert v.deposit_months == (None if months is None else D(months))
+
+
+@pytest.mark.parametrize("text, amount", [
+    ("2500 zł", "2500"), ("2 500 zł", "2500"), ("2.500,00 zł", "2500"), ("2500,50 zł", "2500.50"),
+    ("2500.50 zł", "2500.50"), ("12 000,- zł", "12000"), ("1 250 000 zł", "1250000"),
+])
+def test_polish_number_formats(text, amount):
+    assert D(amount) in amounts_in(text)
+
+
+def test_digits_inside_a_larger_number_do_not_count():
+    assert D(500) not in amounts_in("2 500,00 zł")
+
+
+@pytest.mark.parametrize("contract, quote", [
+    ("Czynsz: 12 500 zł miesięcznie", "500 zł miesięcznie"),     # starts inside 12 500
+    ("Kaucja wynosi 20 000 000 zł", "Kaucja wynosi 20 000"),     # stops inside 20 000 000
+])
+def test_quote_may_not_cut_a_number_in_half(contract, quote):
+    assert not quote_in_contract(quote, contract)
+
+
+def test_quote_may_be_followed_by_a_new_numbered_point():
+    assert quote_in_contract("Kaucja wynosi 20 000", "Kaucja wynosi 20 000\n4. Czynsz")

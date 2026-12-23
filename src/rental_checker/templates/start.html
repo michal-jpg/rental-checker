@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Sprawdź umowę najmu, zanim ją podpiszesz</h1>
+<p class="lead">Na razie sprawdzamy tylko kaucję: czy nie jest za wysoka oraz kiedy i jak zostanie zwrócona.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form action="/podglad" method="post" enctype="multipart/form-data">
+  <label class="file"><span>Umowa w pliku PDF</span>
+    <input type="file" name="contract" accept="application/pdf,.pdf" required>
+    <small>Do 10 MB. Plik musi zawierać tekst, a nie skan.</small></label>
+  {% for name, legend, options in [("lease", "Jaki to najem?", leases), ("landlord", "Czy wynajmujący zajmuje się najmem zawodowo?", landlords)] %}
+  <fieldset><legend>{{ legend }}</legend>
+    {% for value, (label, hint) in options.items() %}
+    <label class="choice"><input type="radio" name="{{ name }}" value="{{ value.value }}" required>
+      <span>{{ label }}{% if hint %}<small>{{ hint }}</small>{% endif %}</span></label>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+  <button>Dalej: podgląd tekstu</button>
+  <p class="note">Na tym etapie nic nie trafia do AI.</p>
+</form>
+{% endblock %}

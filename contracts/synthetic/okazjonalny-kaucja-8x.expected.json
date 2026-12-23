@@ -1,0 +1,28 @@
+{
+  "description": "Synthetic lease. Planted problem: deposit is 8x the monthly rent; the okazjonalny limit is 6x.",
+  "written_before_first_run": "2026-12-23",
+  "input": {
+    "lease": "okazjonalny",
+    "landlord": "not_business"
+  },
+  "facts": {
+    "rent_pln": 2500,
+    "deposit_pln": 20000,
+    "deposit_quote": "Najemca wpłaci Wynajmującemu kaucję zabezpieczającą w wysokości 20 000,00 zł",
+    "rent_quote": "Czynsz najmu wynosi 2 500,00 zł miesięcznie",
+    "return_quote": "Kaucja zostanie zwrócona w ciągu miesiąca od dnia opróżnienia lokalu"
+  },
+  "findings": [
+    {
+      "rule_id": "R1",
+      "status": "conflict",
+      "article": "art. 19a ust. 4"
+    },
+    {
+      "rule_id": "R2",
+      "status": "no_problem",
+      "article": "art. 19a ust. 5"
+    }
+  ],
+  "r2_expectation_added_before_r2_was_run": "2026-12-23"
+}

@@ -1,0 +1,34 @@
+{
+  "description": "Synthetic lease. Planted problems: deposit returned after 3 months, open-ended deductions, indexing excluded.",
+  "written_before_first_run": "2026-12-23",
+  "input": {
+    "lease": "standard",
+    "landlord": "not_business"
+  },
+  "facts": {
+    "rent_pln": 2500,
+    "deposit_pln": 5000
+  },
+  "findings": [
+    {
+      "rule_id": "R1",
+      "status": "no_problem",
+      "article": "art. 6 ust. 1"
+    },
+    {
+      "rule_id": "R2",
+      "status": "conflict",
+      "article": "art. 6 ust. 4"
+    },
+    {
+      "rule_id": "R2-deductions",
+      "status": "check",
+      "article": "art. 6 ust. 4"
+    },
+    {
+      "rule_id": "R2-indexation",
+      "status": "check",
+      "article": "art. 6 ust. 3"
+    }
+  ]
+}

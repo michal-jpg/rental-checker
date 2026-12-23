@@ -1,0 +1,133 @@
+# Legal rules: first five
+
+R1 and R2 are built. R3 to R5 are researched but not built yet.
+
+- **Checked:** 2026-12-23
+- **Review status of every rule: NOT REVIEWED BY A LAWYER.** A review is required before any public launch.
+- This is information, not legal advice.
+
+## Sources
+
+| Short name | Act | Text used | Official PDF |
+|---|---|---|---|
+| **UOPL** | Ustawa z 21.06.2001 o ochronie praw lokatorów | Consolidated text, Dz.U. 2023 poz. 725 | [Sejm ELI](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf) |
+| **KC** | Kodeks cywilny | Consolidated text, Dz.U. 2026 poz. 795 | [Sejm ELI](https://api.sejm.gov.pl/eli/acts/DU/2026/795/text.pdf) |
+
+**Is the 2023 UOPL text still current?** As far as I can tell, yes. The Sejm's register lists no later act amending UOPL. One 2025 act (Dz.U. 2025 poz. 413) has UOPL in its title, but it only changes budget limits.
+
+**Bills to watch**, all still in the Sejm on the date checked:
+- [Print 2447](https://api.sejm.gov.pl/sejm/term10/processes/2447): would make it easier to terminate for unpaid rent. If passed, it affects rule 4.
+- [Print 3487](https://api.sejm.gov.pl/sejm/term10/processes/3487): evictions. Tabled 2026-12-11.
+- [Print 3234](https://api.sejm.gov.pl/sejm/term10/processes/3234): replacement flats during renovation.
+
+Links open the official PDF at the page with the cited provision, or where a longer article starts. The PDF has no per-article links.
+
+## How findings are labelled
+
+| Label in the app | Meaning | Who decides |
+|---|---|---|
+| Prawdopodobna sprzeczność z prawem | The clause conflicts with a clear rule | Code only |
+| Warto sprawdzić | Vague clause, or the law is disputed | Code or AI |
+| Brakuje w umowie | Something important was not found | Code |
+| Nie udało się ustalić | A fact is missing or uncertain | Code |
+
+## Which rules apply to which lease
+
+| | Standard | Okazjonalny | Instytucjonalny |
+|---|---|---|---|
+| Deposit limit | **12×** monthly rent | **6×** | **6×** |
+| Deposit return | 1 month | 1 month | 1 month |
+| Rent increase | Statutory procedure | Only as the contract says | Only as the contract says |
+| Landlord termination | Closed list of reasons | Shorter list, partly disputed | Shorter list, partly disputed |
+
+Most of UOPL is switched off for okazjonalny ([art. 19e](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=12)) and instytucjonalny ([art. 19j](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=14)). That is why the lease type matters so much.
+
+**Out of scope:** municipal and social housing, TBS/SIM, military and service flats, short tourist stays, and *najem instytucjonalny z dojściem do własności* (art. 19k and following).
+
+---
+
+## R1. Deposit limit
+
+- **Law:** [UOPL art. 6 ust. 1](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=4) (standard, 12×), [art. 19a ust. 4](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=12) (okazjonalny, 6×), [art. 19f ust. 5](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=13) (instytucjonalny, 6×)
+- **Common belief, "12 months' rent":** correct for a standard lease. The other two types have half that limit.
+- **Facts needed:** deposit, monthly rent on the signing date, lease type
+- **Logic:**
+
+| Deposit ÷ rent | Standard | Okazjonalny / instytucjonalny | Not sure |
+|---|---|---|---|
+| Up to 6 | No finding | No finding | No finding |
+| Over 6, up to 12 | No finding | Likely conflict | Worth checking |
+| Over 12 | Likely conflict | Likely conflict | Likely conflict |
+
+- **Added while building:** if the landlord does not fit the chosen type (for example okazjonalny with a rental business), the app treats the type as "not sure". See U7.
+- **Exceptions:** exactly 6× or 12× is allowed. Compare with rent only, not rent plus utilities or building fees. If the contract gives one combined sum, the answer is "could not determine".
+
+## R2. Deposit return
+
+- **Law:** [UOPL art. 6 ust. 3 and 4](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=4), [art. 19a ust. 5](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=12), [art. 19f ust. 6](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=13). Art. 6 ust. 3 also applies to the other two types through art. 19e and 19j.
+- **Facts needed:** return deadline, what starts the clock, permitted deductions, any clause on indexing the deposit (waloryzacja)
+- **Likely conflict:** deadline longer than one month from vacating the flat, or a deposit that is never returned
+- **Worth checking:** the clock starts at another event (such as the final utility bill), deductions are vague, or indexing is excluded
+- **Missing:** no return deadline in the contract. The statutory month still applies.
+- **How a month is compared (added while building):** a month has 28 to 31 days. Over 31 days, over 4 weeks or over 23 working days is a likely conflict. 29 to 31 days gives no finding, only a note that some months are shorter. See U8.
+- **Long deadline from another event (added while building):** counted from the end of the contract, or with no event named, it is still a likely conflict. Counted from something else, such as the utility bills, it is worth checking.
+- **Deposit lost in some cases (added while building):** worth checking.
+- **Exceptions:** the landlord may deduct what the tenant owes. For okazjonalny and instytucjonalny this also covers eviction enforcement costs.
+
+## R3. Rent increases
+
+- **Law, standard:** [UOPL art. 8a](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=7), [art. 9 ust. 1b](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=8)
+- **Law, other types:** [art. 19c ust. 2](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=12), [art. 19h ust. 2](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=13)
+- **Facts needed:** notice period, form of notice, frequency, how the increase is calculated
+- **Likely conflict (standard only):** less than 3 months' notice, no written form, or increases more often than every 6 months
+- **Worth checking (standard):** automatic indexation, for example by the GUS inflation rate
+- **Worth checking (other types):** the landlord may raise rent freely, with no stated conditions
+- **Exceptions:** charges outside the landlord's control (energy, gas, water, sewage, waste) follow different rules. A contract may set a notice period longer than 3 months.
+
+## R4. Termination by the landlord
+
+- **Law, standard:** [UOPL art. 11](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=8). Only listed reasons, in writing, with the reason stated.
+- **Law, other types:** art. 11 ust. 2 pkt 1–3 through art. 19e and 19j; for okazjonalny also [art. 19d ust. 5](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=12)
+- **Law, all fixed terms:** [KC art. 673 § 3](https://api.sejm.gov.pl/eli/acts/DU/2026/795/text.pdf#page=71). Early termination only in cases named in the contract.
+- **Facts needed:** fixed or open-ended term, the landlord's grounds, notice period, form, arrears threshold
+- **Likely conflict (standard):**
+  - the landlord may terminate without a reason, or for a reason outside the statutory list
+  - termination for arrears of fewer than 3 full payment periods, or without a written warning and an extra month to pay
+- **Likely conflict (any fixed term):** the landlord may terminate freely, with no cases named
+- **Worth checking:** "important reasons" (*ważne przyczyny*) with no detail; in the other two types, any ground beyond art. 11 ust. 2 pkt 1–3
+- **Worth knowing:** a fixed-term contract that gives the tenant no way out early
+- **Exceptions:** art. 11 has longer notice periods where the landlord or close family will move in, and special protection for tenants over 75.
+
+## R5. Missing essentials
+
+Two groups, kept apart in the app so that good advice never looks like a legal duty.
+
+**Has a legal basis**
+
+| Lease | Look for | Law |
+|---|---|---|
+| All | Parties, the flat, the rent | [KC art. 659](https://api.sejm.gov.pl/eli/acts/DU/2026/795/text.pdf#page=69) |
+| Okazjonalny | Fixed term of up to 10 years; landlord is a natural person not running a rental business; three attachments: notarial statement, alternative flat, consent of that flat's owner | [UOPL art. 19a](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=11) |
+| Instytucjonalny | Fixed term; landlord runs a rental business; notarial statement | [UOPL art. 19f](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=13) |
+| Standard | Handover protocol | [UOPL art. 6c](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=5), but private contracts may opt out (art. 6f), so never shown as a conflict |
+
+**Good practice, no legal claim:** payment date and account, meter readings, equipment list, who pays which bills.
+
+- **Exceptions:** an attachment may exist as a separate file. The app says "not found in this file", never "does not exist".
+
+---
+
+## What is legally uncertain
+
+These need a lawyer. Until then, the app uses the cautious option in the last column.
+
+| # | Question | What I found | What the app does |
+|---|---|---|---|
+| U1 | Is automatic rent indexation allowed in a standard lease, or must art. 8a be followed each time? | No ruling found that settles it | Worth checking |
+| U2 | Can a contract exclude indexing of the deposit? | A Toruń appeal court treated art. 6 as a minimum standard for tenants and allowed a contract term that was better for the tenant ([VIII Ca 453/13](https://orzeczenia.torun.so.gov.pl/content/$N/151025000004003_VIII_Ca_000453_2013_Uz_2013-10-23_001)). That suggests a worse term fails, but it is one court. | Worth checking |
+| U3 | In okazjonalny and instytucjonalny, can the contract add its own termination grounds? | Art. 19e and 19j include art. 11 ust. 2 but not art. 11 ust. 1, the "only these reasons" rule. Secondary sources disagree. | Worth checking |
+| U4 | In a standard fixed-term lease, must the statutory grounds also be written into the contract? | A Warsaw court read KC 673 § 3 together with art. 11 ([VI C 2427/22](https://www.saos.org.pl/judgments/510736)). A Gdańsk court accepted termination under art. 11 although the contract named no reasons ([I C 969/18](https://www.saos.org.pl/judgments/467846)). | Makes no claim |
+| U5 | How specific must the grounds in a fixed-term lease be? | Free termination was rejected (I ACa 402/13), but "important reasons" was accepted by the Supreme Court (III CZP 92/06). I read both only as quoted in VI C 2427/22. | No cases at all: likely conflict. "Important reasons": worth checking |
+| U6 | What if an okazjonalny lease is never reported to the tax office? | Art. 19e and art. 19b ust. 3 remove the landlord's special rights. Poznań courts say it still remains okazjonalny ([XV Ca 217/14](https://www.saos.org.pl/judgments/125336), [II Ca 606/25](https://www.saos.org.pl/judgments/545034)). Reporting happens after the lease starts, so it cannot be checked before signing. | Keeps the 6× limit and suggests asking for confirmation |
+| U7 | What if the lease is called okazjonalny but does not meet the conditions? | It may be treated as a standard lease; the consequences need a lawyer. | Shows the mismatch, does not reclassify |
+| U8 | Is "30 days" the same as the statutory month? | The act says "w ciągu miesiąca". 30 days can end up to 2 days later after a February move-out. I did not look for rulings on this. | No finding, with a note |

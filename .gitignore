@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.e2e/
+.env
+.env.*
+.DS_Store
+
+# Never commit real contracts: PDFs and DOCX are ignored unless synthetic.
+*.pdf
+*.docx
+!contracts/synthetic/*.pdf
+!contracts/synthetic/*.docx

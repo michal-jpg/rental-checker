@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Podgląd tekstu{% endblock %}
+{% block main %}
+<h1>Sprawdź, co wyślemy do AI</h1>
+<p class="lead">Ukryliśmy dane, które udało się rozpoznać. Imiona i adresy czasem nam umykają, więc przejrzyj tekst i usuń to, czego nie chcesz wysyłać.</p>
+{% if masked.counts %}
+<ul class="masked" aria-label="Ukryte dane">
+  {% for label, n in masked.counts.items() %}<li>{{ label | lower | replace("pesel", "PESEL") | replace("nip", "NIP") }}: {{ n }}</li>{% endfor %}
+</ul>
+{% else %}<p>Nie rozpoznaliśmy żadnych danych osobowych.</p>{% endif %}
+<form action="/wynik" method="post">
+  <input type="hidden" name="lease" value="{{ lease.value }}">
+  <input type="hidden" name="landlord" value="{{ landlord.value }}">
+  <div class="field"><label for="text">Tekst umowy</label>
+  <textarea id="text" name="text" rows="22" spellcheck="false" required>{{ masked.text }}</textarea></div>
+  <p class="note">{% if is_demo %}W trybie demo tekst nie opuszcza tego komputera.{% else %}Po kliknięciu tekst trafi do firmy Anthropic, która może go przechowywać do 30 dni.{% endif %}</p>
+  <button>Wyślij i sprawdź</button> <a href="/">Wróć</a>
+</form>
+{% endblock %}

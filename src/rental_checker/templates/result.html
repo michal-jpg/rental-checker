@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Wynik{% endblock %}
+{% set labels = {"conflict": "Prawdopodobna sprzeczność z prawem", "missing": "Brakuje w umowie", "check": "Warto sprawdzić", "unknown": "Nie udało się ustalić", "no_problem": "Bez uwag w tym punkcie"} %}
+{% block main %}
+<h1>Wynik</h1>
+<p class="lead">{{ leases[lease][0] }}. Wynajmujący: {{ landlords[landlord][0] | lower }}. Sprawdziliśmy tylko wysokość i zwrot kaucji, nie całą umowę.</p>
+{% for finding in findings %}
+<article class="finding {{ finding.status.value }}">
+  <p class="status">{{ labels[finding.status.value] }}</p>
+  <h2>{{ finding.title }}</h2>
+  <p>{{ finding.explanation | amounts }}</p>
+  {% if finding.quotes %}<h3>Z umowy</h3>
+  {% for quote in finding.quotes %}<blockquote>{{ quote | amounts }}</blockquote>{% endfor %}{% endif %}
+  <h3>Podstawa prawna</h3>
+  <ul class="sources">{% for s in finding.sources %}
+    <li><a href="{{ s.url }}" target="_blank" rel="noreferrer">{{ s.article }}</a> ({{ s.applies_to }})<small>{{ s.act }}. Sprawdzono {{ s.checked_on }}.</small></li>{% endfor %}
+  </ul>
+  {% if finding.question %}<h3>O co zapytać wynajmującego</h3>
+  <p class="question">{{ finding.question }}</p>{% endif %}
+</article>
+{% endfor %}
+<p><a href="/">Sprawdź inną umowę</a></p>
+{% endblock %}

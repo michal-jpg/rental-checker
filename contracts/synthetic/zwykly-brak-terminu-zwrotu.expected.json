@@ -1,0 +1,24 @@
+{
+  "description": "Synthetic lease. Planted problem: the deposit is returned, but no deadline is given.",
+  "written_before_first_run": "2026-12-23",
+  "input": {
+    "lease": "standard",
+    "landlord": "not_business"
+  },
+  "facts": {
+    "rent_pln": 2500,
+    "deposit_pln": 2500
+  },
+  "findings": [
+    {
+      "rule_id": "R1",
+      "status": "no_problem",
+      "article": "art. 6 ust. 1"
+    },
+    {
+      "rule_id": "R2",
+      "status": "missing",
+      "article": "art. 6 ust. 4"
+    }
+  ]
+}
