@@ -42,7 +42,8 @@ def make_return(number=None, unit=None, starts_from="vacating", quote=None, *, s
 class FakeExtractor:
     """Stands in for Claude: returns fixed facts and remembers what it was sent."""
 
-    is_demo = False
+    kind = "claude"
+    model = "fake"
 
     def __init__(self, facts: ContractFacts):
         self.facts = facts

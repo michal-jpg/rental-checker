@@ -40,7 +40,7 @@ NAMES_VACATING = re.compile(
     r"opróżni|opuszcz|wyprowadz|zwolnieni|wydani|zdani|przekazani|zwrot\w* (?:przedmiotu|lokal|mieszkani)", re.I)
 NEVER_RETURNED = re.compile(r"bezzwrotn|nie (?:podlega|będzie podlegał?a?) zwrotowi|nie (?:zostanie|będzie|jest) zwr[aó]c", re.I)
 CONDITION = re.compile(r"\b(?:w przypadku|w razie|jeżeli|jeśli|gdy|chyba|o ile|do czasu|przed)\b", re.I)
-NAMES_INDEXATION = re.compile(r"walory|indeks|nominaln", re.I)
+NAMES_INDEXATION = re.compile(r"walory|indeks|nominaln|tej samej (?:wysokości|kwocie)|niezmienion", re.I)
 RETURN_CLAUSE = re.compile(r"kaucj[^§]{0,200}?zwr[aoó]|zwr[aoó]\w*\s+(?:\w+\s+)?kaucj", re.I)
 
 
@@ -170,13 +170,18 @@ def verify(facts: ContractFacts, contract: str) -> VerifiedFacts:
         "names_deposit": bool(NAMES_DEPOSIT.search(contract)),
         "deposit_return": _verify_return(facts.deposit_return, contract),
         "deductions": _verify_clause(ded.status == "stated", ded.scope != "owed_by_tenant", ded.quote, contract),
-        "indexation": _verify_clause(idx.status == "stated", idx.excluded is not False, idx.quote, contract,
+        # Only a claim that indexation is excluded matters, and only if the contract mentions it anywhere.
+        "indexation": _verify_clause(idx.status == "stated" and idx.excluded is not False
+                                     and bool(NAMES_INDEXATION.search(contract)), True, idx.quote, contract,
                                      NAMES_INDEXATION),
     }
     if dep.status == "stated" and quote_in_contract(dep.quote, contract) and not OTHER_CURRENCY.search(dep.quote):
-        amount, months = _keep(dep.amount_pln, amounts_in(dep.quote)), _keep(dep.months_of_rent, _multiples_in(dep.quote))
+        amount, claimed, written = _keep(dep.amount_pln, amounts_in(dep.quote)), dep.months_of_rent, _multiples_in(dep.quote)
+        if amount is not None and not written:
+            claimed = None  # the AI worked the multiple out itself; the amount is proven, so ignore the extra
+        months = _keep(claimed, written)
         # One wrong number makes the whole fact untrustworthy, so both must hold.
-        if (amount is not None) == (dep.amount_pln is not None) and (months is not None) == (dep.months_of_rent is not None) \
+        if (amount is not None) == (dep.amount_pln is not None) and (months is not None) == (claimed is not None) \
                 and (amount is not None or months is not None):
             out |= {"deposit": amount, "deposit_months": months, "deposit_quote": _squash(dep.quote)}
     if rent.status == "stated" and quote_in_contract(rent.quote, contract) and not OTHER_CURRENCY.search(rent.quote):

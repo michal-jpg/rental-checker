@@ -12,6 +12,7 @@ from starlette.formparsers import MultiPartParser
 
 from .errors import UserError
 from .extractor import ClaudeExtractor, DemoExtractor, Extractor
+from .local_model import LocalExtractor
 from .masking import mask
 from .model import Landlord, Lease
 from .pdf_text import MAX_BYTES, MAX_CHARS, extract_text
@@ -54,7 +55,7 @@ def create_app(extractor: Extractor) -> FastAPI:
     templates.env.filters["amounts"] = keep_amounts_together
 
     def page(request: Request, name: str, status_code: int = 200, **values):
-        shared = {"is_demo": extractor.is_demo, "leases": LEASES, "landlords": LANDLORDS}
+        shared = {"ai": extractor, "leases": LEASES, "landlords": LANDLORDS}
         return templates.TemplateResponse(request, name, shared | values, status_code=status_code)
 
     @app.middleware("http")
@@ -97,5 +98,15 @@ def create_app(extractor: Extractor) -> FastAPI:
     return app
 
 
+EXTRACTORS = {"claude": ClaudeExtractor, "local": LocalExtractor, "demo": DemoExtractor}
+
+
+def extractor_from_environment() -> Extractor:
+    choice = os.environ.get("RENTAL_CHECKER_AI", "claude")
+    if choice not in EXTRACTORS:  # never guess: the choice decides where contracts are sent
+        raise ValueError(f"RENTAL_CHECKER_AI must be one of {', '.join(EXTRACTORS)}, not {choice!r}")
+    return EXTRACTORS[choice]()
+
+
 def from_environment() -> FastAPI:
-    return create_app(DemoExtractor() if os.environ.get("RENTAL_CHECKER_DEMO") == "1" else ClaudeExtractor())
+    return create_app(extractor_from_environment())

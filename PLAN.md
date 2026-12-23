@@ -38,7 +38,8 @@ PDF → text → mask personal data → user checks masked text → Claude extra
 | Instructions hidden in a contract | Contract is sent as data; the AI has no tools; code checks its output | Even a fooled AI can only return facts that must match a quote. |
 | Storage | Memory only; contract text is never logged | Nothing stored means less to leak. |
 | Web | FastAPI with server-rendered pages | One language, no separate frontend. |
-| Model | Start with `claude-opus-5-6`, then test `claude-haiku-5-5` | Haiku costs about 40× less per token. The tests decide if it is good enough. |
+| Local model | Optional, through Ollama: `SpeakLeash/bielik-11b-v3.2-instruct` | Free, and the contract never leaves the computer. Slower and less accurate. |
+| Claude model | Start with `claude-opus-5-6`, then test `claude-haiku-5-5` | Haiku costs about 40× less per token. The tests decide if it is good enough. |
 
 **Privacy limit to state openly:** nothing is stored by us, but the masked text does go to Anthropic. Claude Opus 5.6 requires 30-day retention there unless an organization qualifies for an exemption ([docs](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)). Haiku 5.5 is not on that list, which is a second reason to test it.
 
@@ -47,7 +48,7 @@ PDF → text → mask personal data → user checks masked text → Claude extra
 ## Steps
 
 1. **Smallest working version. Built 2026-12-23. First real API run the same day: 2 of 2 passed on the sample contract, one with hidden instructions added. This shows the connection works, not how accurate it is.** One synthetic PDF, rule R1, a result with quote and legal link, and a landlord question.
-2. **Rules R2–R5**, one at a time, tests first. R2 (deposit return) built 2026-12-23 and tested with a fake AI. **Its real Claude run is still to do:** the API account had no credits.
+2. **Rules R2–R5**, one at a time, tests first. R2 (deposit return) built 2026-12-23. A local model (Bielik 11B v3.2) got 6 of 11 checks fully right; see the README. **Its real Claude run is still to do:** the API account had no credits.
 3. **DOCX, and "worth checking" for vague clauses.**
 4. **Test set of 60 and the chatbot comparison.**
 5. **More rules, towards 15:** landlord entry, repairs, penalties, extra fees.

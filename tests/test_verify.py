@@ -89,3 +89,21 @@ def test_quote_may_not_cut_a_number_in_half(contract, quote):
 
 def test_quote_may_be_followed_by_a_new_numbered_point():
     assert quote_in_contract("Kaucja wynosi 20 000", "Kaucja wynosi 20 000\n4. Czynsz")
+
+
+def test_multiple_the_ai_worked_out_itself_is_ignored_when_the_amount_is_proven():
+    """Bielik does this. The code calculates the multiple anyway, so nothing is lost."""
+    v = verify(make_facts(20000, 2500, months=8, deposit_quote=DEP_Q, rent_quote=RENT_Q), TEXT)
+    assert (v.deposit, v.deposit_months) == (D(20000), None)
+
+
+def test_multiple_that_contradicts_the_quote_still_drops_the_fact():
+    quote = "kaucję w wysokości dwukrotności czynszu, tj. 5 000 zł"
+    v = verify(make_facts(5000, months=3, deposit_quote=quote, rent_status="not_found"), f"Najemca wpłaci {quote}.")
+    assert v.deposit is None and v.deposit_months is None
+
+
+def test_calculated_multiple_alone_is_not_accepted():
+    quote = "Najemca wpłaci kaucję przy podpisaniu"
+    v = verify(make_facts(months=2, deposit_quote=quote, rent_status="not_found"), f"{quote}.")
+    assert v.deposit_months is None

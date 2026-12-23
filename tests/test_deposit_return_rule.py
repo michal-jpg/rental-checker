@@ -162,10 +162,19 @@ def test_indexation_that_is_kept_adds_no_finding():
     {"deductions": deductions("other_or_vague", "Potrąci koszty malowania ścian")},
     {"indexation": indexation(True, "Kaucja nie podlega żadnej waloryzacji")},      # invented
     {"indexation": indexation(True, "Potrąci zaległy czynsz")},                     # real, but about something else
+    {"indexation": indexation(None, "")},
 ])
 def test_unverified_extra_clauses_are_unknown_and_not_quoted(other):
     extra = findings(GOOD, CONTRACT, **other)[1]
     assert extra.status == UNKNOWN and extra.quotes == ()
+
+
+@pytest.mark.parametrize("excluded, quote, contract", [
+    (False, "", CONTRACT),                                            # claims nothing is wrong, without proof
+    (True, clause("miesiąca"), clause("miesiąca")),                   # the contract never mentions indexation
+])
+def test_indexation_noise_from_the_ai_adds_no_finding(excluded, quote, contract):
+    assert len(findings(GOOD, contract, indexation=indexation(excluded, quote))) == 1
 
 
 @pytest.mark.parametrize("lease, landlord, articles", [

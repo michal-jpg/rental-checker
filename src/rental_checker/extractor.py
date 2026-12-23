@@ -53,13 +53,14 @@ Use null for anything the contract does not say. Never guess."""
 
 
 class Extractor(Protocol):
-    is_demo: bool
+    kind: str  # "claude", "local" or "demo"
+    model: str
 
     def extract(self, text: str) -> ContractFacts: ...
 
 
 class ClaudeExtractor:
-    is_demo = False
+    kind = "claude"
 
     def __init__(self, model: str | None = None):
         self.model = model or os.environ.get("RENTAL_CHECKER_MODEL", "claude-opus-5-6")
@@ -107,7 +108,8 @@ class DemoExtractor:
     On any other contract the quotes won't match, and the app correctly says it doesn't know.
     """
 
-    is_demo = True
+    kind = "demo"
+    model = "demo"
 
     def extract(self, text: str) -> ContractFacts:
         return ContractFacts(

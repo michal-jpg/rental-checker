@@ -23,7 +23,7 @@ packages = ["src/rental_checker"]
 testpaths = ["tests"]
 pythonpath = ["src"]  # works even if macOS hides the .pth file in .venv
 addopts = "-m 'not live'"
-markers = ["live: calls the real Claude API (costs money, needs credentials)"]
+markers = ["live: asks a real AI model (Claude costs money; a local model is free)"]
 
 [dependency-groups]
 dev = [

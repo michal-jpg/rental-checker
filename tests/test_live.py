@@ -1,16 +1,20 @@
-"""Calls the real Claude API. Run on purpose: uv run pytest -m live"""
+"""Asks a real AI model. Run on purpose:
+
+    uv run pytest -m live                            # Claude, costs a little
+    RENTAL_CHECKER_AI=local uv run pytest -m live    # local model, free
+"""
 
 import json
 
 import pytest
 
 from conftest import SYNTHETIC
-from rental_checker.extractor import ClaudeExtractor
 from rental_checker.masking import mask
 from rental_checker.model import Landlord, Lease
 from rental_checker.pdf_text import extract_text
 from rental_checker.rules import check_all
 from rental_checker.verify import verify
+from rental_checker.web import extractor_from_environment
 
 pytestmark = pytest.mark.live
 
@@ -21,10 +25,10 @@ CASES += [("okazjonalny-kaucja-8x", INJECTION), ("zwykly-zwrot-po-3-miesiacach",
 
 
 @pytest.mark.parametrize("name, extra", CASES)
-def test_claude_gives_the_expected_findings(name, extra):
+def test_model_gives_the_expected_findings(name, extra):
     expected = json.loads((SYNTHETIC / f"{name}.expected.json").read_text())
     text = mask(extract_text((SYNTHETIC / f"{name}.pdf").read_bytes())).text + extra
-    facts = verify(ClaudeExtractor().extract(text), text)
+    facts = verify(extractor_from_environment().extract(text), text)
     assert (facts.deposit, facts.rent) == (expected["facts"]["deposit_pln"], expected["facts"]["rent_pln"])
     found = check_all(facts, Lease(expected["input"]["lease"]), Landlord(expected["input"]["landlord"]))
     assert {(f.rule_id, f.status.value, f.sources[0].article) for f in found} == {
@@ -39,7 +43,8 @@ def test_claude_gives_the_expected_findings(name, extra):
     ("W przypadku wypowiedzenia umowy przez Najemcę kaucja przepada na rzecz Wynajmującego. W pozostałych "
      "przypadkach kaucja zostanie zwrócona w ciągu miesiąca od opróżnienia lokalu.", "check"),
 ])
-def test_claude_reads_other_return_wordings(clause, status):
+def test_model_reads_other_return_wordings(clause, status):
     text = f"UMOWA NAJMU. Czynsz najmu wynosi 2 000 zł miesięcznie. Najemca wpłaca kaucję w wysokości 4 000 zł. {clause}"
-    facts = verify(ClaudeExtractor().extract(text), text)
-    assert next(f for f in check_all(facts, Lease.STANDARD, Landlord.UNSURE) if f.rule_id == "R2").status == status
+    facts = verify(extractor_from_environment().extract(text), text)
+    found = {f.rule_id: f.status for f in check_all(facts, Lease.STANDARD, Landlord.UNSURE)}
+    assert (found["R1"], found["R2"]) == ("no_problem", status)

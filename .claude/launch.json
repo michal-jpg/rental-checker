@@ -4,7 +4,7 @@
     {
       "name": "rental-checker-demo",
       "runtimeExecutable": "env",
-      "runtimeArgs": ["RENTAL_CHECKER_DEMO=1", "uv", "run", "uvicorn", "--app-dir", "src", "--factory", "rental_checker.web:from_environment", "--port", "8765"],
+      "runtimeArgs": ["RENTAL_CHECKER_AI=demo", "uv", "run", "uvicorn", "--app-dir", "src", "--factory", "rental_checker.web:from_environment", "--port", "8765"],
       "port": 8765
     }
   ]

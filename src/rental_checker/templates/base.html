@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  {% if is_demo %}<p class="demo">Tryb demo: odpowiedź AI jest przygotowana z góry i pasuje tylko do przykładowej umowy.</p>{% endif %}
+  {% if ai.kind == "demo" %}<p class="demo">Tryb demo: odpowiedź AI jest przygotowana z góry i pasuje tylko do przykładowej umowy.</p>{% endif %}
   <main>{% block main %}{% endblock %}</main>
   <footer>
     <p>To informacja, która nie jest poradą prawną. Żadna reguła nie została jeszcze sprawdzona przez prawnika. Umowy nie zapisujemy.</p>

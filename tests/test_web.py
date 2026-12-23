@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 
 from conftest import FakeExtractor, make_facts, make_return
 from rental_checker.errors import UserError
-from rental_checker.web import create_app
+from rental_checker.web import create_app, extractor_from_environment
 
 
 def sample_facts(expected):
@@ -131,7 +131,7 @@ def test_bad_uploads_and_choices_get_a_message_not_a_crash(sample_pdf, expected)
 
 def test_ai_failure_shows_a_message(sample_pdf):
     class Broken:
-        is_demo = False
+        kind, model = "claude", "fake"
 
         def extract(self, text):
             raise UserError("Usługa AI nie odpowiedziała.")
@@ -145,3 +145,30 @@ def test_contract_text_is_neither_cached_nor_logged(sample_pdf, expected, caplog
         page = run(client_for(FakeExtractor(sample_facts(expected))), sample_pdf)
     assert page.headers["cache-control"] == "no-store"
     assert "kaucję" not in caplog.text
+
+
+@pytest.mark.parametrize("kind, says, never_says", [
+    ("claude", "trafi do firmy Anthropic", "nie opuszcza"),
+    ("local", "nie opuszcza tego komputera", "Anthropic"),
+    ("demo", "nie opuszcza tego komputera", "Anthropic"),
+])
+def test_preview_tells_the_truth_about_where_the_text_goes(sample_pdf, expected, kind, says, never_says):
+    ai = FakeExtractor(sample_facts(expected))
+    ai.kind = kind
+    page = upload(client_for(ai), sample_pdf).text
+    assert says in page and never_says not in page
+
+
+@pytest.mark.parametrize("value, kind", [(None, "claude"), ("claude", "claude"), ("local", "local"), ("demo", "demo")])
+def test_choosing_the_ai(monkeypatch, value, kind):
+    monkeypatch.delenv("RENTAL_CHECKER_AI", raising=False)
+    if value:
+        monkeypatch.setenv("RENTAL_CHECKER_AI", value)
+    assert extractor_from_environment().kind == kind
+
+
+def test_a_typo_in_the_ai_setting_stops_the_app(monkeypatch):
+    """Falling back to Claude would send contracts to a company the user didn't choose."""
+    monkeypatch.setenv("RENTAL_CHECKER_AI", "locall")
+    with pytest.raises(ValueError):
+        extractor_from_environment()

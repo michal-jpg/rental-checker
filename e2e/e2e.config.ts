@@ -13,7 +13,7 @@ export default {
           executable: 'uv',
           args: ['run', '--project', '..', 'uvicorn', '--app-dir', '../src', '--factory',
             'rental_checker.web:from_environment', '--port', '{port}'],
-          env: { RENTAL_CHECKER_DEMO: '1' },
+          env: { RENTAL_CHECKER_AI: 'demo' },
           log: '.e2e/logs/app.log',
         },
       },

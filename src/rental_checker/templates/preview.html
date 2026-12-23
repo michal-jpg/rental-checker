@@ -13,7 +13,7 @@
   <input type="hidden" name="landlord" value="{{ landlord.value }}">
   <div class="field"><label for="text">Tekst umowy</label>
   <textarea id="text" name="text" rows="22" spellcheck="false" required>{{ masked.text }}</textarea></div>
-  <p class="note">{% if is_demo %}W trybie demo tekst nie opuszcza tego komputera.{% else %}Po kliknięciu tekst trafi do firmy Anthropic, która może go przechowywać do 30 dni.{% endif %}</p>
+  <p class="note">{% if ai.kind == "demo" %}W trybie demo tekst nie opuszcza tego komputera.{% elif ai.kind == "local" %}Tekst przeczyta model AI na tym komputerze ({{ ai.model }}). Umowa nie opuszcza tego komputera. Może to potrwać kilka minut.{% else %}Po kliknięciu tekst trafi do firmy Anthropic, która może go przechowywać do 30 dni.{% endif %}</p>
   <button>Wyślij i sprawdź</button> <a href="/">Wróć</a>
 </form>
 {% endblock %}
