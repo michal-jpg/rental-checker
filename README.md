@@ -208,6 +208,17 @@ Five is a small test, but it fits the three missed clauses.
 
 The practice pairs and this check were both written by AI from the same definitions, so the score is probably better than on real contracts. The three real sketchy clauses are still missed, even when the model warns from 10% certainty.
 
+#### Real clauses from court rulings
+
+`evaluation/court_clauses.json` has 27 clauses copied from 15 public rulings in [SAOS](https://www.saos.org.pl), for testing only. They were chosen from 400 rulings that matched searches about leases, and each was checked word for word against its ruling. The project's owner labelled them without seeing any model's answers. A second label follows our written definitions of the five types. It was given by an AI after seeing the owner's labels, but before seeing the model's answers. Clauses marked "unsure" are not counted.
+
+| Current model | Sketchy found | Fair wrongly flagged |
+|---|---|---|
+| By the owner's labels | 2 of 7 | 2 of 16 |
+| By our definitions | 4 of 15 | 0 of 8 |
+
+**So on real sketchy clauses the model finds about a quarter, not the nine in ten it finds on our own formal clauses.** The two labels disagree on 7 clauses, so the definitions are not obvious to a tenant either. One cause is known: the law's own phrase "odnowić lokal" (renovate the flat) never appears in the practice clauses.
+
 #### Settings
 
 Changed one at a time on the same data, two runs each (three for the current settings):

@@ -1,12 +1,14 @@
 """Is the sketchy-clause test set sound, and does its scoring notice both kinds of mistake?"""
 
+import json
 import sys
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).parent.parent / "evaluation"))
+ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT / "evaluation"))
 
 import clauses  # noqa: E402
 
@@ -41,3 +43,11 @@ def test_changed_final_clauses_are_refused(tmp_path, monkeypatch):
     monkeypatch.setattr(clauses, "HERE", tmp_path)
     with pytest.raises(SystemExit):
         clauses.load("locked")
+
+
+def test_court_clauses_name_their_ruling_and_have_both_labels():
+    rows = json.loads((ROOT / "evaluation" / "court_clauses.json").read_text())
+    assert len({r["text"] for r in rows}) == len(rows) == 27
+    for r in rows:
+        assert r["court"].startswith("SAOS ") and r["case"] and r["topic"] in clauses.TYPES, r["id"]
+        assert {r["owner_label"], r["definition_label"]} <= {"suspicious", "fair", "unsure"}, r["id"]

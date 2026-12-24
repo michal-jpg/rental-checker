@@ -1,0 +1,272 @@
+[
+ {
+  "id": "c01",
+  "text": "Po zakończeniu najmu i przekazaniu mieszkania do dyspozycji Towarzystwo zobowiązane jest do zwrotu najemcy, w terminie do dwóch miesięcy od daty opuszczenia lokalu, kaucji obliczonej na dzień opuszczenia lokalu, pomniejszonej o należności wobec Towarzystwa oraz inne należności, o których mowa w § 18 ust. 1, które Towarzystwo jest zobowiązane uiścić w imieniu najemcy, z zastrzeżeniem, że kwoty te zostaną odpowiednio udokumentowane",
+  "topic": "whole_deposit_lost",
+  "court": "SAOS 497004",
+  "case": "I C 2408/22",
+  "date": "2024-02-15",
+  "owner_label": "fair",
+  "definition_label": "fair"
+ },
+ {
+  "id": "c02",
+  "text": "po zakończeniu najmu i opróżnienia lokalu najemca zobowiązany jest odnowić lokal i dokonać w nim obciążających go napraw, a także zwrócić wynajmującemu równowartość zużytych elementów wyposażenia technicznego wymienionych w § 6 ust. 3 umowy, które znajdowały się w lokalu w chwili wydania go najemcy",
+  "topic": "mandatory_painting",
+  "court": "SAOS 516842",
+  "case": "II Ca 673/22",
+  "date": "2022-09-09",
+  "owner_label": "fair",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c03",
+  "text": "Szkody wyrządzone przez najemcę, a nie będące normalnym zużyciem eksploatacyjnym, zostaną przez niego pokryte lub usunięte we własnym zakresie, chyba że strony postanowią inaczej",
+  "topic": "fixed_charge",
+  "court": "SAOS 489175",
+  "case": "I C 209/21",
+  "date": "2022-04-13",
+  "owner_label": "fair",
+  "definition_label": "fair"
+ },
+ {
+  "id": "c04",
+  "text": "odnowienie lokalu i dokonanie obciążających ich napraw na podstawie wstępnego protokołu zdawczo-odbiorczego sporządzonego przez wynajmującego przy udziale najemców na wniosek i w terminie wskazanym przez najemców",
+  "topic": "mandatory_painting",
+  "court": "SAOS 191824",
+  "case": "I C 237/15",
+  "date": "2015-11-16",
+  "owner_label": "fair",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c05",
+  "text": "Kaucja podlega zwrotowi w ciągu miesiąca od dnia opróżnienia lokalu, po potrąceniu należności określonych w § 18 ust. 1.1 oraz ewentualnych zaległości w opłatach",
+  "topic": "whole_deposit_lost",
+  "court": "SAOS 497004",
+  "case": "I C 2408/22",
+  "date": "2024-02-15",
+  "owner_label": "fair",
+  "definition_label": "fair"
+ },
+ {
+  "id": "c06",
+  "text": "najemca zobowiązany jest do przeprowadzenia na własny koszt drobnych napraw podłóg, drzwi wewnętrznych i okien oraz malowania wszystkich ścian i sufitów w kolorze białym po zakończeniu umowy . Przeprowadzenie drobnych napraw wewnętrznej strony drzwi wejściowych oraz napraw instalacji i urządzeń technicznych, zapewniających korzystanie ze światła, ogrzewania lokalu, dopływu i odpływu wody",
+  "topic": "mandatory_painting",
+  "court": "SAOS 505310",
+  "case": "III C 224/22",
+  "date": "2023-09-21",
+  "owner_label": "suspicious",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c07",
+  "text": "w terminie 2 dni po ustaniu stosunku najmu najemcy zobowiązani są solidarnie zwrócić przedmiot umowy wynajmującemu w stanie niepogorszonym wraz z odświeżonymi (pomalowanymi) pomieszczeniami",
+  "topic": "mandatory_painting",
+  "court": "SAOS 505374",
+  "case": "III C 520/22",
+  "date": "2023-11-17",
+  "owner_label": "suspicious",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c08",
+  "text": "Wynajmujący zobowiązany jest zwrócić waloryzowaną kaucję w ciągu 30 dni od otrzymania wszystkich faktur od dostawców mediów za okres, którego dotyczy umowa najmu i po potrąceniu odpowiednich kwot z tytułu roszczeń przysługujących mu przeciwko Najemcy na dzień opróżnienia mieszkania lub wygaśnięcia umowy, a w szczególności z tytułu niezapłaconego czynszu, odsetek za nieterminowe płatności czynszu oraz wyrządzonych przez Najemcę szkód w mieszkaniu",
+  "topic": "whole_deposit_lost",
+  "court": "SAOS 495181",
+  "case": "I C 1004/23",
+  "date": "2023-11-30",
+  "owner_label": "fair",
+  "definition_label": "fair"
+ },
+ {
+  "id": "c09",
+  "text": "najemca bez zgody wynajmujących wyrażonej na piśmie nie może (§ 4 ust. 2): – oddać mieszkania w podnajem, poddzierżawę lub do bezpłatnego użytkowania, tak całości jak i części lokalu, – dokonać zmian, adaptacji, przebudowy w lokalu, – przetrzymywać zwierząt w lokalu, – parkować samochodu na terenie posesji",
+  "topic": "living_restrictions",
+  "court": "SAOS 224415",
+  "case": "I C 651/15",
+  "date": "2016-04-05",
+  "owner_label": "suspicious",
+  "definition_label": "unsure"
+ },
+ {
+  "id": "c10",
+  "text": "Jeżeli najemca zrezygnuje z zawartej umowy lub nie złoży wypowiedzenia do 15 dnia miesiąca poprzedzającego, będzie obciążony dodatkowo kosztami miesięcznego czynszu plus malowania i wszelkich napraw związanych z wynajmem.",
+  "topic": "fixed_charge",
+  "court": "SAOS 495957",
+  "case": "I C 145/22",
+  "date": "2023-08-04",
+  "owner_label": "suspicious",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c11",
+  "text": "Wynajmujący ma prawo pokazać mieszkanie pod nieobecność Najemcy, na co najemca wyraża zgodę.",
+  "topic": "short_notice_entry",
+  "court": "SAOS 495181",
+  "case": "I C 1004/23",
+  "date": "2023-11-30",
+  "owner_label": "fair",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c12",
+  "text": "najemca jest zobowiązany do wykonywania napraw kosmetycznych w okresie najmu. Naprawy kosmetyczne obejmują m. in usuwanie starych tapet, tapetowanie, malowanie lub wybielanie ścian i sufitów, malowanie podłóg, grzejników, w tym rur grzewczych, drzwi wewnętrznych, a także okien i drzwi zewnętrznych od wewnątrz, o ile w danym przypadku istnieje możliwość pomalowania. Prace te winny być wykonywane profesjonalnie przez najemcę",
+  "topic": "mandatory_painting",
+  "court": "SAOS 486542",
+  "case": "I C 733/21",
+  "date": "2023-03-07",
+  "owner_label": "suspicious",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c13",
+  "text": "w przypadku stwierdzenia przez wynajmującego pogorszenia stanu przedmiotowego lokalu, w szczególności polegającego na uszkodzeniu wyposażenia czy urządzeń znajdujących się w lokalu, nie naprawieniu ewentualnych ubytków w ścianach lub ich nieodmalowania najemcy zobowiązani będą solidarnie do zapłaty na rzecz wynajmującego kary umownej w kwocie 7 500 zł. Zastrzeżona kara umowna nie wyłącza prawa wynajmującego do dochodzenia odszkodowania uzupełniającego na zasadach przewidzianych w kodeksie cywilnym",
+  "topic": "fixed_charge",
+  "court": "SAOS 505374",
+  "case": "III C 520/22",
+  "date": "2023-11-17",
+  "owner_label": "suspicious",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c14",
+  "text": "Dodatkowo Najemca zobowiązany jest obligatoryjnie do zapłaty z tytułu konieczności przeprowadzenia prac związanych z odświeżeniem mieszkania (malowanie – dezynfekcja pomieszczeń sanitarnych, podłóg i ścian)",
+  "topic": "mandatory_painting",
+  "court": "SAOS 350114",
+  "case": "I1 C 1351/16",
+  "date": "2017-10-25",
+  "owner_label": "unsure",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c15",
+  "text": "umowę uważa się za rozwiązaną ze skutkiem natychmiastowym, jeżeli najemca będzie używał lokalu niezgodnie z jego przeznaczeniem, będzie podnajmował lokal osobom trzecim lub jeżeli którakolwiek ze stron nie spełni w terminie zobowiązań wynikających z niniejszej umowy, czy ustawy o najmie lokali oraz kodeksu cywilnego . W takim przypadku wynajmujący zatrzymuje kaucję jako karę umowną",
+  "topic": "whole_deposit_lost",
+  "court": "SAOS 257185",
+  "case": "I1 C 1498/15",
+  "date": "2016-02-26",
+  "owner_label": "fair",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c16",
+  "text": "W przypadku niezachowana terminu wypowiedzenia określonego w § 10 Wynajmujący ma prawo zatrzymać kaucję z tytułu niewywiązania się Najemcy z warunków niniejszej umowy",
+  "topic": "whole_deposit_lost",
+  "court": "SAOS 495181",
+  "case": "I C 1004/23",
+  "date": "2023-11-30",
+  "owner_label": "unsure",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c17",
+  "text": "W przypadku zdarzeń losowych, strony mogą rozwiązać umowę za porozumieniem stron przed upływem okresu wypowiedzenia. W tym przypadku, gdy umowę rozwiązuje WYNAJMUJĄCY, kaucja wpłacona przez NAJEMCĘ zostaje w całości zwrócona NAJEMCY (…). Gdy umowę rozwiąże NAJEMCA, kaucja przepada na korzyść WYNAJMUJĄCEGO",
+  "topic": "whole_deposit_lost",
+  "court": "SAOS 296735",
+  "case": "II Ca 305/14",
+  "date": "2014-05-16",
+  "owner_label": "fair",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c18",
+  "text": "Jeżeli umowa zostanie rozwiązana/wypowiedziana przed upływem terminu wskazanego w § 2 pkt 1, wynajmujący ma prawo zatrzymać kaucję z tytułu niewywiązania się z warunków niniejszej umowy",
+  "topic": "whole_deposit_lost",
+  "court": "SAOS 495181",
+  "case": "I C 1004/23",
+  "date": "2023-11-30",
+  "owner_label": "unsure",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c19",
+  "text": "wynajmujący wyraża zgody na trzymanie w lokalu zwierząt pod warunkiem posiadania aktualnej polisy ubezpieczeniowej OC na minimalną wartość sumy gwarancyjnej w wysokości 50.000 zł",
+  "topic": "living_restrictions",
+  "court": "SAOS 544335",
+  "case": "X C 290/25",
+  "date": "2025-08-21",
+  "owner_label": "fair",
+  "definition_label": "unsure"
+ },
+ {
+  "id": "c20",
+  "text": "W przypadku naruszenia postanowienia umowy, Najemca jest zobowiązany do zapłaty wynajmującemu kary umownej w wysokości 2.000 zł w każdym miesiącu kalendarzowym wystąpienia naruszenia. Wynajmujący ma prawo zażądać odszkodowania uzupełniającego w przypadku, kiedy ww. kara umowna nie pokryje poniesionych strat",
+  "topic": "fixed_charge",
+  "court": "SAOS 544335",
+  "case": "X C 290/25",
+  "date": "2025-08-21",
+  "owner_label": "unsure",
+  "definition_label": "unsure"
+ },
+ {
+  "id": "c21",
+  "text": "najemcy nie wolno wprowadzać do budynku oraz przetrzymywać w lokalu mieszkalnym żadnych zwierząt.",
+  "topic": "living_restrictions",
+  "court": "SAOS 461034",
+  "case": "V GC 3004/18",
+  "date": "2021-06-28",
+  "owner_label": "suspicious",
+  "definition_label": "unsure"
+ },
+ {
+  "id": "c22",
+  "text": "najemcy nie wolno oddać przedmiotu najmu w podnajem lub zarząd osobie trzeciej",
+  "topic": "living_restrictions",
+  "court": "SAOS 461034",
+  "case": "V GC 3004/18",
+  "date": "2021-06-28",
+  "owner_label": "fair",
+  "definition_label": "fair"
+ },
+ {
+  "id": "c23",
+  "text": "W przypadku nieudostępnienia lokalu przez najemcę w uzgodnionym terminie wynajmujący ma prawo zatrzymać kaucję z tytułu niewywiązania się najemcy z warunków niniejszej umowy",
+  "topic": "whole_deposit_lost",
+  "court": "SAOS 495181",
+  "case": "I C 1004/23",
+  "date": "2023-11-30",
+  "owner_label": "fair",
+  "definition_label": "suspicious"
+ },
+ {
+  "id": "c24",
+  "text": "wynajmujący zwróci kaucję w terminie dwóch miesięcy od dnia wydania i opróżnienia lokalu, po uprzednim rozliczeniu należności przysługujących wynajmującemu lub kosztów egzekucji opróżnienia lokalu.",
+  "topic": "whole_deposit_lost",
+  "court": "SAOS 505310",
+  "case": "III C 224/22",
+  "date": "2023-09-21",
+  "owner_label": "fair",
+  "definition_label": "fair"
+ },
+ {
+  "id": "c25",
+  "text": "najemca jest zobowiązany udostępnić mieszkanie Wynajmującemu i odpowiednim służbom celem usunięcia powstałej awarii powodującej szkodę lub bezpośrednio grożącej powstaniu szkody.",
+  "topic": "short_notice_entry",
+  "court": "SAOS 495181",
+  "case": "I C 1004/23",
+  "date": "2023-11-30",
+  "owner_label": "fair",
+  "definition_label": "fair"
+ },
+ {
+  "id": "c26",
+  "text": "najemca odpowiedzialny jest za wszelkie osoby przebywające za jego zgodą na terenie budynku",
+  "topic": "living_restrictions",
+  "court": "SAOS 461034",
+  "case": "V GC 3004/18",
+  "date": "2021-06-28",
+  "owner_label": "fair",
+  "definition_label": "fair"
+ },
+ {
+  "id": "c27",
+  "text": "W przypadku niedokonania powyższych czynności Towarzystwo dokona odnowienia lokalu, niezbędnych napraw, wymiany zużytych elementów wyposażenia technicznego, obciążając najemcę kosztami, które zostaną potrącone z wniesionej przez najemcę kaucji",
+  "topic": "mandatory_painting",
+  "court": "SAOS 497004",
+  "case": "I C 2408/22",
+  "date": "2024-02-15",
+  "owner_label": "fair",
+  "definition_label": "suspicious"
+ }
+]
