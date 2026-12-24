@@ -12,6 +12,7 @@ import pytest
 ROOT = Path(__file__).parent.parent
 sys.path[:0] = [str(ROOT / "training"), str(ROOT / "evaluation")]
 
+import clauses  # noqa: E402
 import generate  # noqa: E402
 import public  # noqa: E402
 import score  # noqa: E402
@@ -61,6 +62,7 @@ def test_practice_leases_do_not_copy_the_test_leases(leases):
     marks = next(m for m in live.pytestmark if m.name == "parametrize")
     tests += [values[0] for values in marks.args[1]]
     tests += [case["text"] for case in public.cases()] if public.downloaded() else []
+    tests += [c["text"] for c in clauses.load("dev") + clauses.load("locked")]
     exam = set().union(*(runs(t, SHARED_WORDS_ALLOWED + 1) for t in tests))
     copied = Counter(run for text, _ in leases for run in runs(text, SHARED_WORDS_ALLOWED + 1) & exam)
     assert not copied, "\n".join(f"{n}x {' '.join(run)}" for run, n in copied.most_common(40))

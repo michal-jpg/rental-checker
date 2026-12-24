@@ -50,6 +50,10 @@ NO_DEPOSIT = re.compile(r"nie (?:jest |będzie )?(?:pobiera\w*|wymaga\w*)(?: si�
 NEVER_RETURNED = re.compile(r"bezzwrotn|nie (?:podlega|będzie podlegał?a?) zwrotowi|nie (?:zostanie|będzie|jest) zwr[aó]c", re.I)
 CONDITION = re.compile(r"\b(?:w przypadku|w razie|jeżeli|jeśli|gdy|chyba|o ile|do czasu|przed)\b", re.I)
 NAMES_INDEXATION = re.compile(r"walory|indeks|nominaln|tej samej (?:wysokości|kwocie)|niezmienion", re.I)
+NAMES_DEDUCTION = re.compile(r"potrąc|pomniejsz|odlicz|odj[ęą]|zaspok|pokry|rozlicz\w* z\b|\bz (?:kwoty |wpłaconej )?kaucji|"
+                             r"kaucj\w+ zabezpiecz", re.I)
+# Costs charged whatever the tenant did. Paying for damage depends on damage; these do not.
+ALWAYS_CHARGED = re.compile(r"niezależnie od|bez względu na|każdorazowo|po każdym|obowiązkow", re.I)
 RETURN_CLAUSE = re.compile(r"kaucj[^§]{0,200}?zwr[aoó]|zwr[aoó]\w*\s+(?:\w+\s+)?kaucj", re.I)
 
 
@@ -180,10 +184,14 @@ def verify(facts: ContractFacts, contract: str) -> VerifiedFacts:
     out = {
         "names_deposit": bool(NAMES_DEPOSIT.search(NO_DEPOSIT.sub("", _squash(contract)))),
         "deposit_return": _verify_return(facts.deposit_return, contract),
-        "deductions": _verify_clause(ded.status == "stated", ded.scope != "owed_by_tenant", ded.quote, contract),
+        # The quote must be about deductions, not just be real. The AI's "ordinary" is overruled by clear wording.
+        "deductions": _verify_clause(
+            ded.status == "stated" and bool(NAMES_DEDUCTION.search(_squash(contract))),
+            ded.scope != "owed_by_tenant" or bool(ALWAYS_CHARGED.search(ded.quote or "")),
+            ded.quote, contract, NAMES_DEDUCTION),
         # Only a claim that indexation is excluded matters, and only if the contract mentions it anywhere.
         "indexation": _verify_clause(idx.status == "stated" and idx.excluded is not False
-                                     and bool(NAMES_INDEXATION.search(contract)), True, idx.quote, contract,
+                                     and bool(NAMES_INDEXATION.search(_squash(contract))), True, idx.quote, contract,
                                      NAMES_INDEXATION),
     }
     if dep.status == "stated" and quote_in_contract(dep.quote, contract) and not OTHER_CURRENCY.search(dep.quote):

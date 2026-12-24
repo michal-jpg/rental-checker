@@ -1,0 +1,282 @@
+[
+ {
+  "id": "fi1L",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Każda plama na kanapie to 1 200 zł do zapłaty.",
+  "highlight": "1 200 zł do zapłaty"
+ },
+ {
+  "id": "fi2L",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Za zniszczenie dowolnego elementu wyposażenia ustala się stałą kwotę 4 000 zł.",
+  "highlight": "stałą kwotę 4 000 zł"
+ },
+ {
+  "id": "fi3L",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Najemca płaci 900 zł od każdej dziury po gwoździu.",
+  "highlight": "900 zł od każdej dziury po gwoździu"
+ },
+ {
+  "id": "fi4L",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Odprysk na blacie kuchennym wycenia się z góry na 3 500 zł.",
+  "highlight": "wycenia się z góry na 3 500 zł"
+ },
+ {
+  "id": "fi5L",
+  "type": "fixed_charge",
+  "sketchy": false,
+  "text": "Zbity talerz Najemca może zastąpić podobnym.",
+  "highlight": null
+ },
+ {
+  "id": "fi6L",
+  "type": "fixed_charge",
+  "sketchy": false,
+  "text": "Wysokość odszkodowania za zniszczoną szafę odpowiada kosztowi jej naprawy.",
+  "highlight": null
+ },
+ {
+  "id": "fi7L",
+  "type": "fixed_charge",
+  "sketchy": false,
+  "text": "Naprawę uszkodzonych drzwi strony wyceniają wspólnie na podstawie oferty fachowca.",
+  "highlight": null
+ },
+ {
+  "id": "fi8L",
+  "type": "fixed_charge",
+  "sketchy": false,
+  "text": "Najemca nie płaci za sprzęt, który zepsuł się ze starości.",
+  "highlight": null
+ },
+ {
+  "id": "ma1L",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Najemca oddaje lokal świeżo pomalowany, bez względu na długość najmu.",
+  "highlight": "świeżo pomalowany, bez względu na długość najmu"
+ },
+ {
+  "id": "ma2L",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Wyprowadzając się, lokator opłaca ekipę malarską wybraną przez właściciela.",
+  "highlight": "lokator opłaca ekipę malarską"
+ },
+ {
+  "id": "ma3L",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Rozliczenie końcowe obejmuje obowiązkową opłatę 2 000 zł za nową farbę na ścianach.",
+  "highlight": "obowiązkową opłatę 2 000 zł za nową farbę"
+ },
+ {
+  "id": "ma4L",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Po każdym roku najmu Najemca odnawia powłoki malarskie na swój rachunek, choćby nie było takiej potrzeby.",
+  "highlight": "choćby nie było takiej potrzeby"
+ },
+ {
+  "id": "ma5L",
+  "type": "mandatory_painting",
+  "sketchy": false,
+  "text": "Lokator zamaluje jedynie te miejsca, które sam uszkodził.",
+  "highlight": null
+ },
+ {
+  "id": "ma6L",
+  "type": "mandatory_painting",
+  "sketchy": false,
+  "text": "Malowanie po zalaniu przez sąsiada nie obciąża Najemcy.",
+  "highlight": null
+ },
+ {
+  "id": "ma7L",
+  "type": "mandatory_painting",
+  "sketchy": false,
+  "text": "Strony wspólnie ocenią na podstawie protokołu, czy ściany wymagają malowania z winy Najemcy.",
+  "highlight": null
+ },
+ {
+  "id": "ma8L",
+  "type": "mandatory_painting",
+  "sketchy": false,
+  "text": "Najemca może przemalować pokój po uzyskaniu zgody właściciela.",
+  "highlight": null
+ },
+ {
+  "id": "sh1L",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "Wynajmujący wchodzi do lokalu pod nieobecność Najemcy, kiedy uzna to za potrzebne.",
+  "highlight": "pod nieobecność Najemcy, kiedy uzna to za potrzebne"
+ },
+ {
+  "id": "sh2L",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "Telefon na kwadrans przed wizytą właściciela uważa się za wystarczające zawiadomienie.",
+  "highlight": "na kwadrans przed wizytą"
+ },
+ {
+  "id": "sh3L",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "Najemca wyraża zgodę na niezapowiedziane inspekcje mieszkania.",
+  "highlight": "niezapowiedziane inspekcje"
+ },
+ {
+  "id": "sh4L",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "Pośrednik może pokazywać mieszkanie codziennie, a lokator nie może odmówić.",
+  "highlight": "codziennie, a lokator nie może odmówić"
+ },
+ {
+  "id": "sh5L",
+  "type": "short_notice_entry",
+  "sketchy": false,
+  "text": "Wizytę kominiarza Wynajmujący uzgadnia z lokatorem z tygodniowym wyprzedzeniem.",
+  "highlight": null
+ },
+ {
+  "id": "sh6L",
+  "type": "short_notice_entry",
+  "sketchy": false,
+  "text": "Właściciel nie wchodzi do mieszkania bez zgody Najemcy, chyba że wystąpi awaria.",
+  "highlight": null
+ },
+ {
+  "id": "sh7L",
+  "type": "short_notice_entry",
+  "sketchy": false,
+  "text": "Pod koniec najmu strony ustalą dogodne terminy pokazywania lokalu.",
+  "highlight": null
+ },
+ {
+  "id": "sh8L",
+  "type": "short_notice_entry",
+  "sketchy": false,
+  "text": "Odczyt liczników następuje w dniu ustalonym przez obie strony.",
+  "highlight": null
+ },
+ {
+  "id": "li1L",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Lokator nie wiesza na ścianach żadnych obrazów ani zdjęć.",
+  "highlight": "nie wiesza na ścianach żadnych obrazów ani zdjęć"
+ },
+ {
+  "id": "li2L",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Odwiedziny rodziny są dozwolone wyłącznie w niedziele.",
+  "highlight": "wyłącznie w niedziele"
+ },
+ {
+  "id": "li3L",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Najemca zobowiązuje się nie korzystać z pralki częściej niż raz w tygodniu.",
+  "highlight": "nie korzystać z pralki częściej niż raz w tygodniu"
+ },
+ {
+  "id": "li4L",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Praca zdalna w wynajmowanym mieszkaniu jest niedozwolona.",
+  "highlight": "Praca zdalna w wynajmowanym mieszkaniu jest niedozwolona"
+ },
+ {
+  "id": "li5L",
+  "type": "living_restrictions",
+  "sketchy": false,
+  "text": "Obrazy można wieszać, a otwory po kołkach Najemca zaszpachluje.",
+  "highlight": null
+ },
+ {
+  "id": "li6L",
+  "type": "living_restrictions",
+  "sketchy": false,
+  "text": "Prowadzenie w lokalu warsztatu samochodowego jest zabronione.",
+  "highlight": null
+ },
+ {
+  "id": "li7L",
+  "type": "living_restrictions",
+  "sketchy": false,
+  "text": "Najemca nie składuje w piwnicy materiałów łatwopalnych.",
+  "highlight": null
+ },
+ {
+  "id": "li8L",
+  "type": "living_restrictions",
+  "sketchy": false,
+  "text": "Własne meble Najemca zabiera przy wyprowadzce.",
+  "highlight": null
+ },
+ {
+  "id": "wh1L",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Jedna skarga sąsiadów wystarcza, by Najemca nie odzyskał wpłaconego zabezpieczenia.",
+  "highlight": "Jedna skarga sąsiadów wystarcza, by Najemca nie odzyskał"
+ },
+ {
+  "id": "wh2L",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Gdy lokal nie będzie idealnie czysty, całe zabezpieczenie pozostaje u właściciela.",
+  "highlight": "całe zabezpieczenie pozostaje u właściciela"
+ },
+ {
+  "id": "wh3L",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Niezgłoszenie usterki pozbawia lokatora prawa do kaucji.",
+  "highlight": "pozbawia lokatora prawa do kaucji"
+ },
+ {
+  "id": "wh4L",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Kaucji nie oddaje się temu, kto wyprowadzi się przed końcem umowy.",
+  "highlight": "Kaucji nie oddaje się temu, kto wyprowadzi się przed końcem umowy"
+ },
+ {
+  "id": "wh5L",
+  "type": "whole_deposit_lost",
+  "sketchy": false,
+  "text": "Jeżeli koszt naprawy jest niższy od kaucji, Najemca otrzymuje różnicę.",
+  "highlight": null
+ },
+ {
+  "id": "wh6L",
+  "type": "whole_deposit_lost",
+  "sketchy": false,
+  "text": "Właściciel zatrzymuje z kaucji wyłącznie równowartość niezapłaconych rachunków.",
+  "highlight": null
+ },
+ {
+  "id": "wh7L",
+  "type": "whole_deposit_lost",
+  "sketchy": false,
+  "text": "Wcześniejsza wyprowadzka nie wpływa na prawo do odzyskania kaucji.",
+  "highlight": null
+ },
+ {
+  "id": "wh8L",
+  "type": "whole_deposit_lost",
+  "sketchy": false,
+  "text": "Rozliczenie kaucji zawiera spis potrąceń wraz z rachunkami.",
+  "highlight": null
+ }
+]

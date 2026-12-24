@@ -117,6 +117,22 @@ Two groups, kept apart in the app so that good advice never looks like a legal d
 
 ---
 
+## Sketchy clauses (S1 to S5): researched, not built
+
+Checked 2026-12-24. **Not reviewed by a lawyer.** These are about wording, not numbers, so the app may only ever say "worth checking". Each type has fair lookalikes that must not be flagged.
+
+| | Worth checking | Fair lookalike | Law to show |
+|---|---|---|---|
+| S1 | A set price for damage, whatever the repair costs | The real, documented repair cost | A contractual penalty is allowed, but a court may reduce one that is grossly excessive: [KC art. 483 and 484 § 2](https://api.sejm.gov.pl/eli/acts/DU/2026/795/text.pdf#page=50) |
+| S2 | Painting paid by the tenant even if nothing is dirty | Painting because the tenant caused damage | Disputed, see U9: [KC art. 675 § 1](https://api.sejm.gov.pl/eli/acts/DU/2026/795/text.pdf#page=71), [UOPL art. 6e and 6f](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=5) |
+| S3 | Entry without agreeing a time first | A time agreed with the tenant; emergencies | Inspections need a time agreed beforehand; emergencies do not: [UOPL art. 10 ust. 1 and 3](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=8). Applies to all three lease types |
+| S4 | Limits on ordinary living, such as moving furniture or having guests | Protecting the flat, quiet hours, removing own decorations at the end | The contract may define how the flat is used, so this may be legal but unusual: [KC art. 666 and 667](https://api.sejm.gov.pl/eli/acts/DU/2026/795/text.pdf#page=70) |
+| S5 | The whole deposit lost for any damage or a small breach | Deducting the real cost and returning the rest | Only what the tenant owes may be deducted: [UOPL art. 6 ust. 4](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=4), art. 19a ust. 5, art. 19f ust. 6 |
+
+If the landlord runs a business and the tenant is a consumer, terms that were not individually negotiated and grossly harm the tenant are not binding: [KC art. 385¹](https://api.sejm.gov.pl/eli/acts/DU/2026/795/text.pdf#page=38). Art. 385³ point 17 names grossly excessive penalties.
+
+---
+
 ## What is legally uncertain
 
 These need a lawyer. Until then, the app uses the cautious option in the last column.
@@ -131,3 +147,5 @@ These need a lawyer. Until then, the app uses the cautious option in the last co
 | U6 | What if an okazjonalny lease is never reported to the tax office? | Art. 19e and art. 19b ust. 3 remove the landlord's special rights. Poznań courts say it still remains okazjonalny ([XV Ca 217/14](https://www.saos.org.pl/judgments/125336), [II Ca 606/25](https://www.saos.org.pl/judgments/545034)). Reporting happens after the lease starts, so it cannot be checked before signing. | Keeps the 6× limit and suggests asking for confirmation |
 | U7 | What if the lease is called okazjonalny but does not meet the conditions? | It may be treated as a standard lease; the consequences need a lawyer. | Shows the mismatch, does not reclassify |
 | U8 | Is "30 days" the same as the statutory month? | The act says "w ciągu miesiąca". 30 days can end up to 2 days later after a February move-out. I did not look for rulings on this. | No finding, with a note |
+| U9 | Can the tenant be charged for painting after normal use? | In a standard lease, UOPL art. 6e says the tenant must renovate the flat ("odnowić lokal") after moving out, unless the contract says otherwise (art. 6f). KC art. 675 § 1 says the tenant is not responsible for normal wear. Secondary sources disagree on how these fit together. Art. 6e does not apply to okazjonalny or instytucjonalny (art. 19e, 19j). | Worth checking, never "not allowed" |
+| U10 | Can a contract let the landlord enter at short notice? | UOPL art. 10 ust. 3 speaks of a time agreed beforehand. I found no text saying whether a contract may loosen this. | Worth checking |

@@ -1,0 +1,107 @@
+"""Are the practice clauses varied, balanced and correctly marked, and do they keep clear of the test clauses?"""
+
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).parent.parent
+sys.path[:0] = [str(ROOT / "training"), str(ROOT / "evaluation")]
+
+import clause_pairs  # noqa: E402
+import clause_phrases  # noqa: E402
+import clauses as exam  # noqa: E402
+import generate_clauses  # noqa: E402
+
+SHARED_WORDS_ALLOWED = 4  # clauses are short, so five shared words in a row is already copying
+PLAIN = generate_clauses.PLAIN
+
+
+@pytest.fixture(scope="module")
+def practice():
+    return {split: generate_clauses.clauses(split, copies) for split, copies in generate_clauses.COPIES.items()}
+
+
+def words(text: str) -> list[str]:
+    return re.findall(r"#|[a-z]+", re.sub(r"\d[\d .,]*", " # ", text.translate(PLAIN).lower()))
+
+
+def runs(text: str) -> set[tuple]:
+    w, n = words(text), SHARED_WORDS_ALLOWED + 1
+    return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def stems(text: str) -> set[str]:
+    return {w[:5] for w in words(text) if len(w) > 3 and w[:5] not in {"najem", "lokat", "wynaj", "wlasc"}}
+
+
+def test_marks_are_whole_words_inside_sketchy_clauses(practice):
+    for c in practice["train"] + practice["valid"]:
+        assert not set("«»{}") & set(c["text"]), c
+        if c["type"] is None:
+            assert c["start"] is None and c["end"] is None, c
+            continue
+        marked, before, after = c["text"][c["start"]:c["end"]], c["text"][:c["start"]], c["text"][c["end"]:]
+        assert len(marked) >= 8 and marked == marked.strip(), c
+        assert not before[-1:].isalnum() and not after[:1].isalnum(), c
+
+
+def test_every_template_is_marked_once_or_not_at_all():
+    for kind, block in [*clause_phrases.SKETCHY.items(), *clause_pairs.SKETCHY.items()]:
+        for line in clause_phrases.lines(block):
+            assert line.count("«") == line.count("»") == 1, (kind, line)
+    for block in [*clause_phrases.FAIR.values(), *clause_pairs.FAIR.values(), clause_phrases.OTHER]:
+        assert "«" not in block and "»" not in block
+
+
+def test_sketchy_and_fair_are_balanced_in_every_type(practice):
+    for rows in practice.values():
+        count = Counter((c["topic"], c["type"] is not None) for c in rows)
+        for kind in exam.TYPES:
+            assert 0.6 < count[kind, True] / count[kind, False] < 1.7, (kind, count)
+
+
+def test_length_does_not_give_the_answer_away(practice):
+    mean = lambda rows: sum(len(c["text"]) for c in rows) / len(rows)  # noqa: E731
+    sketchy = [c for c in practice["train"] if c["type"]]
+    fair = [c for c in practice["train"] if not c["type"]]
+    assert 0.8 < mean(sketchy) / mean(fair) < 1.25
+
+
+def test_validation_uses_wordings_never_practised(practice):
+    assert not {c["wording"] for c in practice["train"]} & {c["wording"] for c in practice["valid"]}
+    templates = [line for block in [*clause_phrases.SKETCHY.values(), *clause_phrases.FAIR.values(), clause_phrases.OTHER,
+                                       *clause_pairs.SKETCHY.values(), *clause_pairs.FAIR.values()]
+                 for line in clause_phrases.lines(block)]
+    assert len(set(templates)) == len(templates)
+
+
+def test_small_words_do_not_give_the_answer_away_in_the_added_wordings():
+    for word in ("nie", "bez", "zawsze", "tylko"):
+        sketchy, fair = (sum(bool(re.search(rf"\b{word}\b", line.lower())) for block in blocks.values() for line in clause_phrases.lines(block))
+                         for blocks in (clause_pairs.SKETCHY, clause_pairs.FAIR))
+        assert 0.6 < sketchy / fair < 1.7, (word, sketchy, fair)
+
+
+def test_practice_clauses_do_not_copy_the_test_clauses(practice):
+    tests = [c["text"] for c in exam.load("dev") + exam.load("locked")]
+    assert_no_copies(practice["train"] + practice["valid"], tests)
+
+
+def test_added_wordings_do_not_copy_the_validation_wordings(practice):
+    assert_no_copies([c for c in practice["train"] if "-more-" in c["wording"]], [c["text"] for c in practice["valid"]])
+
+
+def assert_no_copies(clauses, tests):
+    copied, similar = Counter(), {}
+    test_runs, test_stems = {r: t for t in tests for r in runs(t)}, [(t, stems(t)) for t in tests]
+    for c in clauses:
+        for run in runs(c["text"]) & test_runs.keys():
+            copied[" ".join(run), c["wording"]] += 1
+        mine = stems(c["text"])
+        for text, theirs in test_stems:
+            if len(mine & theirs) >= 3 and len(mine & theirs) / min(len(mine), len(theirs)) > 0.6:
+                similar[c["wording"]] = (c["text"], text)
+    assert not copied and not similar, "\n".join([*map(str, copied.items()), *(f"{k}: {v}" for k, v in similar.items())])

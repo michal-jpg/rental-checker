@@ -1,0 +1,43 @@
+"""Is the sketchy-clause test set sound, and does its scoring notice both kinds of mistake?"""
+
+import sys
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parent.parent / "evaluation"))
+
+import clauses  # noqa: E402
+
+DEV, LOCKED = clauses.load("dev"), clauses.load("locked")
+
+
+def test_every_type_has_as_many_fair_lookalikes_as_sketchy_clauses():
+    for group in (DEV, LOCKED):
+        assert set(Counter((c["type"], c["sketchy"]) for c in group).values()) == {4}
+        assert {c["type"] for c in group} == set(clauses.TYPES) == set(clauses.RULES)
+
+
+def test_highlights_are_exact_words_from_the_clause():
+    for c in DEV + LOCKED:
+        assert (c["highlight"] in c["text"]) if c["sketchy"] else c["highlight"] is None, c
+
+
+def test_no_clause_is_used_twice():
+    assert len({c["text"].lower() for c in DEV + LOCKED}) == len(DEV + LOCKED)
+
+
+def test_scoring_punishes_flagging_everything_and_flagging_nothing():
+    everything = clauses.score(lambda text: "fixed_charge", DEV)
+    assert (everything["found"], everything["right_type"], everything["false_alarms"]) == (20, 4, 20)
+    nothing = clauses.score(lambda text: None, DEV)
+    assert (nothing["found"], nothing["false_alarms"]) == (0, 0)
+
+
+def test_changed_final_clauses_are_refused(tmp_path, monkeypatch):
+    (tmp_path / "clauses_locked.json").write_text("[]")
+    (tmp_path / "clauses_locked.sha256").write_text((clauses.HERE / "clauses_locked.sha256").read_text())
+    monkeypatch.setattr(clauses, "HERE", tmp_path)
+    with pytest.raises(SystemExit):
+        clauses.load("locked")

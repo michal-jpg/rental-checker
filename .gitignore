@@ -17,3 +17,7 @@ node_modules/
 # Made by scripts, so not kept.
 training/data/
 evaluation/runs/
+training/models/
+
+# Real lease templates: they belong to their authors.
+evaluation/public/

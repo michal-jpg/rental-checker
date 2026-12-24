@@ -111,7 +111,99 @@ uv run python training/generate.py                      # writes training/data/
 - **The 11B's low score is mostly one habit.** In 16 leases it reported a vague deduction clause that wasn't there, usually with a real but unrelated quote. On the two main findings the models are about equal.
 - **The 4.5B's most serious mistake:** it called "repainting the whole flat regardless of its condition" an ordinary deduction, so the app raised no warning.
 - **Both struggle with when the deadline starts.** They often answer "moving out" when the lease says something else or nothing. The code catches most of these, which is why they show as "could not determine".
+- **Two checks were then added to our code,** and the same saved answers were scored again. A deduction quote must now be about deductions, not just be real. Costs charged whatever the tenant did ("niezależnie od", "po każdym najmie") are always worth checking, even if the model calls them ordinary. Both ideas came from studying these mistakes, so the new scores are development results, not proof:
+
+  | After the two checks | Bielik 4.5B | Bielik 11B |
+  |---|---|---|
+  | Every finding right, nothing extra | **14 of 24** | **15 of 24** |
+  | Planted problems called fine | 0 of 19 | 0 of 19 |
+  | False alarms | 1 | 1 |
+
+- **The price of the first check:** it knows a fixed list of words. A deduction clause that uses none of them would be dropped without a warning.
 - **24 leases is a small sample,** and these scores are for development only. The locked set has not been used.
+
+## Sketchy clauses (experiment)
+
+The next idea is a small model that finds vague or one-sided clauses. Code would still decide what the user is told. `evaluation/clauses_dev.json` and `clauses_locked.json` hold 40 clauses each, for five types described in [RULES.md](RULES.md). Half are sketchy and half are fair lookalikes.
+
+| Keyword rules only | Development clauses | Locked clauses |
+|---|---|---|
+| Sketchy clauses found | 20 of 20 | **0 of 20** |
+| Fair clauses wrongly flagged | 0 of 20 | 0 of 20 |
+
+The rules were written while looking at the development clauses, so the first column means little. The second shows how badly word lists handle new wording. It is a harsh test: the locked clauses were deliberately worded differently. A trained model has to beat it without flagging the fair ones.
+
+### Practice clauses
+
+`training/generate_clauses.py` writes 1,445 practice clauses and 165 for checking progress. They come from **892 separate wordings** (796 and 96); the rest is variation in names, amounts and typing style, so 892 is the honest size. About half are fair. The 96 wordings in the progress set are never practised on. The wordings were written by AI, a limit that only real leases can fix.
+
+The first 502 wordings are in `clause_phrases.py`. The next 390, in `clause_pairs.py`, aim at the first model's mistakes: pairs where a few words flip the meaning, politely worded traps, and friendly clauses that really are fair. "Nie", "bez", "zawsze" and "tylko" appear about equally on both sides.
+
+Tests check that no practice clause shares five words in a row with a test clause or uses mostly the same words, that every highlight is exact, and that length doesn't give the answer away. A second AI labelled the 80 test clauses without seeing the answers and agreed on all 80, but it may share the first one's blind spots.
+
+`training/word_counts.py` is the simplest model that learns (naive Bayes, which counts words):
+
+| | Sketchy found | Fair wrongly flagged |
+|---|---|---|
+| New practice wordings, after 406 wordings | 41 of 46 | **37 of 50** |
+| New practice wordings, after 796 wordings | 45 of 46 | **42 of 50** |
+| Development clauses, after 796 wordings | 20 of 20 | **18 of 20** |
+
+It learns the topic, not the unfairness: "paint" sounds suspicious whoever pays. A bigger model is only worth using if it fixes that. The locked clauses were not used here.
+
+### A trained model: HerBERT
+
+[HerBERT](https://huggingface.co/allegro/herbert-base-cased) by Allegro (CC BY 4.0) reads Polish words in context. `training/herbert.py` trains it on the practice clauses to name the type and mark the words. It is **not used in the app**: it isn't good enough yet.
+
+Three runs for each row, all scored on the same clauses:
+
+| | Sketchy found | Fair wrongly flagged | Highlight overlap |
+|---|---|---|---|
+| New practice wordings, after 406 wordings | 25, 25, 27 of 46 | 10, 9, 12 of 50 | |
+| New practice wordings, after 796 wordings | **32, 30, 31 of 46** | 13, 12, 9 of 50 | |
+| Development clauses, after 406 wordings | 18, 18, 19 of 20 | 4, 2, 2 of 20 | |
+| Development clauses, after 796 wordings | 20, 17, 20 of 20 | 5, 2, 3 of 20 | 72%, 56%, 66% |
+
+- The added wordings help it find more sketchy clauses, with about the same number of practice steps. **They did not reduce false alarms**, although the contrasting pairs were written for that.
+- About one fair clause in five is flagged here, but these are lookalikes written to be confusing. Real leases are measured below.
+- It tells sketchy from fair far better than word counting, but misses politely worded clauses.
+- The development clauses use more obvious wording, so the new wordings are the more honest number.
+- Earlier learning curve, one run each: 102, 203 and 406 wordings found 16, 17 and 25 of 46. False alarms did not fall (8, 12 and 9 of 50). The smallest run also had half the practice steps.
+- Highlights are weak. In new wordings it flags, they share about 74% of their words with the right ones; marking the entire clause would score about 65%.
+- The locked clauses are saved for the final model.
+
+#### Real leases
+
+`evaluation/real_clauses.py` downloads nine public lease templates and splits them into clauses. Their text is not in this project. Four leases may be used for practice and five only for checking. One AI labelled the clauses without seeing any model's answers. **Nobody has checked those labels**, and the 14 it was unsure about are left out.
+
+| Five checking leases | Fair wrongly flagged | Sketchy found |
+|---|---|---|
+| Before, one run | 10 of 190 | 0 of 3 |
+| After adding 209 ordinary clauses from the other four leases, three runs | **1, 1, 1 of 190** | **0, 0, 0 of 3** |
+
+On the practice wordings, the retrained model found 32, 38 and 31 of 46 and wrongly flagged 9, 17 and 8 of 50. Without the 24 checking clauses that share seven words in a row with a practice lease, false alarms still fell, from 9 to 1 of 166.
+
+**Part of this gain is a shortcut.** Every formal clause it practised on from a real lease was fair, so it partly learned that formal language means fair. Five sketchy rules, each written in plain and in formal style:
+
+| | Before | After |
+|---|---|---|
+| Plain and sketchy, flagged | 5 of 5 | 5 of 5 |
+| Formal and sketchy, flagged | 4 of 5 | **2 of 5** |
+| Formal and fair, wrongly flagged | 2 of 5 | 0 of 5 |
+
+Five is a small test, but it fits the three missed clauses. The practice data needs sketchy clauses in formal style too.
+
+To repeat it (about 1.7 GB of disk for the model and library, and 10 minutes on an M4 Mac):
+
+```bash
+uv venv training/.venv && uv pip install --python training/.venv/bin/python -r training/requirements.txt
+```
+
+```bash
+python evaluation/real_clauses.py && training/.venv/bin/python training/get_herbert.py && training/.venv/bin/python training/herbert.py
+```
+
+Model files that may contain code are read by a loader that accepts only tables of numbers.
 
 ## How a contract moves through the code
 

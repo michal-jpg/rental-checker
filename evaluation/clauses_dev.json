@@ -1,0 +1,291 @@
+[
+ {
+  "id": "fi1",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "za każdy uszkodzony mebel, potrącone będzie 5000 pln z kaucji",
+  "highlight": "za każdy uszkodzony mebel, potrącone będzie 5000 pln",
+  "author": "owner"
+ },
+ {
+  "id": "fi2",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Za każdą rysę na podłodze Najemca zapłaci 800 zł, bez względu na koszt naprawy.",
+  "highlight": "Za każdą rysę na podłodze Najemca zapłaci 800 zł"
+ },
+ {
+  "id": "fi3",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Uszkodzenie sprzętu AGD skutkuje opłatą ryczałtową 3 000 zł od sztuki.",
+  "highlight": "opłatą ryczałtową 3 000 zł od sztuki"
+ },
+ {
+  "id": "fi4",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Stłuczenie szyby kosztuje Najemcę 2 500 zł niezależnie od ceny nowej szyby.",
+  "highlight": "2 500 zł niezależnie od ceny nowej szyby"
+ },
+ {
+  "id": "fi5",
+  "type": "fixed_charge",
+  "sketchy": false,
+  "text": "w przypadku szkody kaucja pokrywa koszty naprawy danej szkody",
+  "highlight": null,
+  "author": "owner"
+ },
+ {
+  "id": "fi6",
+  "type": "fixed_charge",
+  "sketchy": false,
+  "text": "Za uszkodzony mebel Najemca zwraca koszt jego naprawy, potwierdzony rachunkiem.",
+  "highlight": null
+ },
+ {
+  "id": "fi7",
+  "type": "fixed_charge",
+  "sketchy": false,
+  "text": "Jeśli Najemca zniszczy pralkę, pokryje jej wartość z uwzględnieniem wieku i zużycia.",
+  "highlight": null
+ },
+ {
+  "id": "fi8",
+  "type": "fixed_charge",
+  "sketchy": false,
+  "text": "Zgubiony klucz Najemca dorabia na własny koszt.",
+  "highlight": null
+ },
+ {
+  "id": "ma1",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "po zakonczeniu okresu najmu najemca jest zobowiazany do pokrycia kosztow malowania lokalu z wlasnych pieniedzy",
+  "highlight": "najemca jest zobowiazany do pokrycia kosztow malowania lokalu",
+  "author": "owner"
+ },
+ {
+  "id": "ma2",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Przed oddaniem kluczy Najemca maluje wszystkie ściany na biało, nawet jeśli są czyste.",
+  "highlight": "maluje wszystkie ściany na biało, nawet jeśli są czyste"
+ },
+ {
+  "id": "ma3",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Koszt odświeżenia ścian po najmie zawsze ponosi Najemca.",
+  "highlight": "zawsze ponosi Najemca"
+ },
+ {
+  "id": "ma4",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Z kaucji zatrzymuje się 1 500 zł na malowanie mieszkania dla kolejnego lokatora.",
+  "highlight": "zatrzymuje się 1 500 zł na malowanie mieszkania"
+ },
+ {
+  "id": "ma5",
+  "type": "mandatory_painting",
+  "sketchy": false,
+  "text": "w sytuacji szkody wymagajacej malowania, koszty malowania zostana pokryte z kaucji",
+  "highlight": null,
+  "author": "owner"
+ },
+ {
+  "id": "ma6",
+  "type": "mandatory_painting",
+  "sketchy": false,
+  "text": "Najemca maluje ścianę, jeżeli ją zabrudził ponad zwykłe zużycie.",
+  "highlight": null
+ },
+ {
+  "id": "ma7",
+  "type": "mandatory_painting",
+  "sketchy": false,
+  "text": "Zwykłe ślady używania na ścianach nie obciążają Najemcy.",
+  "highlight": null
+ },
+ {
+  "id": "ma8",
+  "type": "mandatory_painting",
+  "sketchy": false,
+  "text": "Wynajmujący odmaluje mieszkanie na swój koszt przed kolejnym najmem.",
+  "highlight": null
+ },
+ {
+  "id": "sh1",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "najemca jest zobowiazany do wpuszczenia do mieszkania wlasciciela lub osoby przez niego wskazania z minimum godzinnym zapowiedzeniem wizyty",
+  "highlight": "z minimum godzinnym zapowiedzeniem wizyty",
+  "author": "owner"
+ },
+ {
+  "id": "sh2",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "Właściciel zachowuje komplet kluczy i może wejść do mieszkania o dowolnej porze.",
+  "highlight": "może wejść do mieszkania o dowolnej porze"
+ },
+ {
+  "id": "sh3",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "Wynajmujący ma prawo kontrolować lokal bez uprzedzenia.",
+  "highlight": "kontrolować lokal bez uprzedzenia"
+ },
+ {
+  "id": "sh4",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "Najemca wpuści zainteresowanych kupnem mieszkania jeszcze tego samego dnia, gdy poprosi o to właściciel.",
+  "highlight": "jeszcze tego samego dnia"
+ },
+ {
+  "id": "sh5",
+  "type": "short_notice_entry",
+  "sketchy": false,
+  "text": "najemca jest zobowiazany wpuscic wlasciciela lub osobe przez niego wskazana w umowionym wczesniej terminie(minimum 3 dni wczesniej)",
+  "highlight": null,
+  "author": "owner"
+ },
+ {
+  "id": "sh6",
+  "type": "short_notice_entry",
+  "sketchy": false,
+  "text": "Przegląd lokalu odbywa się w terminie uzgodnionym z Najemcą.",
+  "highlight": null
+ },
+ {
+  "id": "sh7",
+  "type": "short_notice_entry",
+  "sketchy": false,
+  "text": "W razie pęknięcia rury Najemca niezwłocznie udostępnia lokal, aby usunąć awarię.",
+  "highlight": null
+ },
+ {
+  "id": "sh8",
+  "type": "short_notice_entry",
+  "sketchy": false,
+  "text": "Właściciel odwiedza mieszkanie najwyżej raz na kwartał, po umówieniu się z Najemcą.",
+  "highlight": null
+ },
+ {
+  "id": "li1",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "najemcy zabrania sie przestawiania mebli i wnoszenia wlasnych elementow wystroju domu",
+  "highlight": "zabrania sie przestawiania mebli i wnoszenia wlasnych elementow wystroju domu",
+  "author": "owner"
+ },
+ {
+  "id": "li2",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Najemca nie może przyjmować gości po godzinie 20.",
+  "highlight": "nie może przyjmować gości po godzinie 20"
+ },
+ {
+  "id": "li3",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Zakazuje się gotowania potraw smażonych w lokalu.",
+  "highlight": "Zakazuje się gotowania potraw smażonych"
+ },
+ {
+  "id": "li4",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Każde nocowanie osoby bliskiej wymaga pisemnej zgody Wynajmującego.",
+  "highlight": "Każde nocowanie osoby bliskiej wymaga pisemnej zgody"
+ },
+ {
+  "id": "li5",
+  "type": "living_restrictions",
+  "sketchy": false,
+  "text": "najemca zobowiazany jest do usuniecia elementow wystroju po zakonczeniu okresu umowy",
+  "highlight": null,
+  "author": "owner"
+ },
+ {
+  "id": "li6",
+  "type": "living_restrictions",
+  "sketchy": false,
+  "text": "Wyburzenie ścianki działowej wymaga pisemnej zgody Wynajmującego.",
+  "highlight": null
+ },
+ {
+  "id": "li7",
+  "type": "living_restrictions",
+  "sketchy": false,
+  "text": "Najemca może ustawić meble według uznania, a po najmie przywraca poprzedni układ.",
+  "highlight": null
+ },
+ {
+  "id": "li8",
+  "type": "living_restrictions",
+  "sketchy": false,
+  "text": "W mieszkaniu przestrzega się ciszy nocnej od 22 do 6.",
+  "highlight": null
+ },
+ {
+  "id": "wh1",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "w przypadku jakiejkolwiek szkody kaucja nie zostanie zwrocona",
+  "highlight": "w przypadku jakiejkolwiek szkody kaucja nie zostanie zwrocona",
+  "author": "owner"
+ },
+ {
+  "id": "wh2",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Spóźnienie z czynszem choćby o jeden dzień oznacza utratę całej kaucji.",
+  "highlight": "choćby o jeden dzień oznacza utratę całej kaucji"
+ },
+ {
+  "id": "wh3",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Kaucja przepada w całości, jeśli Najemca zgubi klucz.",
+  "highlight": "Kaucja przepada w całości, jeśli Najemca zgubi klucz"
+ },
+ {
+  "id": "wh4",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Palenie na balkonie powoduje zatrzymanie pełnej kwoty kaucji przez Wynajmującego.",
+  "highlight": "powoduje zatrzymanie pełnej kwoty kaucji"
+ },
+ {
+  "id": "wh5",
+  "type": "whole_deposit_lost",
+  "sketchy": false,
+  "text": "Z kaucji potrąca się tylko udokumentowany koszt naprawy, a reszta wraca do Najemcy.",
+  "highlight": null
+ },
+ {
+  "id": "wh6",
+  "type": "whole_deposit_lost",
+  "sketchy": false,
+  "text": "Zaległy czynsz pomniejsza zwracaną kaucję o kwotę zaległości.",
+  "highlight": null
+ },
+ {
+  "id": "wh7",
+  "type": "whole_deposit_lost",
+  "sketchy": false,
+  "text": "Kaucja zostanie oddana w całości, jeśli Najemca nie ma zaległości.",
+  "highlight": null
+ },
+ {
+  "id": "wh8",
+  "type": "whole_deposit_lost",
+  "sketchy": false,
+  "text": "Drobne uszkodzenia nie wstrzymują zwrotu pozostałej części kaucji.",
+  "highlight": null
+ }
+]

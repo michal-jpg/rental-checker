@@ -38,8 +38,8 @@ def changed(case_id, part, **values):
 def test_scoring_notices_a_problem_called_fine():
     result = changed("d15", "deposit_return", starts_from="vacating", quote="Kaucja za mieszkanie zostanie zwrócona w ciągu 10 dni")
     assert result["could_not_tell"] == ["R2"] and not result["all_right"]
-    result = changed("d09", "deductions", scope="owed_by_tenant")
-    assert result["called_fine"] == ["R2-deductions"] and result["wrong_facts"] == ["deductions.scope"]
+    result = changed("d10", "indexation", excluded=False)
+    assert result["called_fine"] == ["R2-indexation"] and result["wrong_facts"] == ["indexation.excluded"]
 
 
 def test_scoring_notices_a_false_alarm():

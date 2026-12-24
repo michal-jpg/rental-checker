@@ -143,6 +143,49 @@ def test_open_ended_deductions_are_worth_checking_never_a_conflict():
     assert [(f.rule_id, f.status) for f in found] == [("R2", OK), ("R2-deductions", CHECK)]
 
 
+FINE = "Za naruszenie zakazu podnajmu Najemca zapłaci karę 1 000 zł"
+
+
+def test_a_real_quote_about_something_else_does_not_prove_a_deduction_clause():
+    """Bielik 11B did this in 16 of 24 leases. A quote must be real *and* about deductions."""
+    no_deductions = f"{GOOD.quote}. {FINE}."
+    assert len(findings(GOOD, no_deductions, deductions=deductions("other_or_vague", FINE))) == 1
+    # Here the lease does mention deductions, so the wrong quote may hide a real clause: say we don't know.
+    assert findings(GOOD, f"{CONTRACT} {FINE}.", deductions=deductions("other_or_vague", FINE))[1].status == UNKNOWN
+
+
+@pytest.mark.parametrize("quote", [
+    "Z kaucji potrąca się koszt malowania niezależnie od stanu lokalu",
+    "Kaucja jest pomniejszana o koszt sprzątania bez względu na czystość mieszkania",
+    "Każdorazowo z kaucji pokrywa się odświeżenie ścian",
+    "Po każdym najmie z kaucji opłaca się malowanie",
+])
+def test_costs_charged_whatever_the_tenant_did_are_worth_checking(quote):
+    """Even if the AI calls them ordinary: paying for damage depends on damage, these don't."""
+    found = findings(GOOD, f"{CONTRACT} {quote}.", deductions=deductions("owed_by_tenant", quote))
+    assert [(f.rule_id, f.status) for f in found] == [("R2", OK), ("R2-deductions", CHECK)]
+
+
+@pytest.mark.parametrize("quote", [
+    "Z kaucji pokrywa się naprawę szkód wyrządzonych przez Najemcę",
+    "Kaucja będzie pomniejszona o zaległy czynsz",
+    "Kaucja służy pokryciu zaległości Najemcy",
+])
+def test_costs_that_depend_on_the_tenant_add_no_finding(quote):
+    assert len(findings(GOOD, f"{CONTRACT} {quote}.", deductions=deductions("owed_by_tenant", quote))) == 1
+
+
+def test_only_the_deduction_quote_decides_if_a_cost_is_mandatory():
+    lease = f"{CONTRACT} Opłata za parking jest płatna niezależnie od czynszu."
+    assert len(findings(GOOD, lease, deductions=deductions("owed_by_tenant", "Potrąci zaległy czynsz"))) == 1
+
+
+def test_a_line_break_does_not_hide_a_deduction_clause():
+    quote = "Kaucja zabezpiecza koszty, które wskaże Wynajmujący"
+    lease = f"{GOOD.quote}. {quote}.".replace("Kaucja zabezpiecza", "Kaucja\nzabezpiecza")
+    assert findings(GOOD, lease, deductions=deductions("other_or_vague", quote))[1].status == CHECK
+
+
 def test_ordinary_deductions_add_no_finding():
     assert len(findings(GOOD, CONTRACT, deductions=deductions("owed_by_tenant", "Potrąci zaległy czynsz"))) == 1
 
