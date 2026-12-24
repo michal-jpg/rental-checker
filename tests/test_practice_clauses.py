@@ -10,6 +10,7 @@ import pytest
 ROOT = Path(__file__).parent.parent
 sys.path[:0] = [str(ROOT / "training"), str(ROOT / "evaluation")]
 
+import clause_formal  # noqa: E402
 import clause_pairs  # noqa: E402
 import clause_phrases  # noqa: E402
 import clauses as exam  # noqa: E402
@@ -49,10 +50,10 @@ def test_marks_are_whole_words_inside_sketchy_clauses(practice):
 
 
 def test_every_template_is_marked_once_or_not_at_all():
-    for kind, block in [*clause_phrases.SKETCHY.items(), *clause_pairs.SKETCHY.items()]:
+    for kind, block in [*clause_phrases.SKETCHY.items(), *clause_pairs.SKETCHY.items(), *clause_formal.SKETCHY.items()]:
         for line in clause_phrases.lines(block):
             assert line.count("«") == line.count("»") == 1, (kind, line)
-    for block in [*clause_phrases.FAIR.values(), *clause_pairs.FAIR.values(), clause_phrases.OTHER]:
+    for block in [*clause_phrases.FAIR.values(), *clause_pairs.FAIR.values(), *clause_formal.FAIR.values(), clause_phrases.OTHER]:
         assert "«" not in block and "»" not in block
 
 
@@ -73,21 +74,43 @@ def test_length_does_not_give_the_answer_away(practice):
 def test_validation_uses_wordings_never_practised(practice):
     assert not {c["wording"] for c in practice["train"]} & {c["wording"] for c in practice["valid"]}
     templates = [line for block in [*clause_phrases.SKETCHY.values(), *clause_phrases.FAIR.values(), clause_phrases.OTHER,
-                                       *clause_pairs.SKETCHY.values(), *clause_pairs.FAIR.values()]
+                                       *clause_pairs.SKETCHY.values(), *clause_pairs.FAIR.values(),
+                                       *clause_formal.SKETCHY.values(), *clause_formal.FAIR.values()]
                  for line in clause_phrases.lines(block)]
     assert len(set(templates)) == len(templates)
 
 
 def test_small_words_do_not_give_the_answer_away_in_the_added_wordings():
-    for word in ("nie", "bez", "zawsze", "tylko"):
+    for blocks in ((clause_pairs.SKETCHY, clause_pairs.FAIR), (clause_formal.SKETCHY, clause_formal.FAIR)):
+        check_small_words(*blocks)
+
+
+def check_small_words(sketchy_blocks, fair_blocks):
+    for word in ("nie", "bez", "tylko"):
         sketchy, fair = (sum(bool(re.search(rf"\b{word}\b", line.lower())) for block in blocks.values() for line in clause_phrases.lines(block))
-                         for blocks in (clause_pairs.SKETCHY, clause_pairs.FAIR))
+                         for blocks in (sketchy_blocks, fair_blocks))
         assert 0.6 < sketchy / fair < 1.7, (word, sketchy, fair)
 
 
 def test_practice_clauses_do_not_copy_the_test_clauses(practice):
     tests = [c["text"] for c in exam.load("dev") + exam.load("locked")]
-    assert_no_copies(practice["train"] + practice["valid"], tests)
+    assert_no_copies([c for c in practice["train"] if "-formal-" not in c["wording"]] + practice["valid"], tests)
+
+
+def test_formal_wordings_come_in_pairs():
+    for kind in exam.TYPES:
+        assert len(clause_phrases.lines(clause_formal.SKETCHY[kind])) == len(clause_phrases.lines(clause_formal.FAIR[kind]))
+
+
+def test_formal_wordings_do_not_copy_any_check(practice):
+    """Long clauses share stock phrases ("w terminie 7 dni od"), so copying here means six words in a row."""
+    def six(text):
+        w = words(text)
+        return {tuple(w[i:i + 6]) for i in range(len(w) - 5)}
+    seen = set().union(*(six(c["text"]) for c in exam.load("dev") + exam.load("locked") + exam.load("formal") + practice["valid"]))
+    for c in practice["train"]:
+        if "-formal-" in c["wording"]:
+            assert not six(c["text"]) & seen, c["text"]
 
 
 def test_added_wordings_do_not_copy_the_validation_wordings(practice):

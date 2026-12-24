@@ -1,0 +1,618 @@
+[
+ {
+  "id": "f01",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Najemca zwraca lokal wraz z kompletem kluczy w dniu zakończenia najmu. Za każdy brakujący lub uszkodzony klucz Najemca zapłaci 450 zł, niezależnie od rzeczywistego kosztu jego dorobienia. Zwrot kluczy odnotowuje się w protokole zdawczo-odbiorczym podpisanym przez obie Strony.",
+  "highlight": "Za każdy brakujący lub uszkodzony klucz Najemca zapłaci 450 zł, niezależnie od rzeczywistego kosztu jego dorobienia",
+  "author": "agent"
+ },
+ {
+  "id": "f02",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Wyposażenie pokoju w domu studenckim określa karta wyposażenia podpisana przy zakwaterowaniu. W razie stwierdzenia uszkodzeń mieszkaniec uiszcza opłaty zryczałtowane: materac 700 zł, krzesło 280 zł, lampka biurkowa 150 zł, bez względu na wiek i stopień zużycia przedmiotu. Należność płatna jest w terminie 7 dni od wezwania.",
+  "highlight": "opłaty zryczałtowane: materac 700 zł, krzesło 280 zł, lampka biurkowa 150 zł, bez względu na wiek i stopień zużycia przedmiotu",
+  "author": "agent"
+ },
+ {
+  "id": "f03",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Najemca zobowiązany jest utrzymywać podłogi w należytym stanie i stosować podkładki filcowe pod meblami. W przypadku zarysowania paneli Wynajmujący naliczy kwotę 2 000 zł za każde pomieszczenie, bez obowiązku wykazywania wysokości poniesionej szkody. Kwota ta zostanie doliczona do czynszu za następny miesiąc.",
+  "highlight": "Wynajmujący naliczy kwotę 2 000 zł za każde pomieszczenie, bez obowiązku wykazywania wysokości poniesionej szkody",
+  "author": "agent"
+ },
+ {
+  "id": "f04",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Sprzęt gospodarstwa domowego przekazano Najemcy w stanie sprawnym. Najemca obsługuje urządzenia zgodnie z instrukcją, a o awariach informuje w ciągu 2 dni. Jeżeli awaria powstanie z winy Najemcy, zapłaci on ryczałt w wysokości 1 800 zł za każde urządzenie, także wtedy, gdy naprawa okaże się tańsza.",
+  "highlight": "zapłaci on ryczałt w wysokości 1 800 zł za każde urządzenie, także wtedy, gdy naprawa okaże się tańsza",
+  "author": "agent"
+ },
+ {
+  "id": "f05",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Strony ustalają, że szkody w lokalu rozliczane będą według cennika stanowiącego załącznik nr 4 do umowy. Stawki cennika są ostateczne i należą się Wynajmującemu również wówczas, gdy naprawa nie zostanie wykonana. W szczególności za pęknięcie płyty indukcyjnej Najemca zapłaci 2 400 zł, a za uszkodzenie umywalki 900 zł.",
+  "highlight": "Stawki cennika są ostateczne i należą się Wynajmującemu również wówczas, gdy naprawa nie zostanie wykonana",
+  "author": "agent"
+ },
+ {
+  "id": "f06",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "W razie utraty karty dostępu do budynku Najemca niezwłocznie zawiadamia administrację w celu jej zablokowania. Za utratę karty pobierana jest stała opłata 600 zł, której wysokość nie zależy od kosztu wydania nowej karty. Nowa karta wydawana jest w dni robocze w godzinach od 9.00 do 15.00.",
+  "highlight": "Za utratę karty pobierana jest stała opłata 600 zł, której wysokość nie zależy od kosztu wydania nowej karty",
+  "author": "agent"
+ },
+ {
+  "id": "f07",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Po zakończeniu najmu Strony dokonają oględzin lokalu i porównają jego stan z protokołem wydania. Za każdy otwór w ścianie Najemca zapłaci 200 zł, a za każdą plamę na tapicerce 350 zł, bez względu na faktyczny koszt usunięcia. Rozliczenie nastąpi w ciągu 14 dni od oględzin.",
+  "highlight": "Za każdy otwór w ścianie Najemca zapłaci 200 zł, a za każdą plamę na tapicerce 350 zł, bez względu na faktyczny koszt usunięcia",
+  "author": "agent"
+ },
+ {
+  "id": "f08",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Najemca odpowiada za naczynia, sztućce i tekstylia wymienione w spisie inwentarza. Braki ustala się przy zdaniu lokalu w obecności obu Stron. Tytułem uzupełnienia braków Najemca uiści jednorazowo 1 200 zł, choćby brakowało tylko pojedynczych przedmiotów o niższej wartości. Zapłata następuje przelewem na rachunek Wynajmującego.",
+  "highlight": "Tytułem uzupełnienia braków Najemca uiści jednorazowo 1 200 zł, choćby brakowało tylko pojedynczych przedmiotów o niższej wartości",
+  "author": "agent"
+ },
+ {
+  "id": "f09",
+  "type": null,
+  "sketchy": false,
+  "text": "W razie zagubienia klucza Najemca zwraca Wynajmującemu rzeczywisty koszt jego dorobienia, wykazany rachunkiem zakładu ślusarskiego. Wymiana całej wkładki obciąża Najemcę tylko wtedy, gdy była konieczna ze względów bezpieczeństwa. Zwrot kosztów następuje w terminie 14 dni od okazania rachunku.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f10",
+  "type": null,
+  "sketchy": false,
+  "text": "Mieszkaniec domu studenckiego odpowiada za zawinione uszkodzenie wyposażenia pokoju. Wysokość należności odpowiada udokumentowanemu kosztowi naprawy, a gdy naprawa jest niemożliwa, aktualnej wartości przedmiotu z uwzględnieniem jego wieku i zużycia. Mieszkaniec otrzymuje kopię faktury i może wnieść uwagi w ciągu 14 dni.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f11",
+  "type": null,
+  "sketchy": false,
+  "text": "Za zarysowania paneli przekraczające zwykłe zużycie Najemca zwróci koszt naprawy uszkodzonego fragmentu, potwierdzony fakturą wykonawcy. Jeżeli przewidywany koszt przekracza 1 000 zł, Wynajmujący przedstawi wcześniej kosztorys. Najemca może w terminie 10 dni zaproponować innego fachowca lub samodzielnie zlecić naprawę.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f12",
+  "type": null,
+  "sketchy": false,
+  "text": "Jeżeli urządzenie gospodarstwa domowego ulegnie awarii wskutek niewłaściwego używania przez Najemcę, pokrywa on faktyczny koszt naprawy wynikający z faktury serwisu. Awarie spowodowane wiekiem urządzenia lub wadą fabryczną usuwa Wynajmujący na własny koszt w ciągu 14 dni od zgłoszenia.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f13",
+  "type": null,
+  "sketchy": false,
+  "text": "Załącznik nr 4 zawiera szacunkowe ceny elementów wyposażenia i ma charakter wyłącznie informacyjny. Podstawą rozliczenia szkody jest rzeczywisty wydatek poniesiony przez Wynajmującego i potwierdzony rachunkiem, pomniejszony o wartość wynikającą z naturalnego zużycia. Najemca otrzymuje rozliczenie na piśmie w ciągu 21 dni.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f14",
+  "type": null,
+  "sketchy": false,
+  "text": "W przypadku utraty karty dostępu Najemca niezwłocznie zawiadamia administrację budynku, która ją blokuje. Najemca pokrywa koszt nowej karty w wysokości faktycznie zapłaconej przez Wynajmującego dostawcy systemu, zgodnie z okazaną fakturą. Pierwsza wymiana karty uszkodzonej wskutek zwykłego używania jest bezpłatna.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f15",
+  "type": null,
+  "sketchy": false,
+  "text": "Przy zdaniu lokalu Strony porównają jego stan z protokołem wydania i dokumentacją fotograficzną. Najemca pokrywa koszty usunięcia szkód, które spowodował, w wysokości wynikającej z rachunków. Otwory po zawieszeniu obrazów oraz drobne ślady użytkowania uznaje się za zwykłe zużycie, za które opłaty się nie należą.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f16",
+  "type": null,
+  "sketchy": false,
+  "text": "Braki w wyposażeniu kuchni ustala się na podstawie spisu inwentarza sporządzonego w dniu wydania lokalu. Najemca może uzupełnić brakujące przedmioty rzeczami podobnej jakości w terminie 7 dni. W przeciwnym razie zwraca udokumentowany koszt ich zakupu, z uwzględnieniem zużycia przedmiotów utraconych.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f17",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Najemca zwraca lokal opróżniony z rzeczy osobistych i posprzątany. Przed zdaniem lokalu Najemca na własny koszt odmaluje wszystkie ściany i sufity farbą w kolorze białym, niezależnie od ich stanu. Wykonanie prac potwierdza się w protokole zdawczo-odbiorczym.",
+  "highlight": "Przed zdaniem lokalu Najemca na własny koszt odmaluje wszystkie ściany i sufity farbą w kolorze białym, niezależnie od ich stanu",
+  "author": "agent"
+ },
+ {
+  "id": "f18",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Najemca dokonuje drobnych napraw obciążających go zgodnie z przepisami prawa. Ponadto Najemca zobowiązuje się odświeżać powłoki malarskie w całym lokalu co 24 miesiące, choćby nie nosiły śladów zabrudzeń. O zakończeniu prac Najemca powiadomi administrację spółdzielni w terminie 7 dni.",
+  "highlight": "Najemca zobowiązuje się odświeżać powłoki malarskie w całym lokalu co 24 miesiące, choćby nie nosiły śladów zabrudzeń",
+  "author": "agent"
+ },
+ {
+  "id": "f19",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Z chwilą zakończenia umowy Strony sporządzą protokół stanu lokalu i odczytają liczniki. Koszt malowania mieszkania po zakończeniu najmu w kwocie 2 600 zł ponosi w każdym przypadku Najemca. Kwota ta płatna jest przelewem najpóźniej w dniu wydania kluczy.",
+  "highlight": "Koszt malowania mieszkania po zakończeniu najmu w kwocie 2 600 zł ponosi w każdym przypadku Najemca",
+  "author": "agent"
+ },
+ {
+  "id": "f20",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Lokal wydano Najemcy po remoncie, ze ścianami pomalowanymi w marcu. Normalne zużycie lokalu nie obciąża Najemcy, z wyjątkiem powłok malarskich, które Najemca odnowi na swój koszt przed wyprowadzką także wtedy, gdy zużyły się wyłącznie wskutek prawidłowego używania. Prace należy wykonać z należytą starannością.",
+  "highlight": "z wyjątkiem powłok malarskich, które Najemca odnowi na swój koszt przed wyprowadzką także wtedy, gdy zużyły się wyłącznie wskutek prawidłowego używania",
+  "author": "agent"
+ },
+ {
+  "id": "f21",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Mieszkaniec zwalnia pokój najpóźniej ostatniego dnia semestru do godziny 12.00. Przy wykwaterowaniu uczelnia pobiera od każdego mieszkańca opłatę 380 zł na odmalowanie pokoju, bez względu na długość pobytu i stan ścian. Opłatę uiszcza się w kasie uczelni albo przelewem.",
+  "highlight": "uczelnia pobiera od każdego mieszkańca opłatę 380 zł na odmalowanie pokoju, bez względu na długość pobytu i stan ścian",
+  "author": "agent"
+ },
+ {
+  "id": "f22",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Jeżeli najem trwał dłużej niż 12 miesięcy, Najemca zleci profesjonalnej firmie malowanie wszystkich pomieszczeń i przedstawi Wynajmującemu fakturę, nawet jeśli ściany nie są uszkodzone. Brak faktury uprawnia Wynajmującego do zlecenia prac na koszt Najemcy. Wybór firmy należy do Najemcy.",
+  "highlight": "Najemca zleci profesjonalnej firmie malowanie wszystkich pomieszczeń i przedstawi Wynajmującemu fakturę, nawet jeśli ściany nie są uszkodzone",
+  "author": "agent"
+ },
+ {
+  "id": "f23",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Najemca utrzymuje lokal w czystości i wietrzy pomieszczenia. Wynajmujący usuwa wady instalacji i stolarki okiennej. Ściany kuchni i łazienki Najemca maluje raz w roku na własny koszt, bez względu na to, czy wymagają odnowienia, używając farb zmywalnych odpornych na wilgoć.",
+  "highlight": "Ściany kuchni i łazienki Najemca maluje raz w roku na własny koszt, bez względu na to, czy wymagają odnowienia",
+  "author": "agent"
+ },
+ {
+  "id": "f24",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Strony zgodnie przyjmują, że lokal został wydany w stanie dobrym. Najemca nie odpowiada za wady ukryte budynku. Przy zwrocie lokalu ściany mają być świeżo pomalowane staraniem Najemcy, a ślady zwykłego używania nie zwalniają go z tego obowiązku. Dopuszcza się wyłącznie kolory zgodne z protokołem wydania.",
+  "highlight": "Przy zwrocie lokalu ściany mają być świeżo pomalowane staraniem Najemcy, a ślady zwykłego używania nie zwalniają go z tego obowiązku",
+  "author": "agent"
+ },
+ {
+  "id": "f25",
+  "type": null,
+  "sketchy": false,
+  "text": "Najemca zwraca lokal posprzątany i opróżniony ze swoich rzeczy. Nie ma obowiązku malowania ścian, jeżeli ich stan wynika ze zwykłego używania. Koszt usunięcia plam lub uszkodzeń powłoki spowodowanych przez Najemcę pokrywa on wyłącznie w odniesieniu do zniszczonej powierzchni, na podstawie rachunku.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f26",
+  "type": null,
+  "sketchy": false,
+  "text": "Odnawianie powłok malarskich w lokalu należy do spółdzielni, która wykonuje je na własny koszt nie rzadziej niż co 5 lat. Termin prac uzgadnia się z Najemcą co najmniej 14 dni wcześniej. Najemca udostępnia pomieszczenia i zabezpiecza swoje rzeczy osobiste.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f27",
+  "type": null,
+  "sketchy": false,
+  "text": "Po zakończeniu najmu Wynajmujący na własny koszt odmaluje lokal przed przekazaniem go kolejnej osobie. Najemca nie uczestniczy w kosztach tych prac, chyba że trwale zabrudził ściany. W takim przypadku zwraca udokumentowaną część kosztów dotyczącą zabrudzonych ścian.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f29",
+  "type": null,
+  "sketchy": false,
+  "text": "Pokój w domu studenckim odnawiany jest przez uczelnię w przerwie wakacyjnej, bez pobierania opłat od mieszkańców. Mieszkaniec odpowiada jedynie za rysunki, naklejki i inne zawinione uszkodzenia ścian, a należność ustala się według rzeczywistego kosztu ich usunięcia, po okazaniu mu rachunku.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f30",
+  "type": null,
+  "sketchy": false,
+  "text": "Wyblaknięcie farby, drobne rysy oraz ślady po meblach powstałe w czasie najmu stanowią normalne zużycie i nie obciążają Najemcy. Malowania na koszt Najemcy można żądać tylko wtedy, gdy ściana została przez niego zalana, porysowana kredkami lub w podobny sposób uszkodzona.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f31",
+  "type": null,
+  "sketchy": false,
+  "text": "Najemca niezwłocznie zgłasza zawilgocenie ścian kuchni i łazienki. Jeżeli przyczyną jest wada wentylacji lub instalacji, Wynajmujący usuwa ją i odnawia powłokę malarską na własny koszt w terminie 30 dni. Najemca pokrywa koszty tylko wtedy, gdy zawilgocenie spowodował, trwale zasłaniając kratki wentylacyjne.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f32",
+  "type": null,
+  "sketchy": false,
+  "text": "Stan ścian w dniu wydania lokalu dokumentują fotografie dołączone do protokołu. Przy zwrocie lokalu Najemca naprawia wyłącznie te uszkodzenia tynku i farby, które sam spowodował i które przekraczają skutki prawidłowego używania. Pozostałe prace malarskie wykonuje i opłaca Wynajmujący.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f33",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "Wynajmujący ma prawo kontrolować stan techniczny lokalu oraz sposób jego używania. W tym celu może wejść do lokalu w dowolnym czasie, także pod nieobecność Najemcy i bez uprzedniego zawiadomienia. Z kontroli sporządza się notatkę, której kopię Najemca otrzymuje w ciągu 7 dni.",
+  "highlight": "może wejść do lokalu w dowolnym czasie, także pod nieobecność Najemcy i bez uprzedniego zawiadomienia",
+  "author": "agent"
+ },
+ {
+  "id": "f34",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "W okresie wypowiedzenia Najemca umożliwia prezentację lokalu osobom zainteresowanym jego wynajęciem. O wizycie pośrednik powiadomi Najemcę wiadomością SMS najpóźniej godzinę wcześniej, a brak odpowiedzi nie wstrzymuje wejścia. Prezentacja nie powinna trwać dłużej niż 30 minut.",
+  "highlight": "O wizycie pośrednik powiadomi Najemcę wiadomością SMS najpóźniej godzinę wcześniej, a brak odpowiedzi nie wstrzymuje wejścia",
+  "author": "agent"
+ },
+ {
+  "id": "f36",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "Wynajmujący zachowuje jeden komplet kluczy do lokalu, przechowywany w zamkniętej kopercie. Przedstawiciel Wynajmującego może użyć tych kluczy w celu sprawdzenia porządku w mieszkaniu, informując o tym Najemcę dopiero po zakończeniu wizyty. Najemca nie może wymienić zamka bez przekazania nowego klucza.",
+  "highlight": "Przedstawiciel Wynajmującego może użyć tych kluczy w celu sprawdzenia porządku w mieszkaniu, informując o tym Najemcę dopiero po zakończeniu wizyty",
+  "author": "agent"
+ },
+ {
+  "id": "f37",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "Pracownicy domu studenckiego dbają o bezpieczeństwo i stan sanitarny pokoi. Kierownik obiektu lub upoważniony pracownik może wejść do pokoju o każdej porze bez zapowiedzi, w celu sprawdzenia czystości. O stwierdzonych nieprawidłowościach mieszkaniec zostanie poinformowany pisemnie w terminie 3 dni.",
+  "highlight": "Kierownik obiektu lub upoważniony pracownik może wejść do pokoju o każdej porze bez zapowiedzi, w celu sprawdzenia czystości",
+  "author": "agent"
+ },
+ {
+  "id": "f39",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "Właściciel zamierza sprzedać lokal, o czym Najemca został poinformowany. W każdą sobotę między 9.00 a 18.00 Wynajmujący może wprowadzać do lokalu potencjalnych nabywców bez wcześniejszego umawiania godziny. Najemcy przysługuje prawo obecności podczas oględzin. Zmiana właściciela nie powoduje rozwiązania umowy.",
+  "highlight": "W każdą sobotę między 9.00 a 18.00 Wynajmujący może wprowadzać do lokalu potencjalnych nabywców bez wcześniejszego umawiania godziny",
+  "author": "agent"
+ },
+ {
+  "id": "f40",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "Raz na kwartał Wynajmujący odczytuje liczniki wody i energii oraz ocenia stan wyposażenia. Wizyta może odbyć się tego samego dnia, w którym Najemca otrzyma zawiadomienie, a jego zgoda na termin nie jest wymagana. Odczyty stanowią podstawę rozliczenia mediów w ciągu 21 dni.",
+  "highlight": "Wizyta może odbyć się tego samego dnia, w którym Najemca otrzyma zawiadomienie, a jego zgoda na termin nie jest wymagana",
+  "author": "agent"
+ },
+ {
+  "id": "f41",
+  "type": null,
+  "sketchy": false,
+  "text": "Wynajmujący może skontrolować stan lokalu nie częściej niż raz na 6 miesięcy, w terminie uzgodnionym z Najemcą co najmniej 7 dni wcześniej. Kontrola odbywa się w obecności Najemcy lub wskazanej przez niego osoby, a jej wynik Strony potwierdzają w notatce.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f42",
+  "type": null,
+  "sketchy": false,
+  "text": "W okresie wypowiedzenia Najemca umożliwi prezentację lokalu osobom zainteresowanym, w dniach i godzinach wcześniej z nim uzgodnionych. Pośrednik proponuje co najmniej dwa terminy z wyprzedzeniem 3 dni. Bez potwierdzenia przez Najemcę wizyta się nie odbywa.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f43",
+  "type": null,
+  "sketchy": false,
+  "text": "O corocznym przeglądzie instalacji gazowej spółdzielnia zawiadamia Najemcę na piśmie z wyprzedzeniem 14 dni. Jeżeli zaproponowany termin mu nie odpowiada, Najemca uzgadnia z administracją inny dzień, przypadający w ciągu kolejnych 3 tygodni. Przegląd odbywa się w obecności domownika.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f44",
+  "type": null,
+  "sketchy": false,
+  "text": "Wynajmujący przechowuje zapasowy komplet kluczy w zaplombowanej kopercie. Może go użyć bez zgody Najemcy wyłącznie w razie awarii grożącej szkodą, takiej jak pożar lub pęknięcie rury, gdy nie można skontaktować się z Najemcą. O wejściu niezwłocznie go zawiadamia i sporządza protokół.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f45",
+  "type": null,
+  "sketchy": false,
+  "text": "Pracownicy domu studenckiego wchodzą do pokoju po uzgodnieniu terminu z mieszkańcem, co najmniej 48 godzin wcześniej. Wejście bez uzgodnienia dopuszczalne jest tylko w sytuacji bezpośredniego zagrożenia życia, zdrowia lub mienia. Każde takie wejście odnotowuje się w rejestrze dostępnym dla mieszkańca.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f46",
+  "type": null,
+  "sketchy": false,
+  "text": "Po otrzymaniu zgłoszenia usterki administrator kontaktuje się z Najemcą w ciągu 2 dni roboczych i ustala z nim dogodny termin naprawy. Ekipa remontowa wchodzi do lokalu wyłącznie w uzgodnionym czasie. Najemca może wyznaczyć osobę, która udostępni lokal w jego imieniu.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f47",
+  "type": null,
+  "sketchy": false,
+  "text": "Jeżeli Wynajmujący zamierza sprzedać lokal, oględziny z udziałem nabywców odbywają się po uprzednim umówieniu godziny z Najemcą. Strony ustalają nie więcej niż dwie wizyty w tygodniu. Najemca może z ważnych powodów przełożyć wizytę, proponując inny termin w ciągu 5 dni.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f48",
+  "type": null,
+  "sketchy": false,
+  "text": "Odczyt liczników następuje raz na kwartał w terminie wspólnie ustalonym przez Strony. Najemca może zamiast wizyty przesłać fotografie wskazań pocztą elektroniczną do piątego dnia miesiąca. Wynajmujący nie wchodzi do lokalu bez zgody Najemcy, z wyjątkiem nagłej awarii wymagającej natychmiastowej interwencji.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f49",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Lokal przeznaczony jest wyłącznie na cele mieszkaniowe Najemcy. Najemca przestrzega regulaminu porządku domowego. Przyjmowanie gości na noc wymaga każdorazowo pisemnej zgody Wynajmującego, udzielonej co najmniej 3 dni wcześniej. Najemca odpowiada za szkody wyrządzone przez osoby, które wpuścił do lokalu.",
+  "highlight": "Przyjmowanie gości na noc wymaga każdorazowo pisemnej zgody Wynajmującego, udzielonej co najmniej 3 dni wcześniej",
+  "author": "agent"
+ },
+ {
+  "id": "f50",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Lokal wynajmowany jest wraz z pełnym umeblowaniem opisanym w załączniku nr 2. Najemca nie może wnosić własnych mebli, lamp ani dywanów, nawet jeżeli nie wymagają one montażu. Wyposażenie należące do Wynajmującego podlega zwrotowi w stanie niepogorszonym ponad zwykłe zużycie.",
+  "highlight": "Najemca nie może wnosić własnych mebli, lamp ani dywanów, nawet jeżeli nie wymagają one montażu",
+  "author": "agent"
+ },
+ {
+  "id": "f51",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Mieszkańcy domu studenckiego szanują prawo innych osób do nauki i wypoczynku. Mieszkaniec zobowiązany jest wracać do budynku przed godziną 23.00, a późniejszy powrót wymaga usprawiedliwienia u kierownika. Korzystanie z pralni odbywa się według zapisów prowadzonych w recepcji.",
+  "highlight": "Mieszkaniec zobowiązany jest wracać do budynku przed godziną 23.00, a późniejszy powrót wymaga usprawiedliwienia u kierownika",
+  "author": "agent"
+ },
+ {
+  "id": "f52",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Najemca utrzymuje kuchnię w czystości i korzysta z okapu podczas gotowania. Zabrania się smażenia oraz przygotowywania potraw o intensywnym zapachu, a gotowanie dozwolone jest tylko między 12.00 a 18.00. Odpady należy segregować i wynosić do altany śmietnikowej.",
+  "highlight": "Zabrania się smażenia oraz przygotowywania potraw o intensywnym zapachu, a gotowanie dozwolone jest tylko między 12.00 a 18.00",
+  "author": "agent"
+ },
+ {
+  "id": "f53",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "W lokalu mogą zamieszkiwać wyłącznie osoby wymienione w umowie. Najemca zawiadomi Wynajmującego o nawiązaniu stałego związku lub ciąży w terminie 14 dni, co może stanowić podstawę rozwiązania umowy. Zmiana adresu korespondencyjnego wymaga zawiadomienia w formie pisemnej lub elektronicznej.",
+  "highlight": "Najemca zawiadomi Wynajmującego o nawiązaniu stałego związku lub ciąży w terminie 14 dni, co może stanowić podstawę rozwiązania umowy",
+  "author": "agent"
+ },
+ {
+  "id": "f54",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Najemca nie dokonuje przeróbek instalacji bez zgody Wynajmującego. Zakazuje się ustawiania w lokalu prywatnych fotografii, roślin doniczkowych i ozdób świątecznych, również na meblach. Po zakończeniu najmu Najemca usuwa swoje rzeczy i przekazuje lokal w terminie uzgodnionym przez Strony.",
+  "highlight": "Zakazuje się ustawiania w lokalu prywatnych fotografii, roślin doniczkowych i ozdób świątecznych, również na meblach",
+  "author": "agent"
+ },
+ {
+  "id": "f55",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Czynsz obejmuje opłatę za wodę do wysokości przeciętnego zużycia, a nadwyżka rozliczana jest według licznika. Najemca może korzystać z prysznica najwyżej raz dziennie, przez 10 minut, a z pralki tylko w soboty. Usterki armatury należy zgłaszać niezwłocznie administratorowi.",
+  "highlight": "Najemca może korzystać z prysznica najwyżej raz dziennie, przez 10 minut, a z pralki tylko w soboty",
+  "author": "agent"
+ },
+ {
+  "id": "f56",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Najemca korzysta z pokoju oraz ze wspólnej kuchni i łazienki. Odwiedziny osób trzecich dozwolone są jedynie w niedziele do godziny 17.00, po uprzednim podaniu Wynajmującemu ich imion i nazwisk. Części wspólne sprzątane są na zmianę według grafiku ustalonego przez mieszkańców.",
+  "highlight": "Odwiedziny osób trzecich dozwolone są jedynie w niedziele do godziny 17.00, po uprzednim podaniu Wynajmującemu ich imion i nazwisk",
+  "author": "agent"
+ },
+ {
+  "id": "f57",
+  "type": null,
+  "sketchy": false,
+  "text": "Lokal przeznaczony jest wyłącznie na cele mieszkaniowe. Najemca może swobodnie przyjmować gości, także na noc, dbając o to, by nie zakłócali spokoju sąsiadów. Oddanie lokalu w podnajem lub do stałego bezpłatnego używania osobie trzeciej wymaga pisemnej zgody Wynajmującego.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f58",
+  "type": null,
+  "sketchy": false,
+  "text": "Najemca może wstawić do lokalu własne meble i urządzić go według swojego uznania. Zmiany trwale ingerujące w lokal, w szczególności wyburzanie ścian lub przerabianie instalacji, wymagają uprzedniej pisemnej zgody Wynajmującego. Meble Wynajmującego Najemca może po uzgodnieniu przenieść do komórki lokatorskiej.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f59",
+  "type": null,
+  "sketchy": false,
+  "text": "W domu studenckim obowiązuje cisza nocna w godzinach od 22.00 do 6.00. W tym czasie mieszkańcy ograniczają hałas w pokojach i na korytarzach. Wejście do budynku jest możliwe przez całą dobę za pomocą karty mieszkańca, a godziny powrotu nie podlegają kontroli.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f60",
+  "type": null,
+  "sketchy": false,
+  "text": "W lokalu, na klatce schodowej i w windzie obowiązuje zakaz palenia tytoniu oraz używania papierosów elektronicznych. Na balkonie nie wolno używać grilla węglowego ze względu na bezpieczeństwo pożarowe. Najemca korzysta z kuchni bez innych ograniczeń, utrzymując drożność wentylacji.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f61",
+  "type": null,
+  "sketchy": false,
+  "text": "Najemca podaje Wynajmującemu liczbę osób stale zamieszkujących w lokalu wyłącznie w celu rozliczenia opłat za wywóz odpadów. Zmianę tej liczby zgłasza w ciągu 14 dni. Najemca nie ma obowiązku ujawniania informacji o swoim życiu rodzinnym, stanie zdrowia ani wyznaniu.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f62",
+  "type": null,
+  "sketchy": false,
+  "text": "Najemca może wieszać obrazy i półki oraz dekorować lokal, używając typowych kołków i haczyków. Wiercenie w ścianach łazienki, w których przebiegają instalacje, wymaga wcześniejszego uzgodnienia z Wynajmującym. Prace powodujące hałas wykonuje się w dni robocze od 8.00 do 18.00.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f63",
+  "type": null,
+  "sketchy": false,
+  "text": "Ze względu na spokój sąsiadów Najemca nie uruchamia pralki ani odkurzacza w czasie ciszy nocnej, to jest od 22.00 do 6.00. Poza tymi godzinami korzysta z urządzeń bez ograniczeń. Zużycie wody i energii rozliczane jest według wskazań liczników.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f64",
+  "type": null,
+  "sketchy": false,
+  "text": "Najemca nie prowadzi w lokalu działalności gospodarczej połączonej z przyjmowaniem klientów ani najmu krótkoterminowego. Praca zdalna i nauka w lokalu są dozwolone. Rowerów nie wolno pozostawiać na klatce schodowej, ponieważ stanowi ona drogę ewakuacyjną, lecz można je przechowywać w rowerowni.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f65",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Najemca wpłaca kaucję w wysokości 3 600 zł przed wydaniem lokalu. Kaucja podlega zwrotowi w ciągu 30 dni od opróżnienia lokalu. W razie stwierdzenia jakiegokolwiek uszkodzenia, bez względu na jego rozmiar, kaucja przepada w całości na rzecz Wynajmującego. Od kaucji nie nalicza się odsetek.",
+  "highlight": "W razie stwierdzenia jakiegokolwiek uszkodzenia, bez względu na jego rozmiar, kaucja przepada w całości na rzecz Wynajmującego",
+  "author": "agent"
+ },
+ {
+  "id": "f66",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Najemca płaci czynsz w kwocie 2 750 zł do dziesiątego dnia każdego miesiąca. Jednokrotne opóźnienie w zapłacie, choćby o jeden dzień, powoduje utratę całej kaucji, niezależnie od późniejszego uregulowania należności. Za dzień zapłaty uważa się dzień uznania rachunku bankowego Wynajmującego.",
+  "highlight": "Jednokrotne opóźnienie w zapłacie, choćby o jeden dzień, powoduje utratę całej kaucji",
+  "author": "agent"
+ },
+ {
+  "id": "f67",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Mieszkaniec wpłaca kaucję 800 zł przy zakwaterowaniu. Wykwaterowanie następuje po oddaniu kluczy i podpisaniu karty obiegowej. Pozostawienie pokoju nieposprzątanego skutkuje zatrzymaniem pełnej kwoty kaucji, bez względu na koszt sprzątania. Rzeczy pozostawione w pokoju przechowuje się przez 30 dni.",
+  "highlight": "Pozostawienie pokoju nieposprzątanego skutkuje zatrzymaniem pełnej kwoty kaucji, bez względu na koszt sprzątania",
+  "author": "agent"
+ },
+ {
+  "id": "f68",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Kaucja w kwocie 5 000 zł zabezpiecza roszczenia Wynajmującego z tytułu umowy. W przypadku naruszenia któregokolwiek postanowienia regulaminu budynku Wynajmujący zatrzyma kaucję w całości, nawet jeżeli nie poniósł szkody. O zatrzymaniu kaucji Wynajmujący zawiadomi Najemcę na piśmie w terminie 14 dni.",
+  "highlight": "W przypadku naruszenia któregokolwiek postanowienia regulaminu budynku Wynajmujący zatrzyma kaucję w całości, nawet jeżeli nie poniósł szkody",
+  "author": "agent"
+ },
+ {
+  "id": "f69",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Zwrot lokalu następuje ostatniego dnia najmu do godziny 14.00. Jeżeli Najemca przekaże lokal po tej godzinie, traci prawo do zwrotu kaucji w pełnej wysokości 4 200 zł, niezależnie od długości opóźnienia. Strony sporządzają protokół zawierający stany liczników i opis wyposażenia.",
+  "highlight": "Jeżeli Najemca przekaże lokal po tej godzinie, traci prawo do zwrotu kaucji w pełnej wysokości 4 200 zł, niezależnie od długości opóźnienia",
+  "author": "agent"
+ },
+ {
+  "id": "f70",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Kaucja wynosi 3 000 zł i zostaje zaksięgowana na rachunku agencji zarządzającej najmem. Po zakończeniu umowy agencja porówna stan lokalu ze spisem inwentarza. Brak choćby jednego przedmiotu ze spisu upoważnia agencję do zachowania całej kaucji bez rozliczania wartości braków. Oględziny odbywają się w obecności Najemcy.",
+  "highlight": "Brak choćby jednego przedmiotu ze spisu upoważnia agencję do zachowania całej kaucji bez rozliczania wartości braków",
+  "author": "agent"
+ },
+ {
+  "id": "f71",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Najemca może wypowiedzieć umowę z ważnych powodów, z zachowaniem miesięcznego okresu wypowiedzenia. Kaucja w kwocie 2 900 zł nie podlega wówczas zwrotowi w żadnej części, choćby Najemca uregulował wszystkie należności i zwrócił lokal w stanie nienaruszonym. Wypowiedzenie wymaga formy pisemnej.",
+  "highlight": "Kaucja w kwocie 2 900 zł nie podlega wówczas zwrotowi w żadnej części, choćby Najemca uregulował wszystkie należności i zwrócił lokal w stanie nienaruszonym",
+  "author": "agent"
+ },
+ {
+  "id": "f72",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Kaucję zwraca się w ciągu miesiąca od opróżnienia lokalu, przelewem na rachunek wskazany przez Najemcę. Warunkiem zwrotu jest brak jakichkolwiek rys, plam i innych śladów, a stwierdzenie choćby jednego oznacza zatrzymanie całości kaucji. Stan lokalu ocenia się na podstawie fotografii.",
+  "highlight": "Warunkiem zwrotu jest brak jakichkolwiek rys, plam i innych śladów, a stwierdzenie choćby jednego oznacza zatrzymanie całości kaucji",
+  "author": "agent"
+ },
+ {
+  "id": "f73",
+  "type": null,
+  "sketchy": false,
+  "text": "Najemca wpłaca kaucję w wysokości 3 600 zł. W ciągu 30 dni od opróżnienia lokalu Wynajmujący zwraca ją po potrąceniu udokumentowanych kosztów naprawy szkód zawinionych przez Najemcę. Do rozliczenia dołącza kopie rachunków. Zwykłe zużycie lokalu nie stanowi podstawy potrącenia.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f74",
+  "type": null,
+  "sketchy": false,
+  "text": "W razie opóźnienia w zapłacie czynszu Wynajmujący może naliczyć odsetki ustawowe za opóźnienie. Kaucja może zostać wykorzystana wyłącznie na pokrycie zaległości istniejących w dniu opróżnienia lokalu, w ich rzeczywistej wysokości. Pozostałą część Wynajmujący zwraca Najemcy w terminie 30 dni.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f75",
+  "type": null,
+  "sketchy": false,
+  "text": "Mieszkaniec wpłaca kaucję 800 zł, zwracaną w ciągu 21 dni od wykwaterowania. Jeżeli pokój wymaga dodatkowego sprzątania z winy mieszkańca, uczelnia potrąca jedynie rzeczywisty koszt tej usługi wykazany fakturą. Reszta kaucji przekazywana jest na wskazany rachunek bankowy.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f76",
+  "type": null,
+  "sketchy": false,
+  "text": "Kaucja w kwocie 5 000 zł zabezpiecza należności przysługujące Wynajmującemu w dniu opróżnienia lokalu. Samo naruszenie regulaminu budynku nie uprawnia do zatrzymania kaucji. Potrącić można tylko wymagalne kwoty wynikające z umowy i wykazane dokumentami, o czym Najemca otrzyma pisemne zestawienie.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f77",
+  "type": null,
+  "sketchy": false,
+  "text": "Jeżeli Najemca opóźni zwrot lokalu, płaci odszkodowanie odpowiadające czynszowi za faktyczną liczbę dni opóźnienia. Należność tę Wynajmujący może potrącić z kaucji wynoszącej 4 200 zł. Pozostała kwota podlega zwrotowi w ciągu miesiąca od dnia opróżnienia lokalu.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f78",
+  "type": null,
+  "sketchy": false,
+  "text": "Po zakończeniu umowy agencja porówna stan lokalu ze spisem inwentarza w obecności Najemcy. Z kaucji wynoszącej 3 000 zł potrąca wyłącznie aktualną wartość brakujących przedmiotów, ustaloną z uwzględnieniem zużycia. Rozliczenie wraz z nadwyżką przekazuje Najemcy w ciągu 14 dni.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f79",
+  "type": null,
+  "sketchy": false,
+  "text": "Wcześniejsze wypowiedzenie umowy przez Najemcę z ważnych powodów nie wpływa na jego prawo do zwrotu kaucji. Wynajmujący zwraca kwotę 2 900 zł w ciągu 30 dni od opróżnienia lokalu, pomniejszoną jedynie o niezapłacony czynsz i opłaty potwierdzone rachunkami dostawców.",
+  "highlight": null,
+  "author": "agent"
+ },
+ {
+  "id": "f80",
+  "type": null,
+  "sketchy": false,
+  "text": "Wynajmujący może zatrzymać całą kaucję tylko wtedy, gdy udokumentowane i należne mu kwoty są co najmniej równe jej wysokości. W pozostałych przypadkach zwraca nadwyżkę w ciągu 30 dni. Drobne rysy i ślady prawidłowego używania nie uzasadniają żadnych potrąceń.",
+  "highlight": null,
+  "author": "agent"
+ }
+]

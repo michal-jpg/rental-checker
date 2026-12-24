@@ -191,7 +191,36 @@ On the practice wordings, the retrained model found 32, 38 and 31 of 46 and wron
 | Formal and sketchy, flagged | 4 of 5 | **2 of 5** |
 | Formal and fair, wrongly flagged | 2 of 5 | 0 of 5 |
 
-Five is a small test, but it fits the three missed clauses. The practice data needs sketchy clauses in formal style too.
+Five is a small test, but it fits the three missed clauses.
+
+#### Formal style
+
+`training/clause_formal.py` adds 168 pairs of long, formal clauses for practice. Each sketchy one has a fair partner in the same style, so style gives nothing away. `evaluation/clauses_formal.json` checks the result with 77 other formal clauses (38 sketchy), written by an agent that never saw the practice data.
+
+| | Saved model before | With the pairs, three runs |
+|---|---|---|
+| Formal: sketchy found | 3 of 38 | **34, 36, 35 of 38** |
+| Formal: fair wrongly flagged | 1 of 39 | 1, 2, 2 of 39 |
+| Real leases: fair wrongly flagged | 1 of 190 | 2, 2, 2 of 190 |
+| Real leases: sketchy found | 0 of 3 | **0, 0, 0 of 3** |
+| New practice wordings: sketchy found | 32 of 46 | 36, 37, 36 of 46 |
+| New practice wordings: fair wrongly flagged | 9 of 50 | 6, 13, 9 of 50 |
+
+The practice pairs and this check were both written by AI from the same definitions, so the score is probably better than on real contracts. The three real sketchy clauses are still missed, even when the model warns from 10% certainty.
+
+#### Settings
+
+Changed one at a time on the same data, two runs each (three for the current settings):
+
+| | Formal found, of 38 | Formal false alarms, of 39 | New wordings found, of 46 | New wordings false alarms, of 50 | Real false alarms, of 190 |
+|---|---|---|---|---|---|
+| Current: learning rate 3e-5, 5 rounds | 34, 36, 35 | 1, 2, 2 | 36, 37, 36 | 6, 13, 9 | 2, 2, 2 |
+| Learning rate 1.5e-5 | 31, 30 | 1, 1 | 30, 32 | 7, 10 | 0, 2 |
+| Learning rate 6e-5 | 36, 36 | 2, 2 | 39, 35 | 8, 9 | 3, 3 |
+| 3 rounds | 32, 35 | 3, 3 | 32, 31 | 8, 11 | 1, 2 |
+| 8 rounds | 33, 36 | 2, 2 | 37, 37 | 6, 8 | 2, 2 |
+
+A lower learning rate and fewer rounds are worse. The other two are no better than luck could explain, so the settings stay. Better practice data changed far more than any setting.
 
 To repeat it (about 1.7 GB of disk for the model and library, and 10 minutes on an M4 Mac):
 
