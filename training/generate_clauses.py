@@ -16,7 +16,9 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 
+import clause_extra  # noqa: E402
 import clause_formal  # noqa: E402
+import clause_law  # noqa: E402
 import clause_pairs  # noqa: E402
 import clause_phrases as C  # noqa: E402
 
@@ -59,7 +61,9 @@ def clauses(split: str, copies: int, seed: int = 1) -> list[dict]:
                 found[clause["text"]] = clause | {"type": topic if sketchy else None, "topic": topic, "wording": f"{topic}-{sketchy}-{number}"}
     if split == "train":  # never in the validation file, so old and new scores can be compared
         for source, sketchy, blocks in (("more", True, clause_pairs.SKETCHY), ("more", False, clause_pairs.FAIR),
-                                        ("formal", True, clause_formal.SKETCHY), ("formal", False, clause_formal.FAIR)):
+                                        ("formal", True, clause_formal.SKETCHY), ("formal", False, clause_formal.FAIR),
+                                        ("law", True, clause_law.SKETCHY), ("law", False, clause_law.FAIR),
+                                        ("extra", True, clause_extra.SKETCHY), ("extra", False, clause_extra.FAIR)):
             for topic, block in blocks.items():
                 for number, template in enumerate(C.lines(block)):
                     for _ in range(copies):

@@ -51,3 +51,13 @@ def test_court_clauses_name_their_ruling_and_have_both_labels():
     for r in rows:
         assert r["court"].startswith("SAOS ") and r["case"] and r["topic"] in clauses.TYPES, r["id"]
         assert {r["owner_label"], r["definition_label"]} <= {"suspicious", "fair", "unsure"}, r["id"]
+
+
+def test_validation_and_sealed_rulings_never_overlap():
+    """A ruling used to choose between ideas must not also give the final score."""
+    valid, sealed = (json.loads((ROOT / "evaluation" / f"court_{n}.json").read_text()) for n in ("valid", "sealed"))
+    assert not {c["ruling"] for c in valid} & {c["ruling"] for c in sealed}
+    owner = {r["court"].split()[-1] for r in json.loads((ROOT / "evaluation" / "court_clauses.json").read_text())}
+    assert not owner & {str(c["ruling"]) for c in valid + sealed}
+    for c in valid + sealed:
+        assert c["sketchy"] == (c["type"] is not None) and c["type"] in (None, *clauses.TYPES), c["id"]

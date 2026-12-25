@@ -1,0 +1,29 @@
+{
+ "config": {
+  "speed": 3e-05,
+  "epochs": 5,
+  "batch": 16,
+  "word_loss": 1.0,
+  "head_speed": 1.0,
+  "smoothing": 0.0,
+  "pool": "first",
+  "law": 1,
+  "formal": 1,
+  "bury": 0.0,
+  "real_copies": 1,
+  "fair_weight": 1.0,
+  "layer_decay": 1.0,
+  "adapted": 0,
+  "rdrop": 1.0,
+  "rank": 0.0,
+  "average": 0.0,
+  "extra": 1,
+  "seeds": 2
+ },
+ "score": 0.8413885007552535,
+ "seeds": [
+  0.850080958246106,
+  0.8326960432644009
+ ],
+ "note": "more pairs about penalties and renovation"
+}

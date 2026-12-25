@@ -1,0 +1,21 @@
+score	seeds	court	formal	new wordings	found at 5% false	together	minutes	kept	change	note
+0.673	0.687/0.658	0.528	0.972	0.807	42%	0.679	9.4	yes	-	starting point: current data and settings
+0.800	0.792/0.809	0.727	0.994	0.825	62%	0.808	13.9	yes	law=1	practice in the wording of the law
+0.728	0.728	0.590	0.991	0.876	47%	0.728	6.6	no	adapted=1	HerBERT first reads 20,000 sentences of court rulings
+0.777	0.782/0.772	0.687	0.984	0.841	58%	0.789	19.7	no	bury=0.5	hide clauses inside longer paragraphs
+0.802	0.782/0.822	0.728	0.989	0.837	66%	0.815	14.4	no	pool=max	judge by the most suspicious word
+0.784	0.775/0.793	0.696	0.991	0.841	60%	0.793	17.2	no	pool=mean	judge by the average word
+0.797	0.787/0.808	0.715	0.994	0.846	60%	0.806	16.6	no	word_loss=0.3	highlighting counts less
+0.797	0.795/0.800	0.707	0.993	0.872	59%	0.819	25.1	no	epochs=8	more rounds
+0.792	0.827/0.757	0.721	0.993	0.802	62%	0.794	17.6	no	speed=5e-5 layer_decay=0.9	larger steps, early layers change less
+0.803	0.811/0.795	0.733	0.995	0.821	64%	0.812	16.4	no	head_speed=10	new outputs learn ten times faster
+0.789	0.790/0.788	0.697	0.993	0.861	60%	0.802	15.6	no	smoothing=0.1	less certainty in the labels
+0.814	0.808/0.820	0.743	0.991	0.848	67%	0.827	26.0	yes	rdrop=1	two readings must agree
+0.807	0.795/0.818	0.736	0.989	0.836	63%	0.820	30.8	no	real_copies=2	ordinary clauses shown twice
+0.795	0.796/0.794	0.708	0.995	0.857	62%	0.806	33.6	no	pool=max	judge by the most suspicious word, on top of two readings
+0.788	0.795/0.780	0.696	0.997	0.853	59%	0.807	26.7	no	rank=0.5	practise the order directly
+0.788	0.799/0.778	0.698	0.995	0.852	63%	0.807	28.6	no	average=0.4	mean of many late versions
+0.841	0.850/0.833	0.784	0.990	0.866	64%	0.847	33.8	yes	extra=1	more pairs about penalties and renovation
+0.819	0.800/0.839	0.745	0.990	0.872	65%	0.824	32.3	no	extra=1 rdrop=1 first=3	repeat: with the new pairs
+0.778	0.754/0.802	0.695	0.987	0.815	62%	0.788	23.3	no	extra=0 rdrop=1 first=3	repeat: two readings, without the new pairs
+0.773	0.757/0.789	0.684	0.991	0.823	58%	0.790	13.3	no	extra=0 rdrop=0 first=3	repeat: only the wording of the law

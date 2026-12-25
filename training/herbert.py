@@ -1,15 +1,16 @@
 """Trains HerBERT to spot, sort and highlight sketchy clauses.
 
-    training/.venv/bin/python training/herbert.py            train and compare on the development clauses
-    training/.venv/bin/python training/herbert.py --speed 5e-5 --epochs 8 --seeds 1 --try-only   compare a setting
-    training/.venv/bin/python training/herbert.py --locked   final test of the saved model: totals only, logged
+    training/.venv/bin/python training/herbert.py            train the four voting models with the settings kept by
+                                                             autoresearch.py, and compare on the development clauses
+    training/.venv/bin/python training/final_test.py         final test of the saved models: totals only, logged
 
 One reader, two small outputs: the type of the whole clause, and a label for every piece of a word.
 The labels give the highlight, so it is always real text from the clause.
+Four models, trained from different random starts, vote: the mean of their judgements depends less on luck than one model.
 """
 
 import argparse
-import random
+import json
 import re
 import sys
 from pathlib import Path
@@ -25,10 +26,13 @@ import clauses as exam  # noqa: E402
 import generate_clauses  # noqa: E402
 import real_clauses  # noqa: E402
 
-BASE, SAVED = HERE / "models" / "herbert", HERE / "models" / "sketchy.safetensors"
+BASE = HERE / "models" / "herbert"
+VOTERS = 4
+SAVED = [HERE / "models" / f"sketchy-{n}.safetensors" for n in range(1, VOTERS + 1)]
 LABELS = [None, *exam.TYPES]  # 0 means fair
 DEVICE = "mps" if torch.backends.mps.is_available() else "cpu"
-EPOCHS, BATCH, SPEED = 5, 16, 3e-5
+BATCH = 16
+WARN_ABOVE = 0.5  # chosen on the validation rulings and leases: about 4% of their fair clauses are flagged
 MARK_ABOVE = 0.1  # chosen on the new practice wordings, not on the test
 
 
@@ -46,52 +50,34 @@ class Spotter(torch.nn.Module):
 
 
 class Checker:
-    def __init__(self, model):
+    """One model, or several that vote."""
+
+    def __init__(self, model, *others):
         self.model, self.pieces = model.to(DEVICE), AutoTokenizer.from_pretrained(BASE)
+        self.voters = [self.model, *(m.to(DEVICE) for m in others)]
 
     def encode(self, texts):
         return self.pieces(texts, return_offsets_mapping=True, padding=True, pad_to_multiple_of=16,  # fewer different sizes: faster
                            truncation=True, max_length=256, return_tensors="pt")
 
-    def learn(self, rows, epochs=EPOCHS, speed=SPEED, seed=1, after_epoch=lambda epoch: None):
-        torch.manual_seed(seed)
-        rng, rows = random.Random(seed), list(rows)
-        steps = epochs * (len(rows) // BATCH + 1)
-        optimizer = torch.optim.AdamW(self.model.parameters(), lr=speed, weight_decay=0.01)
-        slower = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda s: min((s + 1) / (steps / 10), max(0.0, (steps - s) / (steps * 0.9))))
-        for epoch in range(1, epochs + 1):
-            self.model.train()
-            rng.shuffle(rows)
-            for i in range(0, len(rows), BATCH):
-                batch = rows[i:i + BATCH]
-                e = self.encode([r["text"] for r in batch])
-                kinds = torch.tensor([LABELS.index(r["type"]) for r in batch])
-                marks = torch.full(e["input_ids"].shape, -100)  # -100: not a real piece of text, ignore
-                for n, row in enumerate(batch):
-                    for t, (a, b) in enumerate(e["offset_mapping"][n].tolist()):
-                        if b > a:
-                            inside = row["type"] is not None and a < row["end"] and b > row["start"]
-                            marks[n, t] = kinds[n] if inside else 0
-                clause, words = self.model(e["input_ids"].to(DEVICE), e["attention_mask"].to(DEVICE))
-                loss = (torch.nn.functional.cross_entropy(clause, kinds.to(DEVICE))
-                        + torch.nn.functional.cross_entropy(words.flatten(0, 1), marks.flatten().to(DEVICE)))
-                loss.backward()
-                torch.nn.utils.clip_grad_norm_(self.model.parameters(), 1.0)
-                optimizer.step()
-                slower.step()
-                optimizer.zero_grad()
-            after_epoch(epoch)
-
     @torch.no_grad()
+    def judge(self, e):
+        """The mean chance of every type, for each clause and for each piece of a word."""
+        clause = words = 0
+        for model in self.voters:
+            model.eval()
+            c, w = model(e["input_ids"].to(DEVICE), e["attention_mask"].to(DEVICE))
+            clause, words = clause + c.softmax(-1) / len(self.voters), words + w.softmax(-1) / len(self.voters)
+        return clause, words
+
     def read(self, text: str) -> tuple[str | None, str | None]:
         """The type and the exact words to highlight, or (None, None) for a fair clause."""
-        self.model.eval()
         e = self.encode([text])
-        clause, words = self.model(e["input_ids"].to(DEVICE), e["attention_mask"].to(DEVICE))
-        kind = int(clause[0].argmax())
-        if not kind:
+        clause, words = self.judge(e)
+        if 1 - clause[0, 0] <= WARN_ABOVE:
             return None, None
-        chance = (1 - words[0].softmax(-1)[:, 0]).tolist()  # that this piece belongs to any sketchy part
+        kind = int(clause[0, 1:].argmax()) + 1
+        chance = (1 - words[0, :, 0]).tolist()  # that this piece belongs to any sketchy part
         inside = [(a, b) for (a, b), p in zip(e["offset_mapping"][0].tolist(), chance) if b > a and p > MARK_ABOVE]
         if not inside:
             return LABELS[kind], None
@@ -102,15 +88,12 @@ class Checker:
             end += 1
         return LABELS[kind], text[start:end]
 
-    @torch.no_grad()
     def chances(self, texts: list[str]) -> list[float]:
         """How likely each clause is to be sketchy, from 0 to 1. For choosing when to warn."""
-        self.model.eval()
         result = []
         for i in range(0, len(texts), BATCH):
-            e = self.encode(texts[i:i + BATCH])
-            clause, _ = self.model(e["input_ids"].to(DEVICE), e["attention_mask"].to(DEVICE))
-            result += (1 - clause.softmax(-1)[:, 0]).tolist()
+            clause, _ = self.judge(self.encode(texts[i:i + BATCH]))
+            result += (1 - clause[:, 0]).tolist()
         return result
 
     def classify(self, text: str) -> str | None:
@@ -133,51 +116,32 @@ def highlight_overlap(checker, clauses) -> float:
     return sum(shares) / len(shares)
 
 
+def load(paths) -> Checker:
+    models = []
+    for path in paths:
+        models.append(Spotter())
+        models[-1].load_state_dict(load_file(path))
+    return Checker(*models)
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--locked", action="store_true")
-    parser.add_argument("--seeds", type=int, default=3, help="how many times to train from scratch, to see how much is luck")
-    parser.add_argument("--epochs", type=int, default=EPOCHS)
-    parser.add_argument("--speed", type=float, default=SPEED)
-    parser.add_argument("--try-only", action="store_true", help="only print the results, keep the saved model")
-    args = parser.parse_args()
-    if args.locked:
-        model = Spotter()
-        model.load_state_dict(load_file(SAVED))
-        exam.log_locked_run("clauses", "HerBERT")
-        locked, checker = exam.load("locked"), Checker(model)
-        print("locked:", summary(checker, locked), f"highlight overlap {highlight_overlap(checker, locked):.0%}")
-        return
-    practice = generate_clauses.clauses("train", generate_clauses.COPIES["train"])
-    fresh = [{"id": r["wording"], "type": r["type"], "sketchy": r["type"] is not None, "text": r["text"],
-              "highlight": r["text"][r["start"]:r["end"]] if r["type"] else None} for r in generate_clauses.clauses("valid", 1)]
-    real = []
-    if real_clauses.downloaded():
-        # Ordinary clauses only: the few sketchy ones have no highlight. The "check" leases are never practised on.
-        practice += [{"type": None, "text": c["text"]} for c in real_clauses.load("learn") if not c["sketchy"]]
-        real = real_clauses.load("check")
+    import autoresearch  # here, because it imports this file
+
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
+    config = autoresearch.START | json.loads(autoresearch.KEPT.read_text())["config"]
+    practice = autoresearch.practice(config)
     print(f"{len(practice)} practice clauses", flush=True)
-    formal = exam.load("formal")
-    best = None
-    for seed in range(1, args.seeds + 1):
+    for seed, path in enumerate(SAVED, 1):
         torch.manual_seed(seed)
-        checker = Checker(Spotter())
-        checker.learn(practice, epochs=args.epochs, speed=args.speed, seed=seed, after_epoch=lambda n: print(f"seed {seed} round {n}  new wordings: {summary(checker, fresh)}", flush=True))
-        errors = sum(r["sketchy"] - r["found"] + r["false_alarms"] for r in (exam.score(checker.classify, c) for c in (fresh, formal)))
-        print(f"seed {seed} formal style: {summary(checker, formal)}, highlight overlap {highlight_overlap(checker, formal):.0%}", flush=True)
-        for limit in (0.1, 0.3, 0.5, 0.7, 0.9):
-            parts = []
-            for name, group in (("new wordings", fresh), ("formal", formal), ("real leases", real)):
-                warned = [c["sketchy"] for c, p in zip(group, checker.chances([c["text"] for c in group])) if p >= limit]
-                parts.append(f"{name} {sum(warned)} found, {len(warned) - sum(warned)} false")
-            print(f"seed {seed} warn from {limit}: {'; '.join(parts)}", flush=True)
-        print(f"seed {seed} development: {summary(checker, exam.load('dev'))}, highlight overlap {highlight_overlap(checker, exam.load('dev')):.0%}", flush=True)
-        if real:
-            print(f"seed {seed} real leases: {summary(checker, real)}", flush=True)
-        if not args.try_only and (best is None or errors < best):  # chosen on the two practice checks, never on the test
-            best = errors
-            save_file({k: v.contiguous() for k, v in checker.model.state_dict().items()}, SAVED)
-            print(f"seed {seed} saved ({errors} errors on new wordings and formal style)", flush=True)
+        checker = Checker(autoresearch.Spotter(config["pool"]))
+        autoresearch.learn(checker, practice, config, seed)
+        save_file({k: v.contiguous().cpu() for k, v in checker.model.state_dict().items()}, path)
+        print(f"model {seed} saved", flush=True)
+        del checker
+        torch.mps.empty_cache()
+    checker, groups = load(SAVED), autoresearch.exams()
+    for name, group in (groups | {"development": exam.load("dev")}).items():
+        print(f"{name}: {summary(checker, group)}", flush=True)
 
 
 if __name__ == "__main__":

@@ -135,7 +135,7 @@ The rules were written while looking at the development clauses, so the first co
 
 ### Practice clauses
 
-`training/generate_clauses.py` writes 1,445 practice clauses and 165 for checking progress. They come from **892 separate wordings** (796 and 96); the rest is variation in names, amounts and typing style, so 892 is the honest size. About half are fair. The 96 wordings in the progress set are never practised on. The wordings were written by AI, a limit that only real leases can fix.
+The first version of `training/generate_clauses.py` wrote 1,445 practice clauses and 165 for checking progress; later sections add more. They came from **892 separate wordings** (796 and 96); the rest is variation in names, amounts and typing style, so 892 is the honest size. About half are fair. The 96 wordings in the progress set are never practised on. The wordings were written by AI, a limit that only real leases can fix.
 
 The first 502 wordings are in `clause_phrases.py`. The next 390, in `clause_pairs.py`, aim at the first model's mistakes: pairs where a few words flip the meaning, politely worded traps, and friendly clauses that really are fair. "Nie", "bez", "zawsze" and "tylko" appear about equally on both sides.
 
@@ -212,12 +212,12 @@ The practice pairs and this check were both written by AI from the same definiti
 
 `evaluation/court_clauses.json` has 27 clauses copied from 15 public rulings in [SAOS](https://www.saos.org.pl), for testing only. They were chosen from 400 rulings that matched searches about leases, and each was checked word for word against its ruling. The project's owner labelled them without seeing any model's answers. A second label follows our written definitions of the five types. It was given by an AI after seeing the owner's labels, but before seeing the model's answers. Clauses marked "unsure" are not counted.
 
-| Current model | Sketchy found | Fair wrongly flagged |
+| Model at that time | Sketchy found | Fair wrongly flagged |
 |---|---|---|
 | By the owner's labels | 2 of 7 | 2 of 16 |
 | By our definitions | 4 of 15 | 0 of 8 |
 
-**So on real sketchy clauses the model finds about a quarter, not the nine in ten it finds on our own formal clauses.** The two labels disagree on 7 clauses, so the definitions are not obvious to a tenant either. One cause is known: the law's own phrase "odnowić lokal" (renovate the flat) never appears in the practice clauses.
+**So on real sketchy clauses the model finds about a quarter, not the nine in ten it finds on our own formal clauses.** The two labels disagree on 7 clauses, so the definitions are not obvious to a tenant either. One cause is known: the law's own phrase "odnowić lokal" (renovate the flat) never appeared in the practice clauses. The next section adds it.
 
 #### Settings
 
@@ -233,7 +233,39 @@ Changed one at a time on the same data, two runs each (three for the current set
 
 A lower learning rate and fewer rounds are worse. The other two are no better than luck could explain, so the settings stay. Better practice data changed far more than any setting.
 
-To repeat it (about 1.7 GB of disk for the model and library, and 10 minutes on an M4 Mac):
+#### Automatic search, and the final test
+
+`training/autoresearch.py` follows Andrej Karpathy's autoresearch idea: change one thing, train twice, keep it only if a score fixed in advance rises by at least 0.01. Every try is in `training/autoresearch.tsv`, also the failures. The score is mostly how well the model ranks the 43 sketchy clauses of `evaluation/court_valid.json` (103 clauses from other court rulings, labelled by two AIs that agreed) above fair ones.
+
+| Kept change | Score |
+|---|---|
+| Starting point | 0.673 |
+| 276 pairs in the wording of the law (`clause_law.py`) | 0.800 |
+| Two readings of a clause must agree (R-Drop) | 0.814 |
+| 228 pairs about penalties and renovation (`clause_extra.py`) | 0.841 |
+
+Thirteen other changes to settings and methods were dropped. Repeated with two more random starts, the means of all four runs are 0.787, 0.796 and 0.831, so the two sets of practice clauses are real gains and R-Drop may be luck. One dropped idea, reading court rulings first, was not tested fairly: part of the model it needs is missing from the download.
+
+The final setup is four models that vote and warn above 50%, fixed before the final test. `evaluation/court_sealed.json` holds 42 clauses from rulings used nowhere else, and was scored once:
+
+| | Old model: found | Old: false alarms | New model: found | New: false alarms |
+|---|---|---|---|---|
+| Validation rulings and leases (used to choose) | 7 of 43 | 3 of 250 | 28 of 43 | 11 of 250 |
+| 27 court clauses, by definition | 4 of 15 | 0 of 8 | 12 of 15 | 0 of 8 |
+| 27 court clauses, by the owner's labels | 2 of 7 | 2 of 16 | 5 of 7 | 5 of 16 |
+| Locked clauses, written by AI | 19 of 20 | 1 of 20 | 19 of 20 | 1 of 20 |
+| **Sealed rulings (the honest number)** | **0 of 10** | 0 of 32 | **2 of 10** | 3 of 32 |
+
+**So the model is better, but still not good enough for the app.** Why the sealed score is so much lower:
+
+- Four of the eight misses are long lists of repairs, copied from old municipal leases, with "painting" buried near the end. The longest validation clause has 82 word pieces; these have up to 254. The validation set could not show this weakness.
+- The 27 court clauses led to the idea of practising the law's wording, so their score is not a clean test either.
+- Ten sketchy clauses is a small test. The true rate could be anywhere from about 3% to 56%.
+- The three false alarms are ordinary clauses about bills and painting, for example the *landlord* paying for painting.
+
+The sealed clauses have now been read, so they can't be used as a final test again. About ten of the added practice wordings share a stock phrase of 6 to 8 words with a check. Leaving out every clause affected changes no result by more than one clause.
+
+To repeat it (about 3.7 GB of disk for the models and library, and roughly an hour on an M4 Mac):
 
 ```bash
 uv venv training/.venv && uv pip install --python training/.venv/bin/python -r training/requirements.txt

@@ -1,0 +1,826 @@
+[
+ {
+  "id": "v001",
+  "type": null,
+  "sketchy": false,
+  "text": "kaucję w kwocie 1900 zł celem zabezpieczenia płatności czynszu i opłat eksploatacyjnych oraz zwrot kosztów ewentualnych zniszczeń lokalu i wyposażenia, przekraczających normalne zużycie",
+  "kind": "retold",
+  "ruling": 252144
+ },
+ {
+  "id": "v002",
+  "type": null,
+  "sketchy": false,
+  "text": "w razie opróżnienia lokalu kaucja podlega zwrotowi w kwocie odpowiadającej 12 krotności kwoty miesięcznego czynszu obowiązującego w dniu jej zwrotu, po potrąceniu należności określonych w par. 8 ust. 1 umowy",
+  "kind": "retold",
+  "ruling": 363370
+ },
+ {
+  "id": "v003",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "kary umowne: 100 zł – jako kara za wezwanie do zapłaty, 200 zł - kara za likwidację zawinionej szkody, 900 zł – kara za wszczęcie postępowania w sądzie",
+  "kind": "retold",
+  "ruling": 361791
+ },
+ {
+  "id": "v004",
+  "type": null,
+  "sketchy": false,
+  "text": "nie dokonywanie, bez pisemnej zgody wynajmującego zmian naruszających substancję lokalu",
+  "kind": "retold",
+  "ruling": 518510
+ },
+ {
+  "id": "v005",
+  "type": null,
+  "sketchy": false,
+  "text": "najemca zobowiązał się na przełomie każdego miesiąca udostępnić lokal osobie upoważnionej przez wynajmującego w celu odczytania liczników ciepłej i zimnej wody",
+  "kind": "retold",
+  "ruling": 290944
+ },
+ {
+  "id": "v006",
+  "type": null,
+  "sketchy": false,
+  "text": "w przypadku niewykonania lub nienależytego wykonania zobowiązania wynikającego z umowy najmu lub obowiązków ciążących na wynajmującym, wynajmujący zobowiązuje się zapłacić karę umowną w wysokości czynszów, jakie pozostały do końca umowy",
+  "kind": "exact",
+  "ruling": 25890
+ },
+ {
+  "id": "v007",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "wynajmującemu przysługiwało prawo wizytacji przedmiotu najmu",
+  "kind": "retold",
+  "ruling": 534515
+ },
+ {
+  "id": "v008",
+  "type": null,
+  "sketchy": false,
+  "text": "Kaucja jest pobierana jako zabezpieczenie ewentualnych roszczeń wynajmującego wynikających z niniejszej umowy.",
+  "kind": "exact",
+  "ruling": 478416
+ },
+ {
+  "id": "v010",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "kwota ryczałtu za remont lokalu zostanie najemcy zwrócona przez wynajmującego w sytuacji, gdyby umowa najmu została wypowiedziana przez wynajmującego w okresie 5 lat nie z winy najemcy",
+  "kind": "exact",
+  "ruling": 403171
+ },
+ {
+  "id": "v011",
+  "type": null,
+  "sketchy": false,
+  "text": "prawo kontrolowania stanu wynajętego lokalu oraz sposobu wywiązywania się przez najemcę z zobowiązań wynikających z umowy w terminach ustalonych wcześniej z najemcami",
+  "kind": "retold",
+  "ruling": 317257
+ },
+ {
+  "id": "v012",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "opłatę rezerwacyjną w kwocie 200 zł zaliczaną na poczet kaucji, która w przypadku odstąpienia od umowy najmu przez najemcę miała pozostać u wynajmującej tytułem kary umownej, natomiast w przypadku odstąpienia od umowy przez wynajmującego, wynajmujący zobowiązany był zwrócić najemcy opłatę rezerwacyjną w pełnej wysokości do dnia 31 października 2012r.",
+  "kind": "retold",
+  "ruling": 266512
+ },
+ {
+  "id": "v013",
+  "type": "short_notice_entry",
+  "sketchy": true,
+  "text": "udostępnić wynajmującym lokal mieszkalny – w określonym przez wynajmujących terminie – w zakresie, w jakim okaże się to konieczne dla usunięcia awarii lub dokonania naprawy",
+  "kind": "retold",
+  "ruling": 346878
+ },
+ {
+  "id": "v014",
+  "type": null,
+  "sketchy": false,
+  "text": "do zwrócenia pozwanej kaucji w terminie 30 dni od dnia wydania lokalu po potrąceniu ewentualnych należności",
+  "kind": "retold",
+  "ruling": 173648
+ },
+ {
+  "id": "v015",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "W tej samej wysokości najemca zobowiązał się zapłacić karę umowną wynajmującemu w przypadku wypowiedzenia umowy najmu z przyczyn niewymienionych w umowie lub bez zachowania okresu wypowiedzenia",
+  "kind": "retold",
+  "ruling": 25890
+ },
+ {
+  "id": "v016",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "po zakończeniu najmu powódka miała odnowić lokal i dokonać w nim napraw obciążających najemcę",
+  "kind": "retold",
+  "ruling": 56832
+ },
+ {
+  "id": "v017",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "w wypadku gdy najemca nie przekaże wynajmującemu lokalu w terminie, wynajmującemu przysługuje odszkodowanie za bezumowne korzystanie z lokalu w wysokości 150% dotychczasowego miesięcznego czynszu brutto i niezależnie od odszkodowania opłaty za świadczenia dodatkowe (energia elektryczna)",
+  "kind": "retold",
+  "ruling": 424199
+ },
+ {
+  "id": "v018",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "w takim przypadku najemcy będą zobowiązani do zapłaty na rzecz wynajmujących kary umownej w wysokości miesięcznej opłaty z tytułu najmu uwzględniającej wysokość opłat eksploatacyjnych w ostatnim miesiącu trwania umowy",
+  "kind": "retold",
+  "ruling": 463012
+ },
+ {
+  "id": "v019",
+  "type": null,
+  "sketchy": false,
+  "text": "naprawienie szkód powstałych z winy najemcy",
+  "kind": "retold",
+  "ruling": 518510
+ },
+ {
+  "id": "v020",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "po zakończeniu najmu i opróżnieniu lokalu i przed wydaniem go Wynajmującej Najemca zobowiązał był ten lokal odnowić, dokonać w nim obciążających go napraw, a także zwrócić Wynajmującej równowartość zużytych elementów wyposażenia technicznego",
+  "kind": "retold",
+  "ruling": 386042
+ },
+ {
+  "id": "v021",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "zgodził się na obciążenie go kwotą 25 złotych za każdy wysłany list, w razie konieczności ponaglenia lub wezwania do zapłaty.",
+  "kind": "retold",
+  "ruling": 347260
+ },
+ {
+  "id": "v022",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "najemca zobowiązany jest do usunięcia własnego wyposażenia i odnowienia lokalu na swój koszt",
+  "kind": "exact",
+  "ruling": 182568
+ },
+ {
+  "id": "v023",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "powód był zobowiązany do zapłaty kary umownej w wysokości 1 miesięcznego czynszu tj. 2.500 złotych niezależenie od powodów dokonanego wypowiedzenia",
+  "kind": "retold",
+  "ruling": 231034
+ },
+ {
+  "id": "v024",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "najemca zobowiązany został obligatoryjnie do zapłaty kwoty 600 złotych przy wynajmie mieszkania z tytułu konieczności przeprowadzenia prac związanych z odświeżeniem mieszkania, takich jak malowanie, dezynfekcja pomieszczeń sanitarnych, podłóg oraz ścian",
+  "kind": "retold",
+  "ruling": 269170
+ },
+ {
+  "id": "v025",
+  "type": null,
+  "sketchy": false,
+  "text": "kaucja podlegała zwrotowi z pomniejszeniem ewentualnych zaległości",
+  "kind": "retold",
+  "ruling": 283315
+ },
+ {
+  "id": "v027",
+  "type": null,
+  "sketchy": false,
+  "text": "Kwota kaucji podlegała zwrotowi w ciągu miesiąca od dnia opróżnienia lokalu, po zaspokojeniu wszelkich roszczeń",
+  "kind": "retold",
+  "ruling": 526479
+ },
+ {
+  "id": "v028",
+  "type": null,
+  "sketchy": false,
+  "text": "opłaty zryczałtowanej z tytułu ogrzewania mieszkania, wywozu śmieci, sprzątana klatki schodowej i konserwacji domofonu w kwocie 500 złotych",
+  "kind": "retold",
+  "ruling": 269170
+ },
+ {
+  "id": "v029",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "naliczanie odszkodowania w kwocie 70 złotych za każdy dzień zajmowania lokalu pomimo wygaśnięcia umowy najmu",
+  "kind": "retold",
+  "ruling": 269170
+ },
+ {
+  "id": "v031",
+  "type": null,
+  "sketchy": false,
+  "text": "kaucję w wysokości 900 złotych, która podlegałaby zwrotowi po przekazaniu lokalu w stanie niepogorszonym, a także po opłaceniu rachunków i czynszu ściśle związanych z umową.",
+  "kind": "retold",
+  "ruling": 271555
+ },
+ {
+  "id": "v032",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Najemca zobowiązał się do wywiezienia mebli po poprzednim lokatorze, odmalowania całego mieszkania, wymiany muszli klozetowej i kupna mebli kuchennych",
+  "kind": "retold",
+  "ruling": 449952
+ },
+ {
+  "id": "v033",
+  "type": null,
+  "sketchy": false,
+  "text": "Najemcy przyjęli na siebie pełną odpowiedzialność za szkody przez nich spowodowane w trakcie użytkowania wynajętego lokalu innego niż wynikające z normalnej eksploatacji",
+  "kind": "retold",
+  "ruling": 317257
+ },
+ {
+  "id": "v034",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "wpłacona przez najemcę kaucja przepadała, gdy okres obowiązywania umowy był krótszy niż 12 miesięcy ( chyba że rozwiązanie umowy nastąpiło z winy wynajmującego )",
+  "kind": "retold",
+  "ruling": 125336
+ },
+ {
+  "id": "v035",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "po rozwiązaniu umowy kaucja miała zostać zwrócona w całości po opłaceniu przez najemcę wszelkich należności związanych z czynszem i pozostałymi opłatami, jak również opłatą za odświeżenie mieszkania, w terminie jednego miesiąca od ustania umowy najmu. Warunkiem zwrotu kaucji był zwrot lokalu w wyznaczonym terminie w stanie nie pogorszonym określonym w protokole zdawczo – odbiorczym z dnia przejęcia lokalu do używania oraz po uregulowaniu wszystkich należności",
+  "kind": "retold",
+  "ruling": 269170
+ },
+ {
+  "id": "v036",
+  "type": null,
+  "sketchy": false,
+  "text": "Powódka była zobowiązana do zwrotu kaucji tylko w przypadku jej niewykorzystania",
+  "kind": "retold",
+  "ruling": 356892
+ },
+ {
+  "id": "v037",
+  "type": null,
+  "sketchy": false,
+  "text": "prawo zatrzymać kaucję na poczet usunięcia zniszczeń dokonanych przez najemcę w wynajmowanym lokalu lub budynku, w którym lokal się znajduje",
+  "kind": "retold",
+  "ruling": 290944
+ },
+ {
+  "id": "v038",
+  "type": null,
+  "sketchy": false,
+  "text": "za media będzie płacona kwota zryczałtowana w wysokości 250,- zł",
+  "kind": "retold",
+  "ruling": 235836
+ },
+ {
+  "id": "v039",
+  "type": null,
+  "sketchy": false,
+  "text": "obniżkę opłat administracyjnych o kwotę 50 zł niższą niż w aktualnym naliczeniu administratora nieruchomości, której warunkiem było udostępnienie przez najemcę lokalu, celem przeprowadzenia inspekcji termalnej",
+  "kind": "retold",
+  "ruling": 369604
+ },
+ {
+  "id": "v040",
+  "type": null,
+  "sketchy": false,
+  "text": "1.091 zł tytułem zryczałtowanej opłaty tytułem pokrycia opłat administracyjnych oraz eksploatacyjnych",
+  "kind": "retold",
+  "ruling": 323675
+ },
+ {
+  "id": "v042",
+  "type": null,
+  "sketchy": false,
+  "text": "Dla zabezpieczenia roszczeń wynajmującej z tytułu czynszu najmu oraz z tytułu naprawienia ewentualnych szkód najemca zobowiązuje się wpłacić wynajmującej kwotę 1500,00zł kaucji zabezpieczającej, która podlega zwrotowi po ustaniu najmu",
+  "kind": "exact",
+  "ruling": 71682
+ },
+ {
+  "id": "v044",
+  "type": null,
+  "sketchy": false,
+  "text": "kwotę kosztów eksploatacyjnych, którą zobowiązali się uiszczać w postaci ryczałtu powodowie, ustalono na kwotę 126 euro",
+  "kind": "retold",
+  "ruling": 184811
+ },
+ {
+  "id": "v045",
+  "type": null,
+  "sketchy": false,
+  "text": "Strony ustaliły ryczałtową kwotę na media w wysokości 300 złotych miesięcznie.",
+  "kind": "retold",
+  "ruling": 223505
+ },
+ {
+  "id": "v046",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "opłata za ponowne podłączenie mediów określona na kwotę ponad 150,00 zł podczas, gdy z § 6 umowy wynika, że opłata ta wynosi 150,00 zł",
+  "kind": "retold",
+  "ruling": 495693
+ },
+ {
+  "id": "v047",
+  "type": "living_restrictions",
+  "sketchy": true,
+  "text": "Najemca nie był uprawniony do przetrzymywania w lokalu zwierząt, chyba że wynajmujący udzieliłby uprzednio takiej zgody na piśmie lub drogą mailową",
+  "kind": "retold",
+  "ruling": 487673
+ },
+ {
+  "id": "v048",
+  "type": null,
+  "sketchy": false,
+  "text": "w pozostałych sytuacjach kaucja miała zostać zwrócona w terminie 31 dni po rozliczeniu należności oraz przyjęciu lokalu przez wynajmującego po wygaśnięciu umowy najmu",
+  "kind": "retold",
+  "ruling": 298417
+ },
+ {
+  "id": "v049",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "W przypadku, gdy umowę rozwiązuje wynajmujący, wpłacona kaucja zostaje w całości zwrócona najemcy po rozliczeniu wszystkich kosztów związanych z użytkowaniem lokalu w czasie trwania umowy. W przypadku, gdy umowę rozwiąże najemca, kaucja przypada na korzyść wynajmującego, a najemca ma obowiązek uiścić wszelkie koszty związane z użytkowaniem mieszkania w czasie trwania umowy.",
+  "kind": "retold",
+  "ruling": 44963
+ },
+ {
+  "id": "v050",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "zobowiązany będzie do zapłaty wysokości dwukrotności czynszu ustalonego w umowie w przypadku ziszczenia się przesłanki w nim wskazanej, związanej z dalszym pozostawaniem w lokalu pomimo zakończenia stosunku najmu",
+  "kind": "retold",
+  "ruling": 273491
+ },
+ {
+  "id": "v051",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Do nakładów, które , zgodnie z umową obciążały Najemcę lokalu należały w szczególności naprawa i konserwacja : podłóg, drzwi i okien , malowanie ścian oraz wewnętrznej strony drzwi wejściowych",
+  "kind": "retold",
+  "ruling": 386042
+ },
+ {
+  "id": "v052",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "malowanie ścian w pomieszczeniach za kwotę 2.950,00 zł – czynności te objęte były zakresem obowiązków najemcy (pozwanego) zgodnie z postanowieniami § 3 ust. 1 i § 11 ust. 2 umowy najmu",
+  "kind": "retold",
+  "ruling": 367591
+ },
+ {
+  "id": "v053",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Odsetki i kary umowne za nieterminowe uiszczanie opłat obciążają najemcę",
+  "kind": "retold",
+  "ruling": 252144
+ },
+ {
+  "id": "v054",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "kwota ryczałtu za remont lokalu zostanie najemcy zwrócona przez wynajmującego w sytuacji, gdyby umowa najmu została wypowiedziana przez wynajmującego w okresie 3 lat nie z winy najemcy",
+  "kind": "exact",
+  "ruling": 403171
+ },
+ {
+  "id": "v055",
+  "type": null,
+  "sketchy": false,
+  "text": "kaucja zostanie zwrócona najemcy w całości w terminie 7 dni od dnia wygaśnięcia umowy lub jej rozwiązania i opróżnienia lokalu przez najemcę, o ile w tym dniu nie będą wynajmującemu przysługiwały roszczenie przeciwko najemcy wynikające z umowy, w szczególności z tytułu niezapłaconego czynszu, odsetek za nieterminowe płatności czynszu, z niezapłaconych faktur czy rachunków za opłaty eksploatacyjne. Wynajmujący oświadcza, że potrąci przysługujące mu roszczenia z kwoty kaucji",
+  "kind": "exact",
+  "ruling": 438443
+ },
+ {
+  "id": "v056",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "najemca wpłaci ustaloną kwotę ryczałtu za remont, na potwierdzenie tego faktu otrzyma stosowne potwierdzenie",
+  "kind": "exact",
+  "ruling": 403171
+ },
+ {
+  "id": "v057",
+  "type": null,
+  "sketchy": false,
+  "text": "zezwolił na potrącenie z kaucji zwrotnej (w wysokości miesięcznego czynszu) kosztów napraw niewynikających z normalnej eksploatacji",
+  "kind": "retold",
+  "ruling": 348482
+ },
+ {
+  "id": "v058",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "Po zakończeniu umowy najemca zobowiązał się do zapłaty na rzecz wynajmującego kary umownej w wysokości 100 złotych za każdy dzień zwłoki w wydaniu lokalu",
+  "kind": "retold",
+  "ruling": 347260
+ },
+ {
+  "id": "v059",
+  "type": null,
+  "sketchy": false,
+  "text": "Po zakończeniu okresu najmu i rozliczeniu pomiędzy stronami, kaucja pomniejszona o należne wynajmującemu opłaty i koszty pokrycia uszkodzeń podlega zwrotowi w terminie 2 miesięcy od dnia zakończenia umowy najmu.",
+  "kind": "retold",
+  "ruling": 44963
+ },
+ {
+  "id": "v060",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "opłaty za wystawienie pisemnego wezwania do zapłaty w łącznej kwocie 200,00 zł (mimo że w umowie wskazano 50,00 zł)",
+  "kind": "retold",
+  "ruling": 495693
+ },
+ {
+  "id": "v061",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "w przypadku, gdy całkowity okres obowiązywania umowy będzie krótszy niż 12 miesięcy, wpłacona przez najemcę kaucja przepada na rzecz wynajmujących, za wyjątkiem przypadków, gdy rozwiązanie umowy przed upływem 12 miesięcy nastąpiło z winy wynajmujących",
+  "kind": "retold",
+  "ruling": 346878
+ },
+ {
+  "id": "v062",
+  "type": null,
+  "sketchy": false,
+  "text": "pobrana kaucja zabezpiecza spłatę czynszu, opłat eksploatacyjnych, zwrotu kosztów za ewentualne szkody w wyposażeniu lokalu, nie spowodowane jego zwyczajnym użytkowaniem lub innych należności.",
+  "kind": "retold",
+  "ruling": 231034
+ },
+ {
+  "id": "v063",
+  "type": null,
+  "sketchy": false,
+  "text": "opłata zryczałtowana z tytułu ogrzewania mieszkania, opłaty administracyjnej, sprzątania klatki schodowej oraz oświetlenia klatki schodowej, konserwacji domofonu, cyfrowej anteny zbiorczej w wysokości 300 zł",
+  "kind": "retold",
+  "ruling": 289033
+ },
+ {
+  "id": "v064",
+  "type": null,
+  "sketchy": false,
+  "text": "siedmiodniowy termin na zwrot kaucji liczony od zwrotu lokalu wynajmującemu",
+  "kind": "retold",
+  "ruling": 223505
+ },
+ {
+  "id": "v065",
+  "type": null,
+  "sketchy": false,
+  "text": "kaucję w wysokości 4855,56zł, która winna być zwaloryzowana na dzień jej zwrotu w określony w umowie sposób",
+  "kind": "retold",
+  "ruling": 134750
+ },
+ {
+  "id": "v066",
+  "type": null,
+  "sketchy": false,
+  "text": "umowa podnajmu lokalu w całości lub w części albo oddanie lokalu w bezpłatne używanie wymaga zgody wynajmującego wyrażonej na piśmie",
+  "kind": "retold",
+  "ruling": 70840
+ },
+ {
+  "id": "v067",
+  "type": null,
+  "sketchy": false,
+  "text": "w/w kaucja zostanie zwrócona najemcy po zakończeniu najmu w wysokości i terminie określonym ustawą o „niektórych formach popierania budownictwa mieszkaniowego”",
+  "kind": "retold",
+  "ruling": 143562
+ },
+ {
+  "id": "v068",
+  "type": null,
+  "sketchy": false,
+  "text": "jeżeli mimo pisemnego upomnienia używa lokalu w sposób sprzeczny z umową lub zakłóca porządek domowy, albo wynajęła lub podnajęła lokal bez pisemnej zgody wynajmującej",
+  "kind": "exact",
+  "ruling": 71682
+ },
+ {
+  "id": "v069",
+  "type": null,
+  "sketchy": false,
+  "text": "kaucja podlegała zwrotowi po przekazaniu lokalu w stanie niepogorszonym wynajmującemu",
+  "kind": "retold",
+  "ruling": 549635
+ },
+ {
+  "id": "v071",
+  "type": null,
+  "sketchy": false,
+  "text": "podlegała zwrotowi bez oprocentowania po ewentualnym rozliczeniu kosztów wynikających z umowy i zwrocie przedmiotu najmu w stanie nie pogorszonym oraz po pokryciu wszystkich rachunków i ewentualnych szkód powstałych w lokalu z winy najemców",
+  "kind": "retold",
+  "ruling": 279345
+ },
+ {
+  "id": "v072",
+  "type": null,
+  "sketchy": false,
+  "text": "Kaucja miała zostać zwrócona najemcy w terminie 5 dni roboczych od dnia wydania mu przez najemcę lokalu, po ewentualnym potrąceniu ww. kosztów",
+  "kind": "retold",
+  "ruling": 518510
+ },
+ {
+  "id": "v073",
+  "type": null,
+  "sketchy": false,
+  "text": "uiszczenie przez najemcę kaucji w wysokości 10% wartości odtworzeniowej lokalu oraz zwrot kaucji po opuszczeniu mieszkania i uregulowaniu przez najemcę wszelkich należności z uwzględnieniem wartości odtworzeniowej lokalu aktualnej w dniu zwrotu lokalu.",
+  "kind": "retold",
+  "ruling": 27591
+ },
+ {
+  "id": "v074",
+  "type": null,
+  "sketchy": false,
+  "text": "kaucja nie może być przeznaczona na poczet opłaty za ostatni miesiąc najmu",
+  "kind": "exact",
+  "ruling": 325063
+ },
+ {
+  "id": "v075",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "po zakończeniu najmu obowiązkiem najemcy jest odnowienie lokalu i dokonanie obciążających go napraw na podstawie wstępnego protokołu zdawczo-odbiorczego sporządzonego przez wynajmującego przy udziale najemcy",
+  "kind": "retold",
+  "ruling": 299700
+ },
+ {
+  "id": "v077",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "kwoty 200 zł za dzień związanych z niewydaniem powodowi lokalu po zakończeniu najmu",
+  "kind": "retold",
+  "ruling": 545579
+ },
+ {
+  "id": "v078",
+  "type": null,
+  "sketchy": false,
+  "text": "kaucję w wysokości 1000 zł zabezpieczającą pokrycie należności z tytułu najmu lokalu przysługujących wynajmującemu w dniu opróżnienia lokalu.",
+  "kind": "retold",
+  "ruling": 386042
+ },
+ {
+  "id": "v079",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "Pozwana zobowiązała się do zwrotu przedmiotu najmu po zakończeniu umowy w stanie niepogorszonym, odmalowanym i czystym",
+  "kind": "retold",
+  "ruling": 173648
+ },
+ {
+  "id": "v080",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "w przypadku zakończenia umowy spowodowanego przez najemcę przed terminem 31 sierpnia 2017 roku najemca zobowiązany będzie do uiszczenia na rzecz wynajmującego odszkodowania w wysokości trzech pełnych czynszów.",
+  "kind": "retold",
+  "ruling": 347260
+ },
+ {
+  "id": "v081",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "Kaucja nie podlegała zwrotowi w razie wypowiedzenia przez najemców umowy przed upływem roku od daty zawarcia",
+  "kind": "retold",
+  "ruling": 463012
+ },
+ {
+  "id": "v082",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "kaucja może zostać zatrzymana częściowo lub w całości w razie nie spełnienia wszystkich warunków umowy podczas jej rozwiązania (zaległości w opłatach czynszowych lub opłatach eksploatacyjnych) oraz w razie nie usunięcia wyrządzonych szkód i zniszczeń, nie dokonania remontów lub prac renowacyjnych określonych umową podczas opuszczania lokalu",
+  "kind": "retold",
+  "ruling": 125023
+ },
+ {
+  "id": "v083",
+  "type": null,
+  "sketchy": false,
+  "text": "Dla zabezpieczenia roszczeń wynajmującego z tytułu zaległych należności lub naprawienia ewentualnych szkód najemca wpłacił kaucję w wysokości 1800 zł, która podlegała zwrotowi po przekazaniu lokalu mieszkalnego w stanie niepogorszonym wynajmującemu",
+  "kind": "retold",
+  "ruling": 213836
+ },
+ {
+  "id": "v084",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "po rozwiązaniu umowy zobowiązała się do fachowego wymalowania całego lokalu wraz z pomieszczeniem gospodarczym farbą",
+  "kind": "retold",
+  "ruling": 444036
+ },
+ {
+  "id": "v085",
+  "type": null,
+  "sketchy": false,
+  "text": "oddanie lokalu przez najemcę w podnajem albo bezpłatne używanie dotyczące całego lokalu bądź jego części, zameldowania osób trzecich na pobyt stały w lokalu wymaga pisemnej zgody wynajmującego.",
+  "kind": "retold",
+  "ruling": 255729
+ },
+ {
+  "id": "v086",
+  "type": null,
+  "sketchy": false,
+  "text": "powodowie zobowiązali się również do ponoszenia kosztów eksploatacyjnych w postaci ryczałtu w wysokości 150 euro",
+  "kind": "retold",
+  "ruling": 184811
+ },
+ {
+  "id": "v087",
+  "type": null,
+  "sketchy": false,
+  "text": "odpowiadał on za wszelkie powstałe w trakcie trwania umowy uszkodzenia przedmiotu najmu, choćby powstały z winy osób trzecich",
+  "kind": "retold",
+  "ruling": 23204
+ },
+ {
+  "id": "v088",
+  "type": null,
+  "sketchy": false,
+  "text": "Po rozwiązaniu umowy kaucja w całości miała zostać zwrócona po opłacenia przez najemcę wszelkich należności związanych z czynszem, opłatami w terminie miesiąca od ustania umowy najmu. Warunkiem zwrotu kaucji był zwrot lokalu w wyznaczonym terminie w stanie niepogorszonym określonym w protokole zdawczo – odbiorczym z dnia przejęcia lokalu do użytkowania oraz po uregulowaniu wszelkich należności.",
+  "kind": "retold",
+  "ruling": 289033
+ },
+ {
+  "id": "v089",
+  "type": null,
+  "sketchy": false,
+  "text": "tytułem rachunków najemca płaci 100 zł przyjmując dwie osoby dzielące mieszkanie",
+  "kind": "retold",
+  "ruling": 361791
+ },
+ {
+  "id": "v090",
+  "type": null,
+  "sketchy": false,
+  "text": "miała stanowić zabezpieczenie roszczeń wynajmującego z tytułu ewentualnych szkód wyrządzonych w przedmiocie najmu.",
+  "kind": "retold",
+  "ruling": 539771
+ },
+ {
+  "id": "v091",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "najemca zobowiązany był odnowić lokal i dokonać obciążających go napraw na podstawie wstępnego protokołu zdawczo – odbiorczego sporządzonego przez wynajmującego przy udziale najemcy na wniosek i w terminie wskazanym przez najemcę",
+  "kind": "retold",
+  "ruling": 183175
+ },
+ {
+  "id": "v092",
+  "type": null,
+  "sketchy": false,
+  "text": "wszystkie zniszczenia i nawiercenia miały być fachowo zlikwidowane",
+  "kind": "retold",
+  "ruling": 444036
+ },
+ {
+  "id": "v093",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "w przypadku takiego rozwiązania umowy strona rozwiązująca umowę będzie zobowiązana do zapłaty kary umownej w wysokości sześciomiesięcznego czynszu",
+  "kind": "retold",
+  "ruling": 152183
+ },
+ {
+  "id": "v094",
+  "type": null,
+  "sketchy": false,
+  "text": "Wynajmujący miał prawo do pokrycia z kaucji szkód wyrządzonych przez najemcę w substancji przedmiotu najmu, kosztów doprowadzenia przedmiotu najmu do zgodności z normami z § 6 umowy oraz innych należności, o ile powstaną. Niewykorzystana kaucja podlegała rozliczeniu/zwrotowi na rzecz najemców po zakończeniu okresu najmu",
+  "kind": "retold",
+  "ruling": 354988
+ },
+ {
+  "id": "v095",
+  "type": null,
+  "sketchy": false,
+  "text": "kaucję gwarancyjną w kwocie 1.900,00 zł, która zostanie zwrócona najemcy w części niewykorzystanej przez wynajmujących na pokrycie ww. roszczeń w ciągu 14 dni od zwrócenia wynajmującym lokalu mieszkalnego po zakończeniu najmu",
+  "kind": "retold",
+  "ruling": 346878
+ },
+ {
+  "id": "v096",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "możliwość jej wcześniejszego wypowiedzenia z zachowaniem 1-miesięcznego okresu wypowiedzenia, na koniec miesiąca kalendarzowego. W takim przypadku przewidziano, że kaucja przepada na rzecz wynajmującego.",
+  "kind": "retold",
+  "ruling": 298417
+ },
+ {
+  "id": "v097",
+  "type": null,
+  "sketchy": false,
+  "text": "kaucja podlegała zwrotowi w dniu opuszczenia lokalu nie później niż w terminie 7 od dnia opuszczenia lokalu o ile nie zostanie ona przeznaczona na pokrycie szkód poniesionych przez wynajmującego wynikających z naruszenia obowiązków po podpisaniu protokołu zdawczo-odbiorczego",
+  "kind": "retold",
+  "ruling": 308167
+ },
+ {
+  "id": "v098",
+  "type": "whole_deposit_lost",
+  "sketchy": true,
+  "text": "wypowiedzenie musi nastąpić w formie pisemnej i zostać doręczone wynajmującym osobiście lub przesłane pocztą listem poleconym za potwierdzeniem odbioru na wskazany adres – pod rygorem braku zwrotu kaucji",
+  "kind": "retold",
+  "ruling": 463012
+ },
+ {
+  "id": "v099",
+  "type": "mandatory_painting",
+  "sketchy": true,
+  "text": "odnowienia lokalu w okresach gwarantujących utrzymanie lokalu w należytej czystości, malowania całego lokalu i naprawy tynków, malowania drzwi i okien",
+  "kind": "exact",
+  "ruling": 424199
+ },
+ {
+  "id": "v100",
+  "type": "fixed_charge",
+  "sketchy": true,
+  "text": "w przypadku rozwiązania przez najemcę umowy najmu przed upływem 12 miesięcy od daty jej podpisania, najemca miał obowiązek zapłaty na rzecz wynajmującego kary umownej w wysokości odpowiadającej wysokości wynagrodzenia umownego za okres do dnia, w którym umowa ta by wygasła zgodnie z § 2 pkt 1, gdyby najemca nie dokonał jej wypowiedzenia",
+  "kind": "retold",
+  "ruling": 237883
+ },
+ {
+  "id": "v101",
+  "type": null,
+  "sketchy": false,
+  "text": "wynajmującemu przysługiwało prawo wizytacji lokalu nie częściej niż raz w miesiącu, po wcześniejszym telefonicznym uzgodnieniu wizyty z najemcą",
+  "kind": "retold",
+  "ruling": 197181
+ },
+ {
+  "id": "v102",
+  "type": null,
+  "sketchy": false,
+  "text": "Jeżeli lokal lub jakaś jego część zostałaby zniszczona przez pożar lub z innych przyczyn niezależnych od najemcy, bądź osób przebywających w lokalu za zgodą najemcy, w sposób uniemożliwiający korzystanie z lokalu zgodnie z umową, płatność kwoty najmu miała być odpowiednio zawieszona na czas kiedy lokal nie nadaje się do zamieszkania lub najemca miał prawo do natychmiastowego rozwiązania umowy oraz zwrotu kaucji",
+  "kind": "retold",
+  "ruling": 323675
+ },
+ {
+  "id": "v103",
+  "type": null,
+  "sketchy": false,
+  "text": "z tytułu najmu lokalu wraz z wyposażeniem strony ustaliły kaucje w powyższej wysokości, jako zabezpieczenie za niezapłacone należności lub koszty napraw lokalu bądź jego wyposażenia",
+  "kind": "retold",
+  "ruling": 35521
+ },
+ {
+  "id": "v104",
+  "type": null,
+  "sketchy": false,
+  "text": "przedmiotowa kaucja podlega zwrotowi wraz z oprocentowaniem po opróżnieniu i rozliczeniu się najemcy z zajmowanego lokalu",
+  "kind": "retold",
+  "ruling": 50801
+ },
+ {
+  "id": "v105",
+  "type": null,
+  "sketchy": false,
+  "text": "w przypadku zadłużenia z tytułu czynszu, opłat za rachunki oraz wyrządzenia szkód w lokalu, kaucja w pierwszej kolejności pokrywała wyrządzone szkody, następnie zaległości z tytułu rachunków, a na końcu zaległości z tytułu czynszu",
+  "kind": "retold",
+  "ruling": 279345
+ },
+ {
+  "id": "v106",
+  "type": null,
+  "sketchy": false,
+  "text": "opłaty za wodę, ścieki i wywóz nieczystości stałych będą comiesięcznie doliczane dodatkowo ryczałtem",
+  "kind": "retold",
+  "ruling": 214395
+ },
+ {
+  "id": "v107",
+  "type": null,
+  "sketchy": false,
+  "text": "najemca zobowiązany był do naprawienia wszystkich szkód powstałych z jego winy.",
+  "kind": "retold",
+  "ruling": 305802
+ },
+ {
+  "id": "v108",
+  "type": null,
+  "sketchy": false,
+  "text": "W sytuacji, gdy sugestie najemcy spowodują zwiększenie kosztu remontu, najemca zobowiązuje się pokryć różnicę",
+  "kind": "exact",
+  "ruling": 403171
+ },
+ {
+  "id": "v109",
+  "type": null,
+  "sketchy": false,
+  "text": "wpłacona kaucja zostanie zwrócona najemcom w terminie 30 dni od dnia zwrotu lokalu wynajmującym, po uprzednim rozliczeniu należności przysługujących wynajmującym lub kosztów egzekucji lokalu",
+  "kind": "retold",
+  "ruling": 463012
+ },
+ {
+  "id": "v110",
+  "type": null,
+  "sketchy": false,
+  "text": "zatrzymać kaucję na warunkach określonych w umowie stron-przede wszystkim w sytuacji, gdyby poniósł koszty związane ze szkodą w jego mieniu lub wydatkowaniem zwiększonych kosztów utrzymania mieszkania-z przyczyn leżących po stronie powódki",
+  "kind": "retold",
+  "ruling": 308595
+ }
+]
