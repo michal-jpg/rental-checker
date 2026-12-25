@@ -1,5 +1,6 @@
 """Is the sketchy-clause test set sound, and does its scoring notice both kinds of mistake?"""
 
+import hashlib
 import json
 import sys
 from collections import Counter
@@ -55,9 +56,15 @@ def test_court_clauses_name_their_ruling_and_have_both_labels():
 
 def test_validation_and_sealed_rulings_never_overlap():
     """A ruling used to choose between ideas must not also give the final score."""
-    valid, sealed = (json.loads((ROOT / "evaluation" / f"court_{n}.json").read_text()) for n in ("valid", "sealed"))
-    assert not {c["ruling"] for c in valid} & {c["ruling"] for c in sealed}
-    owner = {r["court"].split()[-1] for r in json.loads((ROOT / "evaluation" / "court_clauses.json").read_text())}
-    assert not owner & {str(c["ruling"]) for c in valid + sealed}
-    for c in valid + sealed:
+    read = lambda name: json.loads((ROOT / "evaluation" / f"{name}.json").read_text())  # noqa: E731
+    valid, first, sealed = read("court_valid"), read("court_sealed"), read("court_sealed_2")
+    owner = {int(r["court"].split()[-1]) for r in read("court_clauses")}
+    sides = [owner, *({c["ruling"] for c in side} for side in (valid, first, sealed))]
+    assert len(set().union(*sides)) == sum(map(len, sides))
+    for c in valid + first + sealed:
         assert c["sketchy"] == (c["type"] is not None) and c["type"] in (None, *clauses.TYPES), c["id"]
+
+
+def test_the_sealed_rulings_are_unchanged():
+    data = (ROOT / "evaluation" / "court_sealed_2.json").read_bytes()
+    assert hashlib.sha256(data).hexdigest() == (ROOT / "evaluation" / "court_sealed_2.sha256").read_text().split()[0]

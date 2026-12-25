@@ -7,6 +7,7 @@ Choose the settings and the warning limit before running this. Changing the mode
 turn the test into practice.
 """
 
+import hashlib
 import json
 import sys
 
@@ -15,10 +16,17 @@ import herbert as H  # also puts evaluation/ on the path
 import clauses as exam
 
 
+def sealed() -> list[dict]:
+    data = (exam.HERE / "court_sealed_2.json").read_bytes()
+    if hashlib.sha256(data).hexdigest() != (exam.HERE / "court_sealed_2.sha256").read_text().split()[0]:
+        raise SystemExit("court_sealed_2.json has changed since it was sealed. Its results would mean nothing.")
+    return json.loads(data)
+
+
 def groups() -> dict[str, list[dict]]:
     court = json.loads((exam.HERE / "court_clauses.json").read_text())
     by = lambda label: [{"id": c["id"], "text": c["text"], "type": None, "sketchy": c[label] == "suspicious"} for c in court if c[label] in ("suspicious", "fair")]  # noqa: E731
-    return {"sealed rulings": json.loads((exam.HERE / "court_sealed.json").read_text()),
+    return {"sealed rulings": sealed(),
             "locked clauses": exam.load("locked"),
             "27 court clauses, owner's labels": by("owner_label"),
             "27 court clauses, by definition": by("definition_label")}

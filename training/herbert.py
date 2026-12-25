@@ -58,7 +58,7 @@ class Checker:
 
     def encode(self, texts):
         return self.pieces(texts, return_offsets_mapping=True, padding=True, pad_to_multiple_of=16,  # fewer different sizes: faster
-                           truncation=True, max_length=256, return_tensors="pt")
+                           truncation=True, max_length=384, return_tensors="pt")
 
     @torch.no_grad()
     def judge(self, e):

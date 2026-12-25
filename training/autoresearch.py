@@ -12,7 +12,8 @@ training/autoresearch.tsv, also the failures. The rules, written before the firs
 - Each try is trained with two seeds. An idea is kept only if the mean rises by at least 0.01.
   To save time, one that is over 0.03 behind the kept setup after its first seed is dropped there.
 - "first=3" repeats a setup with other seeds, to see whether a gain was luck. Such a run never changes what is kept.
-- Never used here: evaluation/court_clauses.json, the sealed court test and the locked clauses.
+- Never used here: evaluation/court_clauses.json, the second sealed test (court_sealed_2.json) and the locked clauses.
+- The goal is in evaluation/TARGET.md.
 """
 
 import json
@@ -34,7 +35,7 @@ import real_clauses
 HERE = Path(__file__).parent
 LOG, KEPT = HERE / "autoresearch.tsv", HERE / "autoresearch_best.json"
 START = {"speed": 3e-5, "epochs": 5, "batch": 16, "word_loss": 1.0, "head_speed": 1.0, "smoothing": 0.0, "pool": "first",
-         "law": 0, "formal": 1, "bury": 0.0, "real_copies": 1, "fair_weight": 1.0, "layer_decay": 1.0, "adapted": 0, "rdrop": 0.0, "rank": 0.0, "average": 0.0, "extra": 0, "seeds": 2, "first": 1}
+         "law": 0, "formal": 1, "bury": 0.0, "real_copies": 1, "fair_weight": 1.0, "layer_decay": 1.0, "adapted": 0, "rdrop": 0.0, "rank": 0.0, "average": 0.0, "extra": 0, "long": 0, "court": 0, "seeds": 2, "first": 1}
 
 
 class Spotter(H.Spotter):
@@ -65,6 +66,8 @@ def practice(c: dict) -> list[dict]:
         rows = [r for r in rows if "-law-" not in r["wording"]]
     if not c["extra"]:
         rows = [r for r in rows if "-extra-" not in r["wording"]]
+    if not c["long"]:
+        rows = [r for r in rows if "-long-" not in r["wording"]]
     if not c["formal"]:
         rows = [r for r in rows if "-formal-" not in r["wording"]]
     ordinary = [r["text"] for r in real_clauses.load("learn") if not r["sketchy"]]
@@ -98,6 +101,12 @@ def groups(checker, c):
     return result
 
 
+def pieces(batch: list[dict], letters: int = 6000) -> list[list[dict]]:
+    """Long clauses are read a few at a time, because a whole batch does not fit in memory. The update waits for all of them."""
+    size = max(1, min(len(batch), letters // max(len(r["text"]) for r in batch)))
+    return [batch[i:i + size] for i in range(0, len(batch), size)]
+
+
 def learn(checker, rows, c, seed):
     torch.manual_seed(seed)
     rng, rows, ordinary = random.Random(seed), list(rows), [r["text"] for r in rows if r["type"] is None and "wording" not in r]
@@ -118,34 +127,35 @@ def learn(checker, rows, c, seed):
                    for b in (part[j:j + c["batch"]] for j in range(0, len(part), c["batch"]))]
         rng.shuffle(batches)
         for batch in batches:
-            e = checker.encode([r["text"] for r in batch])
-            kinds = torch.tensor([H.LABELS.index(r["type"]) for r in batch])
-            marks = torch.full(e["input_ids"].shape, -100)
-            for n, row in enumerate(batch):
-                for t, (a, b) in enumerate(e["offset_mapping"][n].tolist()):
-                    if b > a:
-                        marks[n, t] = kinds[n] if row["type"] is not None and a < row["end"] and b > row["start"] else 0
-            ids, mask, kinds, marks = (x.to(H.DEVICE) for x in (e["input_ids"], e["attention_mask"], kinds, marks.flatten()))
-            clause, words = checker.model(ids, mask)
-            loss = ce(clause, kinds, weight=weight, label_smoothing=c["smoothing"])
-            if c["word_loss"]:
-                loss = loss + c["word_loss"] * ce(words.flatten(0, 1), marks)
-            if c["rdrop"]:  # two readings with different random gaps should agree
-                again, _ = checker.model(ids, mask)
-                p, q = clause.log_softmax(-1), again.log_softmax(-1)
-                kl = torch.nn.functional.kl_div
-                loss = loss + ce(again, kinds, weight=weight) + c["rdrop"] * (kl(p, q, log_target=True, reduction="batchmean") + kl(q, p, log_target=True, reduction="batchmean")) / 2
-            if c["rank"] and 0 < int((kinds == 0).sum()) < len(kinds):  # every sketchy clause above every fair one
-                suspicion = clause[:, 1:].logsumexp(-1) - clause[:, 0]
-                gaps = suspicion[kinds == 0][None, :] - suspicion[kinds > 0][:, None]
-                loss = loss + c["rank"] * torch.nn.functional.softplus(gaps).mean()
-            loss.backward()
+            for part in pieces(batch):
+                e = checker.encode([r["text"] for r in part])
+                kinds = torch.tensor([H.LABELS.index(r["type"]) for r in part])
+                marks = torch.full(e["input_ids"].shape, -100)
+                for n, row in enumerate(part):
+                    for t, (a, b) in enumerate(e["offset_mapping"][n].tolist()):
+                        if b > a:
+                            marks[n, t] = kinds[n] if row["type"] is not None and a < row["end"] and b > row["start"] else 0
+                ids, mask, kinds, marks = (x.to(H.DEVICE) for x in (e["input_ids"], e["attention_mask"], kinds, marks.flatten()))
+                clause, words = checker.model(ids, mask)
+                loss = ce(clause, kinds, weight=weight, label_smoothing=c["smoothing"])
+                if c["word_loss"]:
+                    loss = loss + c["word_loss"] * ce(words.flatten(0, 1), marks)
+                if c["rdrop"]:  # two readings with different random gaps should agree
+                    again, _ = checker.model(ids, mask)
+                    p, q = clause.log_softmax(-1), again.log_softmax(-1)
+                    kl = torch.nn.functional.kl_div
+                    loss = loss + ce(again, kinds, weight=weight) + c["rdrop"] * (kl(p, q, log_target=True, reduction="batchmean") + kl(q, p, log_target=True, reduction="batchmean")) / 2
+                if c["rank"] and 0 < int((kinds == 0).sum()) < len(kinds):  # every sketchy clause above every fair one
+                    suspicion = clause[:, 1:].logsumexp(-1) - clause[:, 0]
+                    gaps = suspicion[kinds == 0][None, :] - suspicion[kinds > 0][:, None]
+                    loss = loss + c["rank"] * torch.nn.functional.softplus(gaps).mean()
+                (loss * len(part) / len(batch)).backward()
             torch.nn.utils.clip_grad_norm_(checker.model.parameters(), 1.0)
             optimizer.step()
             slower.step()
             optimizer.zero_grad()
             done += 1
-            if done % 50 == 0:  # memory kept for sizes seen earlier; without this it fills the Mac
+            if done % 20 == 0:  # memory kept for sizes seen earlier; without this it fills the Mac
                 torch.mps.empty_cache()
             if c["average"] and done >= steps * (1 - c["average"]) and done % 20 == 0:  # the mean of many late versions
                 now_ = {k: v.detach().float().cpu() for k, v in checker.model.state_dict().items() if v.is_floating_point()}
@@ -167,7 +177,8 @@ def precision(sketchy: list[bool], chances: list[float]) -> float:
 
 def exams() -> dict[str, list[dict]]:
     fresh = [{"id": r["wording"], "type": r["type"], "sketchy": r["type"] is not None, "text": r["text"]} for r in generate_clauses.clauses("valid", 1)]
-    court = json.loads((exam.HERE / "court_valid.json").read_text())
+    # The first sealed set has been used for a final test, so it is validation now.
+    court = [c for name in ("court_valid", "court_sealed") for c in json.loads((exam.HERE / f"{name}.json").read_text())]
     return {"court": court + [c for c in real_clauses.load("check") if not c["sketchy"]], "formal": exam.load("formal"), "fresh": fresh}
 
 
