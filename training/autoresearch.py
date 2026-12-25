@@ -37,7 +37,7 @@ import real_clauses
 HERE = Path(__file__).parent
 LOG, KEPT = HERE / "autoresearch_2.tsv", HERE / "autoresearch_2_best.json"
 START = {"speed": 3e-5, "epochs": 5, "batch": 16, "word_loss": 1.0, "head_speed": 1.0, "smoothing": 0.0, "pool": "first",
-         "law": 1, "formal": 1, "bury": 0.0, "real_copies": 1, "fair_weight": 1.0, "layer_decay": 1.0, "adapted": 0, "rdrop": 0.0, "rank": 0.0, "average": 0.0, "extra": 1, "long": 0, "lease_traps": 0, "lease_fair": 0, "half": 0, "seeds": 2, "first": 1}
+         "law": 1, "formal": 1, "bury": 0.0, "real_copies": 1, "fair_weight": 1.0, "layer_decay": 1.0, "adapted": 0, "rdrop": 0.0, "rank": 0.0, "average": 0.0, "extra": 1, "long": 0, "dry": 0, "lease_traps": 0, "lease_fair": 0, "half": 0, "seeds": 2, "first": 1}
 
 
 class Spotter(H.Spotter):
@@ -73,6 +73,8 @@ def practice(c: dict) -> list[dict]:
         rows = [r for r in rows if "-extra-" not in r["wording"]]
     if not c["long"]:
         rows = [r for r in rows if "-long-" not in r["wording"]]
+    if not c["dry"]:
+        rows = [r for r in rows if "-dry-" not in r["wording"]]
     if not c["formal"]:
         rows = [r for r in rows if "-formal-" not in r["wording"]]
     if c["lease_traps"]:  # real traps, each shown several times because they are rare

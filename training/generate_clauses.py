@@ -16,6 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 
+import clause_dry  # noqa: E402
 import clause_extra  # noqa: E402
 import clause_formal  # noqa: E402
 import clause_law  # noqa: E402
@@ -65,7 +66,8 @@ def clauses(split: str, copies: int, seed: int = 1) -> list[dict]:
                                         ("formal", True, clause_formal.SKETCHY), ("formal", False, clause_formal.FAIR),
                                         ("law", True, clause_law.SKETCHY), ("law", False, clause_law.FAIR),
                                         ("extra", True, clause_extra.SKETCHY), ("extra", False, clause_extra.FAIR),
-                                        ("long", True, clause_long.SKETCHY), ("long", False, clause_long.FAIR)):
+                                        ("long", True, clause_long.SKETCHY), ("long", False, clause_long.FAIR),
+                                        ("dry", True, clause_dry.SKETCHY), ("dry", False, clause_dry.FAIR)):
             for topic, block in blocks.items():
                 for number, template in enumerate(C.lines(block)):
                     for _ in range(copies):

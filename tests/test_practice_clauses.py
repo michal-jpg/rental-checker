@@ -11,6 +11,7 @@ import pytest
 ROOT = Path(__file__).parent.parent
 sys.path[:0] = [str(ROOT / "training"), str(ROOT / "evaluation")]
 
+import clause_dry  # noqa: E402
 import clause_extra  # noqa: E402
 import clause_formal  # noqa: E402
 import clause_law  # noqa: E402
@@ -55,11 +56,11 @@ def test_marks_are_whole_words_inside_sketchy_clauses(practice):
 
 def test_every_template_is_marked_once_or_not_at_all():
     for kind, block in [*clause_phrases.SKETCHY.items(), *clause_pairs.SKETCHY.items(), *clause_formal.SKETCHY.items(),
-                        *clause_law.SKETCHY.items(), *clause_extra.SKETCHY.items(), *clause_long.SKETCHY.items()]:
+                        *clause_law.SKETCHY.items(), *clause_extra.SKETCHY.items(), *clause_long.SKETCHY.items(), *clause_dry.SKETCHY.items()]:
         for line in clause_phrases.lines(block):
             assert line.count("«") == line.count("»") == 1, (kind, line)
     for block in [*clause_phrases.FAIR.values(), *clause_pairs.FAIR.values(), *clause_formal.FAIR.values(),
-                  *clause_law.FAIR.values(), *clause_extra.FAIR.values(), *clause_long.FAIR.values(), clause_phrases.OTHER]:
+                  *clause_law.FAIR.values(), *clause_extra.FAIR.values(), *clause_long.FAIR.values(), *clause_dry.FAIR.values(), clause_phrases.OTHER]:
         assert "«" not in block and "»" not in block
 
 
@@ -84,7 +85,8 @@ def test_validation_uses_wordings_never_practised(practice):
                                        *clause_formal.SKETCHY.values(), *clause_formal.FAIR.values(),
                                        *clause_law.SKETCHY.values(), *clause_law.FAIR.values(),
                                        *clause_extra.SKETCHY.values(), *clause_extra.FAIR.values(),
-                                       *clause_long.SKETCHY.values(), *clause_long.FAIR.values()]
+                                       *clause_long.SKETCHY.values(), *clause_long.FAIR.values(),
+                                       *clause_dry.SKETCHY.values(), *clause_dry.FAIR.values()]
                  for line in clause_phrases.lines(block)]
     assert len(set(templates)) == len(templates)
 
@@ -103,11 +105,11 @@ def check_small_words(sketchy_blocks, fair_blocks):
 
 def test_practice_clauses_do_not_copy_the_test_clauses(practice):
     tests = [c["text"] for c in exam.load("dev") + exam.load("locked")]
-    assert_no_copies([c for c in practice["train"] if not re.search("-(formal|law|extra|long)-", c["wording"])] + practice["valid"], tests)
+    assert_no_copies([c for c in practice["train"] if not re.search("-(formal|law|extra|long|dry)-", c["wording"])] + practice["valid"], tests)
 
 
 def test_formal_law_and_extra_wordings_come_in_pairs():
-    for source in (clause_formal, clause_law, clause_extra, clause_long):
+    for source in (clause_formal, clause_law, clause_extra, clause_long, clause_dry):
         assert source.SKETCHY.keys() == source.FAIR.keys()
         for kind in source.SKETCHY:
             assert len(clause_phrases.lines(source.SKETCHY[kind])) == len(clause_phrases.lines(source.FAIR[kind])), (source.__name__, kind)
@@ -126,7 +128,7 @@ def test_formal_wordings_do_not_copy_any_check(practice):
     seen_nine = set().union(*(nine(c["text"]) for c in exam.load("dev") + exam.load("locked") + exam.load("formal") + practice["valid"] + court))
     for c in practice["train"]:
         # The law's own stock phrases run to 8 words. README says how many there are and that they change no result.
-        if re.search("-(law|extra|long)-", c["wording"]):
+        if re.search("-(law|extra|long|dry)-", c["wording"]):
             assert not nine(c["text"]) & seen_nine, c["text"]
         if "-formal-" in c["wording"]:
             assert not six(c["text"]) & seen, c["text"]
