@@ -1,0 +1,34 @@
+{
+ "config": {
+  "speed": 3e-05,
+  "epochs": 5,
+  "batch": 16,
+  "word_loss": 1.0,
+  "head_speed": 1.0,
+  "smoothing": 0.0,
+  "pool": "first",
+  "law": 1,
+  "formal": 1,
+  "bury": 0.0,
+  "real_copies": 1,
+  "fair_weight": 1.0,
+  "layer_decay": 1.0,
+  "adapted": 0,
+  "rdrop": 1.0,
+  "rank": 0.0,
+  "average": 0.0,
+  "extra": 1,
+  "long": 1,
+  "lease_traps": 3,
+  "lease_fair": 3400,
+  "half": 0,
+  "seeds": 2,
+  "first": 1
+ },
+ "score": 0.8317229897344105,
+ "seeds": [
+  0.8435871570941812,
+  0.8198588223746397
+ ],
+ "note": "two readings must agree"
+}

@@ -1,0 +1,8 @@
+score	seeds	court	leases	formal	new wordings	found at 5% false	together	minutes	kept	change	note
+0.557	0.556/0.557	0.663	0.275	0.989	0.827	50%	0.571	17.1	yes	-	starting point: the data of the first round
+0.789	0.817/0.761	0.880	0.627	0.990	0.873	84%	0.805	26.7	yes	lease_traps=3 lease_fair=1500	real leases: traps three times, 1,500 fair clauses
+0.802	0.797/0.807	0.875	0.653	0.995	0.916	85%	0.808	40.6	yes	long=1	long clauses with the bad part buried
+0.820	0.837/0.804	0.910	0.670	0.990	0.894	85%	0.831	65.5	yes	lease_fair=3400	all fair clauses of the real leases
+0.813	0.816/0.811	0.910	0.645	0.984	0.932	88%	0.818	59.9	no	lease_traps=6	real traps six times
+0.824	0.811/0.837	0.932	0.652	0.962	0.941	93%	0.842	57.9	no	pool=max	judge by the most suspicious word
+0.832	0.844/0.820	0.907	0.695	0.993	0.917	85%	0.838	113.4	yes	rdrop=1	two readings must agree
