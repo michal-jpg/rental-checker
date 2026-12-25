@@ -1,0 +1,346 @@
+{
+ "learn": {
+  "amu-slubice": {
+   "url": "https://dsslubice.amu.edu.pl/dokumenty/regulamin.pdf",
+   "author": "UAM w Poznaniu",
+   "kind": "university"
+  },
+  "apsl-ha": {
+   "url": "https://fs.siteor.com/apsl/article_attachments/attachments/167483/original/Regulamin_kwaterowania_w_HA.pdf?1520934209",
+   "author": "Akademia Pomorska w Słupsku",
+   "kind": "university"
+  },
+  "civitas-pokoj-ds": {
+   "url": "https://www.civitas.edu.pl/wp-content/uploads/2016/08/UMOWA-PO-POLSKU_2018.pdf",
+   "author": "Collegium Civitas",
+   "kind": "university"
+  },
+  "civitas-reg": {
+   "url": "https://www.civitas.edu.pl/wp-content/uploads/2016/08/Regulamin-domu-studenckiego_Leszczynskiego_PL.pdf",
+   "author": "Collegium Civitas",
+   "kind": "university"
+  },
+  "delta-aparthouse-regulamin": {
+   "url": "https://deltahouse.pl/wp-content/uploads/2019/12/Regulamin-wynajmu-d%C5%82ugoterminowego.pdf",
+   "author": "Delta ApartHouse",
+   "kind": "agency"
+  },
+  "denwi-pokoj": {
+   "url": "https://denwi.pl/wzory/umowa-najmu-pokoju.pdf",
+   "author": "denwi.pl (listings portal)",
+   "kind": "agency"
+  },
+  "domiporta-okazjonalny": {
+   "url": "https://www.domiporta.pl/resources/umowy/pdf/Umowa_najmu_okazjonalnego_lokalu.pdf",
+   "author": "Domiporta.pl (property portal)",
+   "kind": "agency"
+  },
+  "habitat-pokoj": {
+   "url": "https://habitat.pl/files/kdd/KDD_Umowa_najmu_pokoju.pdf",
+   "author": "Habitat for Humanity Poland",
+   "kind": "other"
+  },
+  "houser-okazjonalny": {
+   "url": "https://houser.pl/downloads/umowa-najmu-okazjonalnego-wzor.pdf",
+   "author": "houser.pl (property portal)",
+   "kind": "agency"
+  },
+  "kaliski-reg": {
+   "url": "https://uniwersytetkaliski.edu.pl/wp-content/uploads/2025/10/Regulamin-Domu-Studenta-Bulionik-2025.pdf",
+   "author": "Uniwersytet Kaliski",
+   "kind": "university"
+  },
+  "katowice": {
+   "url": "https://tbs.katowice.pl/pliki/umowa-najmu-lokalu-mieszkalnego-wzor,403.pdf",
+   "author": "Katowickie TBS",
+   "kind": "tbs"
+  },
+  "kodrem": {
+   "url": "https://www.kodrem.pl/documents/112/umowa_najmu_lokalu_mieszkalnego_TBS.pdf",
+   "author": "Augustowskie TBS KODREM",
+   "kind": "tbs"
+  },
+  "kwidzyn": {
+   "url": "https://www.zim-kwidzyn.4bip.pl/UserFiles/File/upload/REGULAMIN.pdf",
+   "author": "ZIM Kwidzyn",
+   "kind": "municipal"
+  },
+  "lsmlask": {
+   "url": "https://www.lsmlask.pl/images/pdf/przetargi/004_wzor_umowy.pdf",
+   "author": "Łaska SM",
+   "kind": "cooperative"
+  },
+  "lublinznk": {
+   "url": "https://znk-lublin.home.pl/znk/dokumenty/Umowa_najmu_socjalnego_lokalu.pdf",
+   "author": "ZNK Lublin",
+   "kind": "municipal"
+  },
+  "money-najem": {
+   "url": "https://images.direct.money.pl/article_document/5ec31cf93accd578e74dc39c4b5fcd86.pdf",
+   "author": "direct.money.pl",
+   "kind": "private_template"
+  },
+  "mrnieruchomosci-dom": {
+   "url": "https://www.mr.nieruchomosci.pl/wzory-umow/umowa-najmu-domu-jednorodzinnego.pdf",
+   "author": "mr.nieruchomosci.pl (property portal)",
+   "kind": "agency"
+  },
+  "mrnieruchomosci-okazjonalny-pokoj": {
+   "url": "https://www.mr.nieruchomosci.pl/wzory-umow/umowa-najmu-okazjonalnego-pokoju-w-lokalu-mieszkalnym.pdf",
+   "author": "mr.nieruchomosci.pl (property portal)",
+   "kind": "agency"
+  },
+  "msmzj": {
+   "url": "http://msmzjednoczenie.pl/files/umowa-najmu-Hotelowa-4.pdf",
+   "author": "MSM Zjednoczenie Krapkowice",
+   "kind": "cooperative"
+  },
+  "nieruchomosci-online-okazjonalny": {
+   "url": "https://www.nieruchomosci-online.pl/porady/wzory-umow/umowa_najmu_okazjonalnego_lokalu_mieszkalnego.pdf",
+   "author": "nieruchomosci-online.pl (property portal)",
+   "kind": "agency"
+  },
+  "olsztynek": {
+   "url": "https://olsztynek.pl/fileadmin/SIM/umowa_najmu_-_SIM_WiM.pdf",
+   "author": "SIM KZN Warmia i Mazury",
+   "kind": "tbs"
+  },
+  "pcz-reg": {
+   "url": "https://pcz.pl/download/mGBUXLgBQLmg8VFZiSlYCWgVAUWRuHwgBBjcFbg8TWHdBBkJpSBs_RTpaETscPFgHFkhRen9VT05LNQBWAygTKUENWHlTCG0bd10bPA0PE1kWNBokKSsEDgxnTRMWFggoDUMlIgAbdRVgElh6HgZDEF0dHRclCU9YS3RDHUQEHz8VXhkuRgNtUSdfGixKTxMTVQYbanZPCwsFIBJtSQcIIglSGT8XZWAFZggodxgPbUxSGx8tEEJfVVgZTgQ6WEgRTBVWaQJQI1J3ClZpWVEBUQAIEiR9Qx0GD2dNEwoWFCpBDVg7CBsy/112024zal1.pdf",
+   "author": "Politechnika Częstochowska",
+   "kind": "university"
+  },
+  "piekary_rpd": {
+   "url": "https://zgm.piekary.pl/wp-content/uploads/2025/02/Regulamin-Porzadku-Domowego.pdf",
+   "author": "ZGM Piekary Śląskie",
+   "kind": "municipal"
+  },
+  "pk-asystent": {
+   "url": "https://hraward.pk.edu.pl/wp-content/uploads/2025/09/Regulamin-Dom-Asystenta.pdf",
+   "author": "Politechnika Krakowska",
+   "kind": "university"
+  },
+  "pko-bankomania": {
+   "url": "https://bankomania.pkobp.pl/media_files/89709983-ea73-47b0-9fa5-2866aa708b49.pdf",
+   "author": "PKO Bank Polski (Bankomania)",
+   "kind": "private_template"
+  },
+  "poczta-polska-instytucjonalny": {
+   "url": "https://nieruchomosci.poczta-polska.pl/documents/2111/50957f15-f89a-4b3f-bc39-45aa1ee14407.pdf",
+   "author": "Poczta Polska S.A.",
+   "kind": "other"
+  },
+  "propertygroup-najem": {
+   "url": "https://media.propertygroup.pl/articles/attachment/file/8525/wz%C3%B3r-umowy-najmu.pdf",
+   "author": "propertygroup.pl (property portal)",
+   "kind": "agency"
+  },
+  "pw-lokale": {
+   "url": "https://www.bip.pw.edu.pl/var/pw/storage/original/application/578be3fd732310141b7ca07832ba638a.pdf",
+   "author": "Politechnika Warszawska",
+   "kind": "university"
+  },
+  "rcponline-pokoj": {
+   "url": "https://rcponline.pl/wzory/umowa-najmu-pokoju.pdf",
+   "author": "rcponline.pl",
+   "kind": "private_template"
+  },
+  "sggw-reg": {
+   "url": "https://akademiki.sggw.edu.pl/wp-content/uploads/sites/201/2025/08/Zalacznik-Regulamin-domu-studenckiego-SGGW-2025.pdf",
+   "author": "SGGW w Warszawie",
+   "kind": "university"
+  },
+  "smdebina": {
+   "url": "https://smdebina.poznan.pl/wp-content/uploads/2022/08/Umowa-najmu-za%C5%82%C4%85cznik-do-Regulaminu.pdf",
+   "author": "SM Dębina Poznań",
+   "kind": "cooperative"
+  },
+  "smkolo": {
+   "url": "https://sm.kolo.pl/index.php/regulamin-najmu-lokali",
+   "author": "SM w Kole",
+   "kind": "cooperative"
+  },
+  "sprawdzonynotariusz-okazjonalny-1": {
+   "url": "https://www.sprawdzonynotariusz.pl/wp-content/uploads/2025/01/WZOR-1.-Najem-okazjonalny.pdf",
+   "author": "sprawdzonynotariusz.pl",
+   "kind": "private_template"
+  },
+  "sprawdzonynotariusz-okazjonalny-2": {
+   "url": "https://www.sprawdzonynotariusz.pl/wp-content/uploads/2025/01/WZOR-2.-Najem-okazjonalny.pdf",
+   "author": "sprawdzonynotariusz.pl",
+   "kind": "private_template"
+  },
+  "tbswp": {
+   "url": "https://www.tbswp.pl/sites/default/files/Nab%C3%B3r%2012.2021/Wz%C3%B3r%20umowy%20najmu%20z%20za%C5%82%C4%85cznikami.pdf",
+   "author": "TBS Warszawa Południe",
+   "kind": "tbs"
+  },
+  "tbswroclaw": {
+   "url": "https://www.tbs-wroclaw.com.pl/assets/media/Pliki/R%20E%20G%20U%20L%20A%20M%20I%20N%20%20porz%C4%85dku%20domowego%20(2021).pdf",
+   "author": "TBS Wrocław",
+   "kind": "tbs"
+  },
+  "tbswroclaw_umowa": {
+   "url": "https://www.tbs-wroclaw.com.pl/assets/media/Pliki/umowanajmulokalumieszkalnegomarzec2025.pdf",
+   "author": "TBS Wrocław",
+   "kind": "tbs"
+  },
+  "twardogora": {
+   "url": "https://zgm.twardogora.pl/wp-content/uploads/2025/10/WZ%C3%93R-UMOWY.pdf",
+   "author": "ZGM Twardogóra",
+   "kind": "municipal"
+  },
+  "ug-reg": {
+   "url": "https://bip.ug.edu.pl/sites/default/files/nodes/akty_normatywne/105752/files/regulamin_przyznawania_miejsc_i_kwaterowania.pdf",
+   "author": "Uniwersytet Gdański",
+   "kind": "university"
+  },
+  "ujk-umowa": {
+   "url": "https://bip.ujk.edu.pl/f/arn",
+   "author": "Uniwersytet Jana Kochanowskiego w Kielcach",
+   "kind": "university"
+  },
+  "ul-reg": {
+   "url": "https://www.uni.lodz.pl/fileadmin/user_upload/Serwis_glowny/COSiD/akademiki/2025_2026_pol/Za%C5%82%C4%85cznik_nr_2_-_Regulamin_przydzielania_i_korzystania_z_miejsc_w_DS.pdf",
+   "author": "Uniwersytet Łódzki",
+   "kind": "university"
+  },
+  "umcs-ds": {
+   "url": "https://phavi.umcs.pl/at/attachments/2018/0209/110703-regulamin-ds-29-09-2017.pdf",
+   "author": "UMCS w Lublinie",
+   "kind": "university"
+  },
+  "umcs-sluzbowe": {
+   "url": "https://phavi.umcs.pl/at/attachments/2013/1126/175532-zalacznik-do-31-2012.pdf",
+   "author": "UMCS w Lublinie",
+   "kind": "university"
+  },
+  "umed-reg": {
+   "url": "https://akademiki.umed.pl/wp-content/uploads/Zarzadzenie_2025_072.pdf",
+   "author": "Uniwersytet Medyczny w Łodzi",
+   "kind": "university"
+  },
+  "ur-reg": {
+   "url": "https://www.ur.edu.pl/files/ur/import/private/31/Regulamin%20dom%C3%B3w%20studenckich%20UR%201.pdf",
+   "author": "Uniwersytet Rzeszowski",
+   "kind": "university"
+  },
+  "zeitraum-krakow-own": {
+   "url": "https://students.zeitraum.re/wp-content/uploads/2025/10/PL-OGOLNE-WARUNKI-NAJMU-2025-26-UPD-Oct-1.pdf",
+   "author": "Zeitraum sp. z o.o. (private student housing, Krakow)",
+   "kind": "agency"
+  },
+  "zeitraum-warszawa-own": {
+   "url": "https://students.zeitraum.re/wp-content/uploads/2025/10/PL_Ogolne-Warunki-Najmu.pdf",
+   "author": "Zeitraum sp. z o.o. (private student housing, Warsaw)",
+   "kind": "agency"
+  },
+  "zut-107": {
+   "url": "https://www.zut.edu.pl/fileadmin/pliki/dzop/BIP/2022/zarz_107_2022_pdc.pdf",
+   "author": "ZUT w Szczecinie",
+   "kind": "university"
+  }
+ },
+ "check": {
+  "certum": {
+   "url": "https://files.certum.eu/documents/templates/Umowa-najmu-lokalu-mieszkalnego-wzor.pdf",
+   "author": "Certum (Asseco)",
+   "kind": "private_template"
+  },
+  "gdynia_najem": {
+   "url": "https://zbilk.gdynia.pl/images/dokumenty_i_formularze//Wzr_-_Umowa_najmu_komunalnego.pdf",
+   "author": "ZBiLK Gdynia",
+   "kind": "municipal"
+  },
+  "ifirma-instytucjonalny": {
+   "url": "https://www.ifirma.pl/wp-content/uploads/2022/10/Umowa-najmu-instytucjonalnego_wzor.pdf",
+   "author": "ifirma.pl",
+   "kind": "private_template"
+  },
+  "ifirma-okazjonalny": {
+   "url": "https://www.ifirma.pl/wp-content/uploads/2024/10/umowa-najmu-okazjonalnego-lokalu-mieszkalnego.pdf",
+   "author": "ifirma.pl",
+   "kind": "private_template"
+  },
+  "jastrzebie": {
+   "url": "https://mzn.jastrzebie.pl/wp-content/uploads/files/mieszkancy/regulamin_porzadku_domowego_gmina.pdf",
+   "author": "MZN Jastrzębie-Zdrój",
+   "kind": "municipal"
+  },
+  "notalot-pokoj": {
+   "url": "https://www.notalot.pl/static/wzory/umowa-najmu-pokoju.pdf",
+   "author": "notalot.pl",
+   "kind": "private_template"
+  },
+  "plock": {
+   "url": "https://www.diecezjaplocka.pl/media/fytfjwn5/umowa-najmu-lokalu-mieszkalnego.pdf",
+   "author": "Diecezja Płocka",
+   "kind": "other"
+  },
+  "prz-asystent": {
+   "url": "https://os.prz.edu.pl/fcp/uGBUKOQtTKlQhbx08SlkTVQRQX2o8DAoHNiwFE1xVS3RBG1gnBVcoFW8SBDRKHg/60/regulamin_domu_asystenta_2026.pdf",
+   "author": "Politechnika Rzeszowska",
+   "kind": "university"
+  },
+  "psmpab": {
+   "url": "https://psm-pabianice.pl/wp-content/uploads/przetargi-nieruchomosci/umowa-najmu-wzor.pdf",
+   "author": "Pabianicka SM",
+   "kind": "cooperative"
+  },
+  "ptbs": {
+   "url": "https://ptbs.pl/wp-content/uploads/2024/08/umowa-najmu-2024-piz-6mw.pdf",
+   "author": "Poznańskie TBS",
+   "kind": "tbs"
+  },
+  "ruczaj": {
+   "url": "https://www.ruczaj-zaborze.krakow.pl/media//Regulamin%20obowiazkow%20%20SMRZ%20i%20uzytkownikow%20lokali.pdf",
+   "author": "SM Ruczaj-Zaborze Kraków",
+   "kind": "cooperative"
+  },
+  "tbspolnoc_umowa": {
+   "url": "https://www.tbspolnoc.pl/wp-content/uploads/2024/11/wzor_umowy_najmu_lok_mieszkalnego.pdf",
+   "author": "TBS Warszawa Północ",
+   "kind": "tbs"
+  },
+  "tbssierpc": {
+   "url": "https://tbs.sierpc.pl/wp-content/uploads/2020/03/Regulamin-Najemcy-TBS-Sierpc-2020.pdf",
+   "author": "TBS Sierpc",
+   "kind": "tbs"
+  },
+  "ue-poznan": {
+   "url": "https://ue.poznan.pl/pobierz/fl1CU1teUlNUXXMJFgMIDgcBAwg",
+   "author": "Uniwersytet Ekonomiczny w Poznaniu",
+   "kind": "university"
+  },
+  "umlub-ds": {
+   "url": "https://subserwis.umlub.edu.pl/storage/subservices/12/files/zalacznik-nr_8_2026_2027-1.pdf",
+   "author": "Uniwersytet Medyczny w Lublinie",
+   "kind": "university"
+  },
+  "up-lublin": {
+   "url": "https://up.lublin.pl/wp-content/uploads/2021/01/regulaminakademiki.pdf",
+   "author": "Uniwersytet Przyrodniczy w Lublinie",
+   "kind": "university"
+  },
+  "uph-reg": {
+   "url": "https://domystudenckie.uph.edu.pl/images/Nr_50_w_sprawie_ustalenia_regulaminu_Osiedla_Studenckiego_dc.pdf",
+   "author": "Uniwersytet w Siedlcach",
+   "kind": "university"
+  },
+  "uwr-zasady": {
+   "url": "https://uwr.edu.pl/wp-content/uploads/2026/03/Zasady-Zakwaterowania-26-27-1.pdf",
+   "author": "Uniwersytet Wrocławski",
+   "kind": "university"
+  },
+  "zojka-rent-regulamin": {
+   "url": "https://zojka-najem.pl/lib/mlrw7h/Umowa-Najmu-i-Regulamin-Najmu-kshdspzj.pdf",
+   "author": "Zojka-Rent (room and flat letting company)",
+   "kind": "agency"
+  },
+  "uws-umowa": {
+   "url": "https://domystudenckie.uph.edu.pl/images/Pliki_do_pobrania/zacznik_nr_2_do_regulaminu_OS_w_AA_1.pdf",
+   "author": "Uniwersytet w Siedlcach",
+   "kind": "university"
+  }
+ }
+}

@@ -3,12 +3,12 @@
     training/.venv/bin/python training/autoresearch.py "short note" epochs=8 word_loss=0.5
 
 After Karpathy's autoresearch: change one thing, train, compare, keep or drop, repeat. Every try is added to
-training/autoresearch.tsv, also the failures. The rules, written before the first try:
+training/autoresearch_2.tsv, also the failures (autoresearch.tsv is the first round, with other checks). The rules:
 
-- Score = 0.6 x court + 0.2 x formal + 0.2 x new wordings. Each is average precision: 1.0 means every sketchy
+- Score = 0.4 x court + 0.4 x leases + 0.1 x formal + 0.1 x new wordings. Each is average precision: 1.0 means every sketchy
   clause is ranked above every fair one. It needs no warning threshold, so it is steadier than counting hits.
 - "Court" ranks the sketchy clauses of the validation rulings against their fair ones plus the fair clauses of the
-  five "check" leases, because in a real lease most clauses are fair.
+  five "check" leases, because in a real lease most clauses are fair. "Leases" does the same for the 20 "check" documents of leases.py.
 - Each try is trained with two seeds. An idea is kept only if the mean rises by at least 0.01.
   To save time, one that is over 0.03 behind the kept setup after its first seed is dropped there.
 - "first=3" repeats a setup with other seeds, to see whether a gain was luck. Such a run never changes what is kept.
@@ -18,6 +18,7 @@ training/autoresearch.tsv, also the failures. The rules, written before the firs
 
 import json
 import random
+import re
 import sys
 import time
 from pathlib import Path
@@ -30,12 +31,13 @@ import herbert as H  # also puts evaluation/ on the path
 
 import clauses as exam
 import generate_clauses
+import leases
 import real_clauses
 
 HERE = Path(__file__).parent
-LOG, KEPT = HERE / "autoresearch.tsv", HERE / "autoresearch_best.json"
+LOG, KEPT = HERE / "autoresearch_2.tsv", HERE / "autoresearch_2_best.json"
 START = {"speed": 3e-5, "epochs": 5, "batch": 16, "word_loss": 1.0, "head_speed": 1.0, "smoothing": 0.0, "pool": "first",
-         "law": 0, "formal": 1, "bury": 0.0, "real_copies": 1, "fair_weight": 1.0, "layer_decay": 1.0, "adapted": 0, "rdrop": 0.0, "rank": 0.0, "average": 0.0, "extra": 0, "long": 0, "court": 0, "seeds": 2, "first": 1}
+         "law": 1, "formal": 1, "bury": 0.0, "real_copies": 1, "fair_weight": 1.0, "layer_decay": 1.0, "adapted": 0, "rdrop": 0.0, "rank": 0.0, "average": 0.0, "extra": 1, "long": 0, "lease_traps": 0, "lease_fair": 0, "half": 0, "seeds": 2, "first": 1}
 
 
 class Spotter(H.Spotter):
@@ -60,6 +62,9 @@ class Spotter(H.Spotter):
         return self.clause(whole), self.words(read)
 
 
+TOPICAL = re.compile(r"malow|odnow|odśwież|kaucj|kar[ayęą] umown|ryczałt|opłat|za każd|kontrol|wstęp|wejści|udostępni|gości|odwiedz|zwierz|osób trzecich|zakaz|zabrania|mebl|konserwac", re.I)
+
+
 def practice(c: dict) -> list[dict]:
     rows = generate_clauses.clauses("train", generate_clauses.COPIES["train"])
     if not c["law"]:
@@ -70,6 +75,13 @@ def practice(c: dict) -> list[dict]:
         rows = [r for r in rows if "-long-" not in r["wording"]]
     if not c["formal"]:
         rows = [r for r in rows if "-formal-" not in r["wording"]]
+    if c["lease_traps"]:  # real traps, each shown several times because they are rare
+        rows += [r | {"wording": "lease"} for r in leases.load("learn") if r["sketchy"]] * c["lease_traps"]
+    if c["lease_fair"]:  # fair clauses on the same topics first: those are the ones that fool the model
+        fair = [r for r in leases.load("learn") if not r["sketchy"]]
+        random.Random(1).shuffle(fair)
+        fair.sort(key=lambda r: not TOPICAL.search(r["text"]))
+        rows += [{"type": None, "text": r["text"], "wording": "lease"} for r in fair[:c["lease_fair"]]]
     ordinary = [r["text"] for r in real_clauses.load("learn") if not r["sketchy"]]
     rows += [{"type": None, "text": t} for t in ordinary] * c["real_copies"]
     return rows
@@ -136,19 +148,20 @@ def learn(checker, rows, c, seed):
                         if b > a:
                             marks[n, t] = kinds[n] if row["type"] is not None and a < row["end"] and b > row["start"] else 0
                 ids, mask, kinds, marks = (x.to(H.DEVICE) for x in (e["input_ids"], e["attention_mask"], kinds, marks.flatten()))
-                clause, words = checker.model(ids, mask)
-                loss = ce(clause, kinds, weight=weight, label_smoothing=c["smoothing"])
-                if c["word_loss"]:
-                    loss = loss + c["word_loss"] * ce(words.flatten(0, 1), marks)
-                if c["rdrop"]:  # two readings with different random gaps should agree
-                    again, _ = checker.model(ids, mask)
-                    p, q = clause.log_softmax(-1), again.log_softmax(-1)
-                    kl = torch.nn.functional.kl_div
-                    loss = loss + ce(again, kinds, weight=weight) + c["rdrop"] * (kl(p, q, log_target=True, reduction="batchmean") + kl(q, p, log_target=True, reduction="batchmean")) / 2
-                if c["rank"] and 0 < int((kinds == 0).sum()) < len(kinds):  # every sketchy clause above every fair one
-                    suspicion = clause[:, 1:].logsumexp(-1) - clause[:, 0]
-                    gaps = suspicion[kinds == 0][None, :] - suspicion[kinds > 0][:, None]
-                    loss = loss + c["rank"] * torch.nn.functional.softplus(gaps).mean()
+                with torch.autocast(H.DEVICE, torch.bfloat16, enabled=bool(c["half"])):  # half the precision: faster, less memory
+                    clause, words = checker.model(ids, mask)
+                    loss = ce(clause, kinds, weight=weight, label_smoothing=c["smoothing"])
+                    if c["word_loss"]:
+                        loss = loss + c["word_loss"] * ce(words.flatten(0, 1), marks)
+                    if c["rdrop"]:  # two readings with different random gaps should agree
+                        again, _ = checker.model(ids, mask)
+                        p, q = clause.log_softmax(-1), again.log_softmax(-1)
+                        kl = torch.nn.functional.kl_div
+                        loss = loss + ce(again, kinds, weight=weight) + c["rdrop"] * (kl(p, q, log_target=True, reduction="batchmean") + kl(q, p, log_target=True, reduction="batchmean")) / 2
+                    if c["rank"] and 0 < int((kinds == 0).sum()) < len(kinds):  # every sketchy clause above every fair one
+                        suspicion = clause[:, 1:].logsumexp(-1) - clause[:, 0]
+                        gaps = suspicion[kinds == 0][None, :] - suspicion[kinds > 0][:, None]
+                        loss = loss + c["rank"] * torch.nn.functional.softplus(gaps).mean()
                 (loss * len(part) / len(batch)).backward()
             torch.nn.utils.clip_grad_norm_(checker.model.parameters(), 1.0)
             optimizer.step()
@@ -179,12 +192,12 @@ def exams() -> dict[str, list[dict]]:
     fresh = [{"id": r["wording"], "type": r["type"], "sketchy": r["type"] is not None, "text": r["text"]} for r in generate_clauses.clauses("valid", 1)]
     # The first sealed set has been used for a final test, so it is validation now.
     court = [c for name in ("court_valid", "court_sealed") for c in json.loads((exam.HERE / f"{name}.json").read_text())]
-    return {"court": court + [c for c in real_clauses.load("check") if not c["sketchy"]], "formal": exam.load("formal"), "fresh": fresh}
+    return {"court": court + [c for c in real_clauses.load("check") if not c["sketchy"]], "leases": leases.load("check"), "formal": exam.load("formal"), "fresh": fresh}
 
 
 def measure(chances: dict[str, list[float]], groups: dict[str, list[dict]]) -> dict[str, float]:
     ap = {name: precision([c["sketchy"] for c in rows], chances[name]) for name, rows in groups.items()}
-    ap["score"] = 0.6 * ap["court"] + 0.2 * ap["formal"] + 0.2 * ap["fresh"]
+    ap["score"] = 0.4 * ap["court"] + 0.4 * ap["leases"] + 0.1 * ap["formal"] + 0.1 * ap["fresh"]
     # Also shown, not used to decide: hits at the stricter of two limits that leave at most 5% of fair clauses flagged.
     court = groups["court"]
     fair = sorted((p for p, c in zip(chances["court"], court) if not c["sketchy"]), reverse=True)
@@ -253,8 +266,8 @@ def main() -> None:
     new = not LOG.exists()
     with open(LOG, "a") as log:
         if new:
-            log.write("score\tseeds\tcourt\tformal\tnew wordings\tfound at 5% false\ttogether\tminutes\tkept\tchange\tnote\n")
-        log.write(f"{mean['score']:.3f}\t{'/'.join(f'{r['score']:.3f}' for r in results)}\t{mean['court']:.3f}\t{mean['formal']:.3f}\t{mean['fresh']:.3f}\t"
+            log.write("score\tseeds\tcourt\tleases\tformal\tnew wordings\tfound at 5% false\ttogether\tminutes\tkept\tchange\tnote\n")
+        log.write(f"{mean['score']:.3f}\t{'/'.join(f'{r['score']:.3f}' for r in results)}\t{mean['court']:.3f}\t{mean['leases']:.3f}\t{mean['formal']:.3f}\t{mean['fresh']:.3f}\t"
                   f"{mean['found_at_5pct']:.0%}\t{together['score']:.3f}\t{(time.time() - start) / 60:.1f}\t{'yes' if keep else 'no'}\t{' '.join(sys.argv[2:]) or '-'}\t{note}\n")
     print(LOG.read_text().splitlines()[-1], flush=True)
 

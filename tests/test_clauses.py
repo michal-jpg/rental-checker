@@ -68,3 +68,11 @@ def test_validation_and_sealed_rulings_never_overlap():
 def test_the_sealed_rulings_are_unchanged():
     data = (ROOT / "evaluation" / "court_sealed_2.json").read_bytes()
     assert hashlib.sha256(data).hexdigest() == (ROOT / "evaluation" / "court_sealed_2.sha256").read_text().split()[0]
+
+
+def test_public_leases_keep_every_author_on_one_side():
+    sources = json.loads((ROOT / "evaluation" / "leases_sources.json").read_text())
+    learn, check = ({s["author"] for s in sources[side].values()} for side in ("learn", "check"))
+    assert not learn & check
+    for label in json.loads((ROOT / "evaluation" / "leases_labels.json").read_text()).values():
+        assert label is None or (label[0] in clauses.TYPES and 0 <= label[1] < label[2])
