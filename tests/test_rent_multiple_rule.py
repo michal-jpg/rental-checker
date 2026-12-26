@@ -26,6 +26,8 @@ OVERSTAY = [
     # Two gaps found on real contracts and practice clauses after the first version.
     ("Za każdy dzień zwłoki w wydaniu pokoju Najemca zapłaci karę w wysokości 200% stawki dziennej.", "2-krotność"),
     ("Za każdy miesiąc zajmowania lokalu po wygaśnięciu umowy należy się dwukrotność czynszu.", "2-krotność"),
+    # Gaps found in court rulings the rule had never seen.
+    ("Za opóźnienie w przekazaniu lokalu Najemca zapłaci odszkodowanie do wysokości 3-krotnego czynszu.", "3-krotność"),
     # A small daily percentage adds up: 10% a day is about three rents a month.
     ("Za zwłokę w opróżnieniu lokalu Najemca zapłaci 10% miesięcznego czynszu za każdy dzień.", "3-krotność"),
 ]
@@ -61,6 +63,8 @@ def test_other_charges_cite_the_rules_on_penalties(text):
     "Wynajmujący może podwyższyć czynsz o 5% raz w roku.",
     "Czynsz powiększony o 23% podatku VAT płatny jest do 10. dnia miesiąca.",
     "Wynajmujący może wypowiedzieć umowę, gdy zaległości przekroczą trzykrotność czynszu.",
+    "Wynajmujący może wypowiedzieć umowę, gdy Najemca ma do zapłaty zadłużenie przekraczające znacznie trzykrotność czynszu.",
+    "Jeżeli Najemca dwukrotnie zapłaci czynsz, Wynajmujący zwróci nadpłatę.",
     "Najemca poddaje się egzekucji co do zapłaty odszkodowania za bezumowne korzystanie do kwoty 12-krotności czynszu.",
     "Najemca zapłaci odszkodowanie w wysokości miesięcznego czynszu (czterokrotność okresowego czynszu), gdy nie opuści lokalu.",
     "Za każdy dzień zwłoki w wydaniu pokoju Najemca zapłaci 50% stawki dziennej.",

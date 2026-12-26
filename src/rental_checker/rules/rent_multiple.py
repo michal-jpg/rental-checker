@@ -22,8 +22,8 @@ PENALTY = source("art. 483 § 1 i art. 484 § 2", 50, "wszystkie rodzaje najmu",
 TIMES = {"półtora": "1.5", "dwuipół": "2.5", "dwu": "2", "trzy": "3", "cztero": "4", "pięcio": "5", "sześcio": "6",
          "siedmio": "7", "ośmio": "8", "dziewięcio": "9", "dziesięcio": "10", "dwunasto": "12"}
 DOUBLE = {"podwójn": "2", "potrójn": "3", "poczwórn": "4"}
-_TIMES = (rf"(?:(?P<word>{'|'.join(TIMES)})krotn\w*|(?P<double>{'|'.join(DOUBLE)})\w*|"
-          r"(?<![\d.,/])(?P<digits>\d{1,2})\s?-?\s?krotn\w*)")
+_TIMES = (rf"(?:(?P<word>{'|'.join(TIMES)})krotn(?!ie\b)\w*|(?P<double>{'|'.join(DOUBLE)})\w*|"
+          r"(?<![\d.,/])(?P<digits>\d{1,2})\s?-?\s?krotn(?!ie\b)\w*)")
 _PERCENT = r"(?<![\d.,])(?P<percent>\d{1,4}(?:,\d+)?)\s?(?:%|procent\w*)"
 RENT = r"(?:czynsz|stawk\w+ (?:najmu|dzienn|dobow))"
 # "300% ostatniego czynszu", "dwukrotność miesięcznego czynszu"
@@ -37,12 +37,13 @@ HOME = r"(?:lokal|pomieszcze|mieszkani|przedmiot|pokoj|pokój|kluc)"
 STAYS = re.compile(
     r"bez tytułu prawnego|bezumown|(?:zajmowani|korzystani|używani)\w* [^.;]{0,30}\bpo (?:wygaśnięci|zakończeni|rozwiązani|ustani)|pozostawani\w* w (?:lokal|mieszkani|pokoj)|"
     r"\bnie\s?(?:\w+ ){0,3}?(?:opuś|opuszcz|opróżn|wyda|zwróc|zda|przekaż|przekaz)\w*[^.;]{0,60}" + HOME + "|"
-    r"zaniechani\w* zwrotu|(?:zwło|opóźni)\w* (?:\w+ )?(?:w|ze) (?:wydani|zwroci|zwrot|opróżnieni|opuszczeni|zdani)", re.I)
+    r"zaniechani\w* zwrotu|(?:zwło|opóźni)\w* (?:\w+ )?(?:w|ze) (?:wydani|zwroci|zwrot|opróżnieni|opuszczeni|zdani|przekazani)", re.I)
 CHARGE = re.compile(r"\bkar[aąęy]\b|\bkar umown|odszkodowa|zapła|opłat|obciąż|wynagrodzeni|\bpłac|uiszcz|uiści|ponosz|ponies", re.I)
 EACH_DAY = re.compile(r"za każd\w+ (?:\w+ )?(?:dzień|dob)|za dzień|za dobę|dziennie", re.I)
 # Multiples of the rent that are not a charge: the deposit, a limit, arrears, or a note adding up weekly rent.
 DEPOSIT = re.compile(r"kaucj(?!.*(?:\bkar[aąęy]\b|odszkodowa|opłat))", re.I)
-NOT_A_CHARGE = re.compile(r"egzekucj|art\. 777|(?:przekr[ao]cz\w*|co najmniej|do kwoty|do wysokości)\s*$|zaleg\w*[^.;,]{0,40}$", re.I)
+NOT_A_CHARGE = re.compile(r"egzekucj|art\. 777|przekr[ao]cz\w*(?: \w+)?\s*$|zaleg\w*[^.;,]{0,40}$", re.I)
+LIMIT = re.compile(r"(?:co najmniej|do kwoty|do wysokości)\s*$", re.I)  # but "up to 3 rents" for staying is still a charge
 OTHER_PERIOD = re.compile(r"okresow|tygodniow|odset", re.I)
 
 HEADING = re.compile(r"^(\s*§[^\n]{0,60}[^.;,\s])[ \t]*\n(?=\s*(?:\d{1,2}[.)]|[A-ZĄĆĘŁŃÓŚŹŻ]))", re.M)
@@ -81,7 +82,7 @@ def _charges(sentence: str) -> list[tuple[str, Decimal, bool, re.Match]]:
             if stays:
                 found.append(("stays", size, daily, match))
             # A daily share or "rent plus 23%" may be interest or VAT, so without "staying" we say nothing.
-            elif not daily and pattern is not RENT_PLUS and CHARGE.search(before):
+            elif not daily and pattern is not RENT_PLUS and CHARGE.search(before) and not LIMIT.search(before):
                 found.append(("penalty", size, daily, match))
     return found
 

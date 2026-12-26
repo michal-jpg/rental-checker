@@ -4,9 +4,9 @@
 
 Upload a Polish lease before signing. The app checks it against the law and shows the exact clause, the legal article and a polite question for the landlord.
 
-**Status:** first working version. It checks two rules: the deposit limit and the deposit return. A local model has been tried on 11 small checks (results below). That is far too few to call it accurate. Not legal advice, and no rule has been reviewed by a lawyer. See [RULES.md](RULES.md) and [PLAN.md](PLAN.md).
+**Status:** first working version. It checks three rules: the deposit limit, the deposit return, and charges set as a multiple of the rent. A local model has been tried on 11 small checks (results below). That is far too few to call it accurate. Not legal advice, and no rule has been reviewed by a lawyer. See [RULES.md](RULES.md) and [PLAN.md](PLAN.md).
 
-**The idea: AI reads, code checks.** The AI copies facts and quotes out of the contract. It never says whether something is legal. Ordinary tested code does that.
+**The idea: AI reads, code checks.** The AI copies facts and quotes out of the contract. It never says whether something is legal. Ordinary tested code does that. Where the wording is regular enough, code does the reading too.
 
 ![Result page: the deposit is 8 times the rent, above the legal limit of 6, with the contract quote and the legal article](docs/result.png)
 
@@ -51,7 +51,7 @@ Then open http://127.0.0.1:8765. Set `RENTAL_CHECKER_MODEL` to try another model
 | `uv run pytest` | Rules, masking, quote checks and all pages, with a fake AI. Free. |
 | `cd e2e && npm install && npx e2e run` | The full flow in a real browser, in demo mode. Free. |
 | `RENTAL_CHECKER_AI=local uv run pytest -m live` | A real local model reads the synthetic contracts, two of them again with hidden instructions, and five other wordings. Free. |
-| `uv run pytest -m live` | The same 11 checks with Claude. Costs a little. |
+| `uv run pytest -m live` | The same 12 checks with Claude. Costs a little. |
 
 ## Results so far
 
@@ -70,6 +70,21 @@ Then open http://127.0.0.1:8765. Set `RENTAL_CHECKER_MODEL` to try another model
 - **The checks were needed.** Bielik claimed a one-month return deadline in a contract that gives none, and twice backed the deposit amount with the wrong sentence. The code caught all three.
 - **What it can't show.** We wrote both the contracts and the rules, and used these cases to fix the code. The planned 60-contract test, with some kept aside, is the real measurement.
 - **Claude:** read one contract correctly for the first rule. Not yet tried on the second.
+
+### Charges above the rent: a rule without AI
+
+The trained model below missed two charges of 200% and 300% of the rent. These follow a pattern, so ordinary code finds them (rule R6). It reads the text itself, so text hidden in a contract to fool the AI can't switch it off.
+
+| Text | Result |
+|---|---|
+| Separate clauses from our test sets (386) | 14 flagged, none of them fair. All 11 charges of this kind in the second sealed set were found, but we had already read that set |
+| Fair practice clauses (1,871) | 0 flagged |
+| Whole public leases and house rules (79) | 14 contain such a charge |
+| **99 court rulings it had never seen, one run** | **Charge found in 62 of 63 rulings that have one. 2 of the 64 rulings it flagged were wrong** |
+
+- **The last row is flattering.** We found the rulings by searching for phrases the rule knows, and most are about business premises. We judged each one ourselves. A charge in unusual words would be missed by both the search and the rule.
+- **The mistakes were then fixed**, so those rulings can't be used as a fresh test again. The main one was "up to 3 times the rent".
+- **It covers one kind of clause.** It does not make the trained model better at the others.
 
 ## Test leases and practice leases
 

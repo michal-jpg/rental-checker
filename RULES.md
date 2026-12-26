@@ -1,8 +1,8 @@
-# Legal rules: first five
+# Legal rules
 
-R1 and R2 are built. R3 to R5 are researched but not built yet.
+R1, R2 and R6 are built. R3 to R5 are researched but not built yet.
 
-- **Checked:** 2026-12-23
+- **Checked:** 2026-12-23 (R6: 2026-12-26)
 - **Review status of every rule: NOT REVIEWED BY A LAWYER.** A review is required before any public launch.
 - This is information, not legal advice.
 
@@ -115,6 +115,18 @@ Two groups, kept apart in the app so that good advice never looks like a legal d
 
 - **Exceptions:** an attachment may exist as a separate file. The app says "not found in this file", never "does not exist".
 
+## R6. Charges set as a multiple of the rent
+
+- **Checked:** 2026-12-26
+- **Law, staying after the lease ends:** [UOPL art. 18 ust. 1 and 2](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=11): the person pays what the owner could get in rent, and more only if the owner's losses are higher. It also applies to okazjonalny ([art. 19e](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=12)) and instytucjonalny ([art. 19j](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=14)).
+- **Law, other charges:** [KC art. 483 § 1 and 484 § 2](https://api.sejm.gov.pl/eli/acts/DU/2026/795/text.pdf#page=50): a contractual penalty is only for duties other than paying money, and one that is grossly excessive can be reduced.
+- **Facts needed:** none from the AI. Code reads the contract text.
+- **Worth checking (R6):** more than one monthly rent for staying, such as "300% czynszu", "dwukrotność czynszu", or a daily percentage that adds up to more than a month's rent
+- **Worth checking (R6-penalty):** any other charge above one rent, such as 200% for smoking
+- **Never a likely conflict**, although courts have gone further. See U11.
+- **Not flagged:** exactly one rent, the deposit, interest, arrears that allow termination, the limit in a statement on enforcement (art. 777 KPC)
+- **Does not cover:** fixed sums ("100 zł za każdy dzień"), a share of the yearly rent, and a charge whose purpose is explained only in another sentence (it is then shown as "R6-penalty")
+
 ---
 
 ## Sketchy clauses (S1 to S5): researched, not built
@@ -149,3 +161,4 @@ These need a lawyer. Until then, the app uses the cautious option in the last co
 | U8 | Is "30 days" the same as the statutory month? | The act says "w ciągu miesiąca". 30 days can end up to 2 days later after a February move-out. I did not look for rulings on this. | No finding, with a note |
 | U9 | Can the tenant be charged for painting after normal use? | In a standard lease, UOPL art. 6e says the tenant must renovate the flat ("odnowić lokal") after moving out, unless the contract says otherwise (art. 6f). KC art. 675 § 1 says the tenant is not responsible for normal wear. Secondary sources disagree on how these fit together. Art. 6e does not apply to okazjonalny or instytucjonalny (art. 19e, 19j). One district court upheld such clauses twice, even for walls without extra wear: [III C 224/22](https://www.saos.org.pl/judgments/505310) and [III C 520/22](https://www.saos.org.pl/judgments/505374), where it also halved a 7 500 zł penalty. Two rulings of one lower court do not settle it. | Worth checking, never "not allowed" |
 | U10 | Can a contract let the landlord enter at short notice? | UOPL art. 10 ust. 3 speaks of a time agreed beforehand. I found no text saying whether a contract may loosen this. | Worth checking |
+| U11 | Can a home lease set a multiple of the rent for staying after it ends? | The regional court in Łódź called such clauses invalid: [III Ca 1597/15](https://www.saos.org.pl/judgments/214395), [III Ca 209/16](https://www.saos.org.pl/judgments/240424), [III Ca 2014/18](https://www.saos.org.pl/judgments/388454); it also refused double rent in [III Ca 760/15](https://www.saos.org.pl/judgments/191921). A district court agreed ([I C 1227/17](https://www.saos.org.pl/judgments/356530)). That is mostly one court. The Warsaw appeal court accepted double rent as a penalty ([I ACa 2271/15](https://www.saos.org.pl/judgments/273491)), but that case appears to be about business premises, where art. 18 does not apply. | Worth checking, and says that some courts found such clauses invalid |

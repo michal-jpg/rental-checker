@@ -51,7 +51,7 @@ PDF → text → mask personal data → user checks masked text → Claude extra
 2. **Rules R2–R5**, one at a time, tests first. R2 (deposit return) built 2026-12-23. A local model (Bielik 11B v3.2) got 6 of 11 checks fully right; see the README. **Its real Claude run is still to do:** the API account had no credits.
 3. **DOCX, and "worth checking" for vague clauses.**
 4. **Test set of 60 and the chatbot comparison.**
-5. **More rules, towards 15:** landlord entry, repairs, penalties, extra fees.
+5. **More rules, towards 15:** R6 (charges set as a multiple of the rent) built 2026-12-26, without AI. Next: landlord entry, repairs, penalties, extra fees.
 
 ### What step 1 must pass
 
