@@ -266,7 +266,7 @@ The sealed clauses have now been read, so they can't be used as a final test aga
 
 #### Second round: real leases, and a new sealed test
 
-The target was written down first, in `evaluation/TARGET.md`: on unseen court rulings, find at least 95% of the sketchy clauses and flag at most 5% of the fair ones. This round uses 68 real leases and rulings for practice and checking (links and labels only, no lease text in the repo). The score now also counts real leases, so it can't be compared with the first table. Every try is in `training/autoresearch_2.tsv`.
+The target was written down first, in `evaluation/TARGET.md`: on unseen court rulings, find at least 95% of the sketchy clauses and flag at most 5% of the fair ones. This round uses 68 real lease documents for practice and checking (links and labels only, no lease text in the repo). The score now also counts real leases, so it can't be compared with the first table. Every try is in `training/autoresearch_2.tsv`.
 
 | Kept change | Score |
 |---|---|
@@ -290,7 +290,7 @@ Judging by the most suspicious word, more copies of real traps, and 7 rounds ins
 - Plain accuracy is 90 of 97 (93%). It doesn't decide, because most clauses are fair.
 - With 23 traps, the true share found could be anywhere from about 61% to 95%.
 - **The proven gain over the first round is small**, two more traps, which could be luck. The validation gain is larger, but the last pairs were written after reading validation mistakes, so that score flatters the model.
-- The misses: two charges of 200% and 300% of the rent (one for staying after the lease ends), immediate access that covers routine inspections as well as emergencies, and a total smoking ban. One of my practice pairs calls a smoking ban fair, while the sealed labels call one sketchy. That definition has to be settled.
+- The misses: two charges of 200% and 300% of the rent (one for staying after the lease ends), immediate access that covers routine inspections as well as emergencies, and a total smoking ban. One of the practice pairs calls a smoking ban fair, while the sealed labels call one sketchy. That definition has to be settled.
 - The false alarms: a rent discount for wallpapering, double statutory interest, and a deposit returned without interest.
 - On the real leases kept for checking, it finds 46 of 60 traps and flags 30 of 1,321 fair clauses. In a real lease most clauses are fair, so even then about four warnings in ten are wrong.
 - All labels were made by AI. No lawyer has checked them.
