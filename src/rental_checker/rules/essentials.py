@@ -37,14 +37,16 @@ LOCATED = _re(r"położon|znajduj|zlokalizowan|usytuowan|\[ADRES\]|\bul\.|ulic|\
 RENT = _re(r"czynsz|\b(?:opłat|należnoś|odpłatnoś)\w*(?:\s\w+){0,3}\s(?:za|z tytułu)\s(?:\w+\s){0,2}"
            r"(?:naj[me]|pok[oó]j|lokal|mieszkani|miejsc|zakwaterowani)")
 MONEY = _re(r"zł|\bpln")
+PLAIN_SUM = _re(r"^[^.;]{0,60}(?:kwo[ct]\w+|wysokoś\w+|wynosi)\s+\d[\d ]{2,}")  # no currency
 NUMBER_BEFORE = _re(r"\d[\d .,-]*(?:\([^)]*\)\s*)?$")
 OTHER_MONEY = _re(r"\bkar(?:a|ę|y|ą)\b|odset|depozyt|odszkodow|zaległ")
 STATES_RENT = _re(r"(?:czynsz|opłat)[^.;]{0,60}(?:wynosi|wysokoś|kwo[ct]|ustal|stawk)|"
                   r"(?:wysokoś|kwo[ct]|ustal|cennik|stawk)[^.;]{0,60}czynsz")
 
-INDEFINITE = _re(r"na\s+czas\s+nie(?:oznacz|okreś)\w+")
+INDEFINITE = _re(r"(?:na\s+czas\s+|/\s*(?:\d\s*)?)nie(?:oznacz|okreś)\w+")
 FIXED = _re(r"na\s+czas\s+(?:oznacz|okreś)\w+|na\s+(?:okres|czas)\s+(?:od\b|\d|"
-            + "|".join(NUMBER_WORDS) + r")|obowiązuj\w+\s+od\b[^;]{3,60}\bdo\b|\bod\s+dnia\b[^;]{3,60}\bdo\s+dnia\b")
+            + "|".join(NUMBER_WORDS) + r")|obowiązuj\w+\s+od\b[^;]{3,60}\bdo\b|\bod\s+dnia\b[^;]{3,60}\bdo\s+dnia\b|"
+            r"zawart\w*\s+na\s+okres\b|w\s+dniach\s+od\b")
 NOT_THE_TERM = _re(r"przedłuż|poczytuj|przekszta|po\s+upływie|uważa\s+się|wypowie|rozwiąz")
 YEARS = _re(rf"\b(\d{{1,2}}|{'|'.join(NUMBER_WORDS)})\s*(?:\([^)]*\)\s*)?lat\b")
 UP_TO = _re(r"(?:nie\s+dłu\w+(?:\s+niż)?|maksymaln\w+|do)\s*$")
@@ -68,13 +70,15 @@ RUNS_RENTAL = _re(r"(?P<no>\bnie\s*)?prowadz\w+\s+(?:\w+\s+)?działalnoś\w+(?:\
 SIDE = _re(r"(?P<landlord>wynajmując|właściciel)|najemc")
 
 PROTOCOL = _re(r"protok[oó][łl]|protokolar")
+AT_THE_END = _re(r"odbior|odbiór|zwro[ct]|wygaś|zakończ|opróżni")
+AT_THE_START = _re(r"wydani|przekaz|zdawczo|przeję|załącz")
 PAYS = _re(r"świadczeni|płat|płac|uiszcz|czynsz")
 PAY_DAY = _re(rf"z\s+(?:góry|dołu)|do\s+(?:dnia\s+)?(?:\d|{BLANK})[^,;]{{0,20}}(?:dnia|każdego|miesi)|do\s+dnia|"
-              r"dni[au]\s+każdego|termin\w*\s+płatnoś")
+              r"dni[au]\s+każdego|termin\w*\s+płatnoś|płatn\w+[^.;]{0,120}\bw\s+terminie")
 HOW_PAID = _re(r"rachun\w+\s+bankow|\bkont(?:o|a|em|u)\b|przelew|gotówk|\[NUMER KONTA\]|rachun\w+\s+(?:wynajm|nr)")
 METERS = _re(r"(?:stan\w*|odczyt\w*|wskaza\w*)\s+(?:\w+\s+){0,2}?(?:licznik|wodomierz)")
 BILLED_BY = _re(r"(?:według|wg\.?|podstawie|zgodnie\s+z|oparciu\s+o)\s+(?:\w+\s+){0,2}$")
-EQUIPMENT = _re(r"(?=.*(?:wyposaż|mebl|sprzęt))(?=.*(?:\blist|\bspis|wykaz|załącz|protok|następując|składa|:))")
+EQUIPMENT = _re(r"(?=.*(?:wyposaż\w*(?!\w*\s+techniczn)|mebl|sprzęt))(?=.*(?:\blist|\bspis|wykaz|załącz|protok|następując|składa|:))")
 BILLS = _re(r"(?=.*(?:energi|prąd|\bgaz|\bwod[yęa]\b|\bmedi[aó]|ogrzewan|śmiec|odpad|eksploatac|administracyj|"
             r"niezależn\w+\s+od))(?=.*(?:opłat|koszt|pokry|ponos|rachun|rozlicz|płac|uiszcz))")
 
@@ -94,6 +98,8 @@ def _has_rent_amount(part: str) -> bool:
     for rent in RENT.finditer(part):
         after = MONEY.search(part, rent.end())
         if after and after.start() - rent.end() < 160 and NUMBER_BEFORE.search(part[rent.end():after.start()]):
+            return True
+        if PLAIN_SUM.search(part[rent.end():]):
             return True
         before = [m for m in MONEY.finditer(part, 0, rent.start()) if rent.start() - m.end() < 80]
         if before and NUMBER_BEFORE.search(part[:before[-1].start()]):
@@ -121,7 +127,7 @@ def _core(parts: list[str]) -> list[Finding]:
             f"Nie znaleźliśmy w tym pliku: {_listed(missing)}. Bez tego nie wiadomo, na co się umawiacie. Sprawdź, czy "
             "to cała umowa.", (CORE_LAW,), question=f"Czy możemy dopisać do umowy: {_listed(missing)}?"))
     if about_rent and not any(map(_has_rent_amount, about_rent + under_heading)):
-        clause = next((p for p in about_rent if STATES_RENT.search(p)), about_rent[0])
+        clause = next((p for p in about_rent if STATES_RENT.search(p)), max(about_rent, key=len))
         found.append(Finding(
             "R5-rent", "Kwota czynszu", Status.CHECK,
             "Umowa mówi o czynszu, ale nie znaleźliśmy jego kwoty. Może być pustym polem albo w osobnym dokumencie. "
@@ -232,7 +238,8 @@ def check_essentials(text: str, lease: Lease, landlord: Landlord) -> list[Findin
     found = _core(parts)
     if lease in (Lease.OKAZJONALNY, Lease.INSTYTUCJONALNY):
         found += _term(parts, lease, uncertain) + _attachments(parts, lease) + _landlord(parts, lease, uncertain)
-    if lease is Lease.STANDARD and not _any(PROTOCOL, parts):
+    if lease is Lease.STANDARD and not any(
+            PROTOCOL.search(p) and (AT_THE_START.search(p) or not AT_THE_END.search(p)) for p in parts):
         found.append(Finding(
             "R5-protocol", "Protokół zdawczo-odbiorczy", Status.MISSING,
             "Nie znaleźliśmy w tym pliku wzmianki o protokole. Według ustawy strony spisują stan lokalu przed jego "

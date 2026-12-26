@@ -1,8 +1,8 @@
 # Legal rules
 
-R1 to R4 and R6 are built. R5 is researched but not built yet.
+R1 to R6 are built.
 
-- **Checked:** 2026-12-23 (R3, R4 and R6: 2026-12-26)
+- **Checked:** 2026-12-23 (R3 to R6: 2026-12-26)
 - **Review status of every rule: NOT REVIEWED BY A LAWYER.** A review is required before any public launch.
 - This is information, not legal advice.
 
@@ -28,7 +28,8 @@ Links open the official PDF at the page with the cited provision, or where a lon
 |---|---|---|
 | Prawdopodobna sprzeczność z prawem | The clause conflicts with a clear rule | Code only |
 | Warto sprawdzić | Vague clause, or the law is disputed | Code or AI |
-| Brakuje w umowie | Something important was not found | Code |
+| Nie znaleźliśmy w tym pliku | Something important was not found. It may still exist, for example as a separate attachment | Code |
+| Dobra praktyka, nie wymóg prawa | Useful, but no law asks for it | Code |
 | Nie udało się ustalić | A fact is missing or uncertain | Code |
 
 ## Which rules apply to which lease
@@ -125,6 +126,10 @@ Two groups, kept apart in the app so that good advice never looks like a legal d
 **Good practice, no legal claim:** payment date and account, meter readings, equipment list, who pays which bills.
 
 - **Exceptions:** an attachment may exist as a separate file. The app says "not found in this file", never "does not exist".
+- **Conflicts:** only two. Okazjonalny or instytucjonalny for an indefinite time (or okazjonalny for more than 10 years), and a contract whose own words about the landlord don't fit the lease type. If the user's answers don't fit together, the app only says "worth checking".
+- **Rent without a sum:** a blank or a reference to another document is "worth checking", with the quote.
+- **Added while building:** the protocol is looked for only in a standard lease, and one mentioned only for the end of the lease doesn't count.
+- **What it can't tell:** whether an attachment is valid or signed, and whether names or addresses are filled in. "Najemca will deliver a notarial statement" counts as mentioned.
 
 ## R6. Charges set as a multiple of the rent
 

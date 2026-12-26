@@ -273,3 +273,39 @@ def test_the_quote_shows_the_blank_not_a_heading():
 ])
 def test_other_ways_to_name_the_attachments(part, says):
     assert "R5-attachments" not in check(without(OKAZ, part, add=[says]), OKAZ)
+
+
+# --- mistakes found on the set-aside leases ------------------------------------------------------
+
+@pytest.mark.parametrize("term", ["Umowa zostaje zawarta na okres [◆].", "Pokój wynajmuje się w dniach od 1.10 do 30.06."])
+def test_other_fixed_terms(term):
+    assert "R5-term" not in check(without(OKAZ, TERM, add=[term]), OKAZ)
+
+
+def test_a_form_can_offer_the_other_term_after_a_slash():
+    both = "Umowa zostaje zawarta na czas określony od dnia ..... do dnia ..... / nieokreślony."
+    assert check(without(OKAZ, TERM, add=[both]), OKAZ)["R5-term"].status is CHECK
+
+
+def test_a_protocol_only_at_the_end_is_not_a_handover_protocol():
+    end = "Z odbioru lokalu po zakończeniu najmu Wynajmujący sporządzi protokół."
+    assert check(without(STANDARD, PROTOCOL, add=[end]))["R5-protocol"].status is MISSING
+
+
+def test_technical_fittings_are_not_a_list_of_equipment():
+    text = without(STANDARD, EQUIPMENT, add=["Najemca zwraca równowartość wyposażenia technicznego opisaną w protokole."])
+    assert "lista wyposażenia" in check(text)["R5-practice"].explanation
+
+
+def test_payment_deadline_counted_from_the_invoice():
+    text = without(STANDARD, PAYMENT, add=["Opłata za najem pokoju płatna jest na konto w terminie 14 dni od faktury."])
+    assert "R5-practice" not in check(text)
+
+
+def test_rent_without_a_currency():
+    assert "R5-rent" not in check([PARTIES, FLAT, PROTOCOL, "Najemca zapłaci czynsz w kwocie 2500 miesięcznie."])
+
+
+def test_the_quote_is_a_clause_even_if_no_clause_mentions_a_sum():
+    text = [PARTIES, FLAT, PROTOCOL, "Czynsz i opłaty.", "Najemca będzie płacić Wynajmującemu czynsz najmu."]
+    assert check(text)["R5-rent"].quotes == ("Najemca będzie płacić Wynajmującemu czynsz najmu.",)

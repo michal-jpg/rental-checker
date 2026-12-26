@@ -48,7 +48,7 @@ PDF → text → mask personal data → user checks masked text → Claude extra
 ## Steps
 
 1. **Smallest working version. Built 2026-12-23. First real API run the same day: 2 of 2 passed on the sample contract, one with hidden instructions added. This shows the connection works, not how accurate it is.** One synthetic PDF, rule R1, a result with quote and legal link, and a landlord question.
-2. **Rules R2–R5**, one at a time, tests first. R2 (deposit return) built 2026-12-23. R3 (rent increases) and R4 (termination by the landlord) built 2026-12-26, without AI. A local model (Bielik 11B v3.2) got 6 of 11 checks fully right; see the README. **Its real Claude run is still to do:** the API account had no credits.
+2. **Rules R2–R5**, one at a time, tests first. R2 (deposit return) built 2026-12-23. R3 (rent increases), R4 (termination by the landlord) and R5 (missing essentials) built 2026-12-26, without AI. A local model (Bielik 11B v3.2) got 6 of 11 checks fully right; see the README. **Its real Claude run is still to do:** the API account had no credits.
 3. **DOCX, and "worth checking" for vague clauses.**
 4. **Test set of 60 and the chatbot comparison.**
 5. **More rules, towards 15:** R6 (charges set as a multiple of the rent) built 2026-12-26, without AI. Next: landlord entry, repairs, penalties, extra fees.
