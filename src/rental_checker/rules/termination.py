@@ -23,16 +23,26 @@ OTHER_TYPES = {
 }
 
 WHO = r"(?:wynajmując\w*|właściciel\w*|spółdzielni\w*|każd\w+ ze stron|każd\w+ stron\w*|(?:obie |obu )?stron(?:y|om|a))"
-END = r"(?:wypowiedzie[ćn]|wypowiadać|rozwiąz(?:ać|ani|ywa))\w*"
+END = r"(?:wypowiedzieć|wypowiadać|rozwiąz(?:ać|ywać))\b"
+# "Prawo wypowiedzenia" is a right; "okres wypowiedzenia" is only the notice period.
+ENDING = rf"(?:{END}|(?<!okresu )(?<!okres )(?<!terminu )(?<!terminów )(?:wypowiedzeni|rozwiązani)[ae]\b)"
+CAN = r"(?<!nie )\b(?:może|mogą|mógł|mogł\w*)"
+RIGHT = r"(?:praw[oa]|możliwoś\w+|uprawnieni\w+|uprawnion\w+)"
+LEASE = r"(?:umow\w*|najem|stosunek)"
+UNPAID = r"(?:zaleg|zwło|opóźni|niewpłac|niezapłac|nieuiszcz|natychmiast)"
 _NEAR = r"(?:(?!najemc)[^.;:])"
-MAY_END = re.compile(
-    rf"\b{WHO}{_NEAR}{{0,60}}?(?<!nie )\b(?:może|mogą|ma prawo|mają prawo|przysługuje|zastrzega|jest uprawnion\w+){_NEAR}{{0,90}}?\b{END}|"
-    rf"\b(?:umow\w*|najem|stosunek)[^.;:]{{0,60}}?(?<!nie )\b(?:może|mogą)[^.;:]{{0,30}}?(?:wypowiedzian|rozwiązan)\w*"
-    rf"{_NEAR}{{0,40}}?przez {WHO}|"
-    rf"\b(?:umow\w*|najem|stosunek)[^.;:]{{0,40}}?(?<!nie )\b(?:może|mogą) {END} {WHO}", re.I)
+MAY_END = re.compile("|".join([
+    rf"\b{WHO}{_NEAR}{{0,60}}?{CAN}{_NEAR}{{0,90}}?\b{END}",                    # Wynajmujący może wypowiedzieć
+    rf"\b{WHO}{_NEAR}{{0,60}}?(?<!nie )\b{RIGHT}{_NEAR}{{0,60}}?\b{ENDING}",         # Wynajmującemu przysługuje prawo wypowiedzenia
+    rf"\b{RIGHT} (?:\w+ )?{ENDING}{_NEAR}{{0,40}}?przez {WHO}",                      # prawo wypowiedzenia umowy przez wynajmującego
+    rf"\b{LEASE}[^.;:]{{0,40}}?{CAN} {END} {WHO}",                               # Umowę może wypowiedzieć każda ze stron
+    # Umowa może zostać wypowiedziana, by the landlord or without saying by whom.
+    rf"\b{LEASE}[^.;:]{{0,60}}?{CAN}[^.;:]{{0,30}}?(?:wypowiedzian|rozwiązan)\w*(?!{_NEAR}{{0,40}}przez najemc)",
+    rf"\b{LEASE} (?:\w+ ){{0,2}}?(?:podlega|ulega|ulegnie) rozwiązaniu(?=[^.]{{0,160}}{UNPAID})",  # ends by itself
+]), re.I)
 # The rent, an agreement of both sides, or false statements in social housing (allowed by another act).
 OTHER_TOPIC = re.compile(
-    r"wypowi\w*(?: \w+){0,4}? (?:wysokoś|stawk|czynsz)|w części dotyczącej|w tym zakresie|porozumieni|"
+    r"wypowi\w*(?: \w+){0,4}? (?:wysokoś|stawk|czynsz)|podwyż\w*(?: \w+){0,2} czynsz|w części dotyczącej|w tym zakresie|porozumieni|"
     r"za zgodą (?:obu|obydwu|stron)|oświadcze\w+ (?:\w+ )?niezgodn|deklaracj", re.I)
 
 REASON = re.compile(r"jeżeli|jeśli|\bgdy|o ile|w przypadk|w razie|w sytuacj|w wypadk|przyczyn|powod|wskutek|"
@@ -40,10 +50,11 @@ REASON = re.compile(r"jeżeli|jeśli|\bgdy|o ile|w przypadk|w razie|w sytuacj|w 
 NO_REASON = re.compile(r"bez (?:podani\w*|podawani\w*|wskaz\w*)(?: \w+)? (?:przyczyn|powod)|"
                        r"z (?:jakiejkolwiek|dowolnej|jakichkolwiek) przyczyn", re.I)
 
-ARREARS = re.compile(r"\bzaleg\w*|\bzwło\w*|opóźni\w*|nie (?:płaci|uiści|uiszcza|zapłaci)\w*", re.I)
-MONEY = re.compile(r"czynsz|opłat|płatnoś|należnoś|zapłat", re.I)
+ARREARS = re.compile(r"\bzaleg\w*|\bzwło\w*|opóźni\w*|nie (?:płaci|uiści|uiszcza|zapłaci)\w*|"
+                     r"\b(?:niewpłac|niezapłac|nieuiszcz)\w*|\bbrak\w* (?:opłat|zapłat|wpłat|płatnoś)\w*", re.I)
+MONEY = re.compile(r"czynsz|opłat|płatnoś|należnoś|zapłat|wpłat", re.I)
 LATE = re.compile(
-    rf"\b(?:za|przez|o|ponad|powyżej|niż|najmniej|okres|przekracza\w*)\s+(?P<number>{_NUMBER})\s*(?:\([^)]*\)\s*)?"
+    rf"\b(?:za|przez|o|ponad|powyżej|niż|najmniej|przynajmniej|minimum|okres|przekracza\w*)\s+(?:kolejn\w+\s+)?(?P<number>{_NUMBER})\s*(?:\([^)]*\)\s*)?"
     r"(?:pełn\w+\s+|pełen\s+)?(?:(?:miesięczn\w+|kolejn\w+)\s+)?(?:(?P<period>okres\w*|miesi\w+)|(?P<day>dni\w*|dzień)|(?P<week>tygodni\w*|tydzień))", re.I)
 WARNED = re.compile(r"uprzedz|upomni|wezwa|dodatkow\w+", re.I)
 

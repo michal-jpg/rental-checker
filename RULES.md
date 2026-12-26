@@ -1,8 +1,8 @@
 # Legal rules
 
-R1, R2, R3 and R6 are built. R4 and R5 are researched but not built yet.
+R1 to R4 and R6 are built. R5 is researched but not built yet.
 
-- **Checked:** 2026-12-23 (R3 and R6: 2026-12-26)
+- **Checked:** 2026-12-23 (R3, R4 and R6: 2026-12-26)
 - **Review status of every rule: NOT REVIEWED BY A LAWYER.** A review is required before any public launch.
 - This is information, not legal advice.
 
@@ -95,13 +95,18 @@ Most of UOPL is switched off for okazjonalny ([art. 19e](https://api.sejm.gov.pl
 - **Law, standard:** [UOPL art. 11](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=8). Only listed reasons, in writing, with the reason stated.
 - **Law, other types:** art. 11 ust. 2 pkt 1–3 through art. 19e and 19j; for okazjonalny also [art. 19d ust. 5](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=12)
 - **Law, all fixed terms:** [KC art. 673 § 3](https://api.sejm.gov.pl/eli/acts/DU/2026/795/text.pdf#page=71). Early termination only in cases named in the contract.
-- **Facts needed:** fixed or open-ended term, the landlord's grounds, notice period, form, arrears threshold
+- **Facts needed:** none from the AI. Code reads the landlord's grounds, notice period and arrears threshold from the contract text.
 - **Likely conflict (standard):**
   - the landlord may terminate without a reason, or for a reason outside the statutory list
-  - termination for arrears of fewer than 3 full payment periods, or without a written warning and an extra month to pay
+  - termination for arrears of fewer than 3 full payment periods
+  - ending the lease at once, or with less than a month's notice (added while building: art. 11 ust. 2 asks for at least a month, to the end of a calendar month)
 - **Likely conflict (any fixed term):** the landlord may terminate freely, with no cases named
+- **Arrears clause that leaves out the number of periods or the written warning (softened while building):** worth checking, not a conflict. A contract that is silent does not say the opposite of the act.
+- **Any breach of the contract or house rules as a reason (added while building):** worth checking, because the act asks for a written warning first.
+- **Lease type uncertain (added while building):** never a likely conflict, only worth checking.
 - **Worth checking:** "important reasons" (*ważne przyczyny*) with no detail; in the other two types, any ground beyond art. 11 ust. 2 pkt 1–3
-- **Worth knowing:** a fixed-term contract that gives the tenant no way out early
+- **Not built:** a note about fixed-term contracts that give the tenant no way out early; written form and stated reason; whether a move-in by the owner has the longer notice.
+- **Does not cover:** student dorms and hotels, which the act excludes (art. 2 ust. 1 pkt 4), and TBS and municipal flats, which also have their own rules. They may be flagged wrongly.
 - **Exceptions:** art. 11 has longer notice periods where the landlord or close family will move in, and special protection for tenants over 75.
 
 ## R5. Missing essentials

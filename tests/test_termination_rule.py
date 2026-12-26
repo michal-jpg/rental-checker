@@ -90,10 +90,34 @@ def test_grounds_from_the_act_are_fine(text):
      {"R4-arrears": CONFLICT}),
     ("Wynajmujący może wypowiedzieć umowę na miesiąc naprzód, jeżeli Najemca mimo pisemnego uprzedzenia i dodatkowego terminu "
      "przez trzy pełne okresy płatności zalega z czynszem.", {"R4": OK}),
+    ("Wynajmujący może wypowiedzieć umowę na miesiąc naprzód, jeżeli pomimo pisemnego uprzedzenia i dodatkowego terminu "
+     "Najemca zalega z czynszem za przynajmniej 3 pełne okresy.", {"R4": OK}),
     ("Wynajmujący może rozwiązać umowę bez zachowania okresu wypowiedzenia, jeżeli Najemca utrudnia korzystanie z innych lokali.",
      {"R4-notice": CONFLICT}),
 ])
 def test_wordings_from_real_texts(text, want):
+    assert found(text) == want
+
+
+@pytest.mark.parametrize("text, want", [  # missed in the first unseen rulings
+    ("Wynajmujący zastrzega sobie prawo do wypowiedzenia umowy bez zachowania terminów wypowiedzenia, jeżeli Najemca zalega "
+     "z opłatami za dwa pełne okresy płatności.", {"R4-arrears": CONFLICT, "R4-notice": CONFLICT}),
+    ("Wynajmującemu służy prawo wypowiedzenia umowy z miesięcznym wyprzedzeniem.", {"R4": CONFLICT}),
+    ("Każda ze stron mogła wypowiedzieć umowę z zachowaniem trzymiesięcznego okresu wypowiedzenia.", {"R4": CONFLICT}),
+    ("Umowa może być wypowiedziana na sześć miesięcy naprzód.", {"R4": CONFLICT}),
+    ("Strony dopuszczają możliwość rozwiązania umowy ze skutkiem natychmiastowym w przypadku braku opłat.",
+     {"R4-arrears": CHECK, "R4-notice": CONFLICT}),
+    ("Umowa ulega rozwiązaniu bez oświadczenia Wynajmującego w razie niewpłacenia czynszu za kolejne dwa miesiące.",
+     {"R4-arrears": CONFLICT}),
+    ("Umowa może zostać wypowiedziana przez Najemcę z miesięcznym wypowiedzeniem.", {}),
+    ("Najemcy przysługuje prawo wypowiedzenia umowy z miesięcznym wypowiedzeniem.", {}),
+    ("Wynajmujący ma prawo podnieść opłaty z zachowaniem miesięcznego okresu wypowiedzenia.", {}),
+    ("Strony mogą przewidzieć dodatkowe przypadki wcześniejszego wypowiedzenia.", {}),
+    ("Brak oświadczenia Wynajmującego może prowadzić do wypowiedzenia umowy.", {}),
+    ("Umowa ulega rozwiązaniu z upływem okresu, na który została zawarta.", {}),
+    ("Umowa może zostać rozwiązana w dowolnym terminie za zgodą obu Stron.", {}),
+])
+def test_more_ways_to_say_it(text, want):
     assert found(text) == want
 
 
