@@ -10,7 +10,7 @@ from decimal import Decimal
 from ..model import Finding, Landlord, Lease, Status
 from ..verify import NUMBER_WORDS
 from .common import source, type_is_uncertain
-from .text import quote_around, sentences
+from .text import _NUMBER, DAYS, DURATION, STEMS, quote_around, sentences
 
 CHECKED = "2026-12-26"
 NOTICE_LAW = source("art. 8a ust. 1–3", 7, "najem zwykły", CHECKED)
@@ -42,13 +42,6 @@ OTHER_TOPIC = re.compile(
 NO_AMENDMENT = re.compile(r"aneks", re.I)  # says how to record a change, not how the rent may rise
 DEPOSIT = re.compile(r"kaucj", re.I)  # only before or inside the match: the next clause may be about the deposit
 
-DAYS = {"day": 1, "week": 7, "month": Decimal(365) / 12}
-STEMS = {"jedno": 1, "dwu": 2, "trzy": 3, "cztero": 4, "pięcio": 5, "sześcio": 6, "dziewięcio": 9, "dwunasto": 12,
-         "siedmio": 7, "dziesięcio": 10, "czternasto": 14, "trzydziesto": 30}
-_NUMBER = rf"(?:\d{{1,3}}|{'|'.join(NUMBER_WORDS)})"
-DURATION = re.compile(
-    rf"\b(?:(?P<stem>{'|'.join(STEMS)})|(?P<number>{_NUMBER})(?:\s*\([^)]*\))?[\s-]*)?"
-    r"(?:(?P<month>miesi(?:ęczn\w+|ąca|ące|ęcy|ąc))|(?P<week>tygodni\w*|tydzień)|(?P<day>dni\w*|dzień))\b", re.I)
 OFTEN = re.compile(
     rf"(?:częściej niż|maksymalnie|najwyżej|najczęściej|\braz)\s+(?:raz\s+)?(?:na|w|co)?\s*"
     rf"(?:(?P<number>{_NUMBER})\s+)?(?P<unit>miesi\w+|kwarta\w+|półrocz\w*|pół roku|rok\w*|lat\w*)", re.I)

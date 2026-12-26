@@ -79,7 +79,8 @@ def test_rent_increase_clause_is_shown_with_its_article():
     assert "art. 8a ust. 1–3" in page and "text.pdf#page=7" in page
 
 
-@pytest.mark.parametrize("name", ["okazjonalny-300-procent-czynszu", "zwykly-podwyzka-po-miesiacu"])
+@pytest.mark.parametrize("name", ["okazjonalny-300-procent-czynszu", "zwykly-podwyzka-po-miesiacu",
+                                  "zwykly-wypowiedzenie-bez-powodu"])
 def test_sample_gives_exactly_the_expected_findings(expected, name):
     want = json.loads((SYNTHETIC / f"{name}.expected.json").read_text())
     text = mask(extract_text((SYNTHETIC / f"{name}.pdf").read_bytes())).text

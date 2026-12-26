@@ -84,6 +84,13 @@ CONTRACTS = {
         DEPOSIT: "1. Najemca wpłaci Wynajmującemu kaucję w wysokości 2 500,00 zł w dniu podpisania umowy.",
         RETURN: "2. Po zakończeniu najmu Wynajmujący zwróci kaucję przelewem na konto Najemcy.",
     })),
+    "zwykly-wypowiedzenie-bez-powodu": ("UMOWA NAJMU LOKALU MIESZKALNEGO", variant({
+        BUSINESS: None,
+        "Zmiany umowy": "1. Zmiany umowy wymagają formy pisemnej pod rygorem nieważności. "
+                        "2. Każda ze stron może wypowiedzieć umowę z zachowaniem miesięcznego okresu wypowiedzenia. "
+                        "3. Wynajmujący może rozwiązać umowę ze skutkiem natychmiastowym, jeżeli Najemca zalega z czynszem "
+                        "za jeden pełny okres płatności.",
+    })),
     "zwykly-podwyzka-po-miesiacu": ("UMOWA NAJMU LOKALU MIESZKALNEGO", variant({
         BUSINESS: None,
         "2. Niezależnie od czynszu": "2. Niezależnie od czynszu Najemca pokrywa opłaty za energię elektryczną, gaz i "

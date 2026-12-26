@@ -26,6 +26,7 @@ from rental_checker.rules import check_all  # noqa: E402
 from rental_checker.verify import quote_in_contract, verify  # noqa: E402
 
 PROBLEMS = {"conflict", "check", "missing"}
+AI_RULES = ("R1", "R2")  # the other rules read the text without AI and have their own tests
 NOT_FOUND = {
     "deposit": {"status": "not_found", "amount_pln": None, "months_of_rent": None, "quote": None},
     "rent": {"status": "not_found", "amount_pln": None, "includes_other_charges": "unclear", "quote": None},
@@ -63,7 +64,7 @@ def expected_facts(case: dict) -> ContractFacts:
 
 def findings(facts: ContractFacts, case: dict, text: str) -> dict[str, str]:
     found = check_all(verify(facts, text), text, Lease(case["lease"]), Landlord(case["landlord"]))
-    return {f.rule_id: f.status.value for f in found}
+    return {f.rule_id: f.status.value for f in found if f.rule_id.startswith(AI_RULES)}
 
 
 def grade(facts: ContractFacts, case: dict) -> dict:
