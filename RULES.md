@@ -106,7 +106,7 @@ Most of UOPL is switched off for okazjonalny ([art. 19e](https://api.sejm.gov.pl
 - **Lease type uncertain (added while building):** never a likely conflict, only worth checking.
 - **Worth checking:** "important reasons" (*ważne przyczyny*) with no detail; in the other two types, any ground beyond art. 11 ust. 2 pkt 1–3
 - **Not built:** a note about fixed-term contracts that give the tenant no way out early; written form and stated reason; whether a move-in by the owner has the longer notice.
-- **Does not cover:** student dorms and hotels, which the act excludes (art. 2 ust. 1 pkt 4), and TBS and municipal flats, which also have their own rules. They may be flagged wrongly.
+- **Does not cover:** places for short stays, such as hotels and boarding houses, which the act excludes (art. 2 ust. 1 pkt 4; whether a university dorm counts is unclear), and TBS and municipal flats, which also have their own rules. They may be flagged wrongly.
 - **Exceptions:** art. 11 has longer notice periods where the landlord or close family will move in, and special protection for tenants over 75.
 
 ## R5. Missing essentials

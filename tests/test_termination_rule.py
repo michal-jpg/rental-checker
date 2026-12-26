@@ -109,6 +109,9 @@ def test_wordings_from_real_texts(text, want):
      {"R4-arrears": CHECK, "R4-notice": CONFLICT}),
     ("Umowa ulega rozwiązaniu bez oświadczenia Wynajmującego w razie niewpłacenia czynszu za kolejne dwa miesiące.",
      {"R4-arrears": CONFLICT}),
+    # From the second unseen rulings:
+    ("Rozwiązanie umowy może nastąpić jedynie za 6-miesięcznym wypowiedzeniem.", {"R4": CONFLICT}),
+    ("Wynajmującemu przysługuje prawo wypowiedzenia najmu w warunkach przewidzianych w § 14 umowy.", {"R4": OK}),
     ("Umowa może zostać wypowiedziana przez Najemcę z miesięcznym wypowiedzeniem.", {}),
     ("Najemcy przysługuje prawo wypowiedzenia umowy z miesięcznym wypowiedzeniem.", {}),
     ("Wynajmujący ma prawo podnieść opłaty z zachowaniem miesięcznego okresu wypowiedzenia.", {}),

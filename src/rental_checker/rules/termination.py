@@ -38,6 +38,7 @@ MAY_END = re.compile("|".join([
     rf"\b{LEASE}[^.;:]{{0,40}}?{CAN} {END} {WHO}",                               # Umowę może wypowiedzieć każda ze stron
     # Umowa może zostać wypowiedziana, by the landlord or without saying by whom.
     rf"\b{LEASE}[^.;:]{{0,60}}?{CAN}[^.;:]{{0,30}}?(?:wypowiedzian|rozwiązan)\w*(?!{_NEAR}{{0,40}}przez najemc)",
+    rf"\b(?:rozwiązanie|wypowiedzenie) {LEASE} może nastąpić(?!{_NEAR}{{0,40}}przez najemc)",
     rf"\b{LEASE} (?:\w+ ){{0,2}}?(?:podlega|ulega|ulegnie) rozwiązaniu(?=[^.]{{0,160}}{UNPAID})",  # ends by itself
 ]), re.I)
 # The rent, an agreement of both sides, or false statements in social housing (allowed by another act).
@@ -46,7 +47,7 @@ OTHER_TOPIC = re.compile(
     r"za zgodą (?:obu|obydwu|stron)|oświadcze\w+ (?:\w+ )?niezgodn|deklaracj", re.I)
 
 REASON = re.compile(r"jeżeli|jeśli|\bgdy|o ile|w przypadk|w razie|w sytuacj|w wypadk|przyczyn|powod|wskutek|"
-                    r"\bart\. ?\d|\bustaw|przepis|kodeks|\bgdyby|określon\w+ w|zgodnie z (?:postanowieni|zapis|umow|warunk)|na zasadach", re.I)
+                    r"\bart\. ?\d|\bustaw|przepis|kodeks|\bgdyby|(?:określon|przewidzian|wskazan)\w+ w|zgodnie z (?:postanowieni|zapis|umow|warunk)|na zasadach", re.I)
 NO_REASON = re.compile(r"bez (?:podani\w*|podawani\w*|wskaz\w*)(?: \w+)? (?:przyczyn|powod)|"
                        r"z (?:jakiejkolwiek|dowolnej|jakichkolwiek) przyczyn", re.I)
 

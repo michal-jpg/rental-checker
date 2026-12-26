@@ -4,7 +4,7 @@
 
 Upload a Polish lease before signing. The app checks it against the law and shows the exact clause, the legal article and a polite question for the landlord.
 
-**Status:** first working version. It checks four rules: the deposit limit, the deposit return, rent increases, and charges set as a multiple of the rent. A local model has been tried on 11 small checks (results below). That is far too few to call it accurate. Not legal advice, and no rule has been reviewed by a lawyer. See [RULES.md](RULES.md) and [PLAN.md](PLAN.md).
+**Status:** first working version. It checks five rules: the deposit limit, the deposit return, rent increases, when the landlord may end the lease, and charges set as a multiple of the rent. A local model has been tried on 11 small checks (results below). That is far too few to call it accurate. Not legal advice, and no rule has been reviewed by a lawyer. See [RULES.md](RULES.md) and [PLAN.md](PLAN.md).
 
 **The idea: AI reads, code checks.** The AI copies facts and quotes out of the contract. It never says whether something is legal. Ordinary tested code does that. Where the wording is regular enough, code does the reading too.
 
@@ -51,7 +51,7 @@ Then open http://127.0.0.1:8765. Set `RENTAL_CHECKER_MODEL` to try another model
 | `uv run pytest` | Rules, masking, quote checks and all pages, with a fake AI. Free. |
 | `cd e2e && npm install && npx e2e run` | The full flow in a real browser, in demo mode. Free. |
 | `RENTAL_CHECKER_AI=local uv run pytest -m live` | A real local model reads the synthetic contracts, two of them again with hidden instructions, and five other wordings. Free. |
-| `uv run pytest -m live` | The same 13 checks with Claude. Costs a little. |
+| `uv run pytest -m live` | The same 14 checks with Claude. Costs a little. |
 
 ## Results so far
 
@@ -71,7 +71,22 @@ Then open http://127.0.0.1:8765. Set `RENTAL_CHECKER_MODEL` to try another model
 - **What it can't show.** We wrote both the contracts and the rules, and used these cases to fix the code. The planned 60-contract test, with some kept aside, is the real measurement.
 - **Claude:** read one contract correctly for the first rule. Not yet tried on the second.
 
-### Rent increases: a second rule without AI
+### When the landlord may end the lease: a third rule without AI
+
+Rule R4 finds the clauses that let the landlord end the lease and checks four things: is a reason needed, how many unpaid periods are enough, how much notice there is, and whether the reasons are the ones in art. 11.
+
+| Tested on | Result |
+|---|---|
+| 79 public leases and house rules | 19 get at least one likely conflict, for example no reason needed, or two unpaid periods instead of three (used while building) |
+| 6,813 practice clauses, about other topics | 3 copies of one clause flagged, as "worth checking" |
+| 90 unseen court rulings, first frozen version | **3 of 15** problem clauses caught, no false alarms |
+| 90 more unseen rulings, second frozen version | **9 of 10** caught, 1 false alarm |
+
+The first version knew "może wypowiedzieć" (may terminate) but not "prawo do wypowiedzenia" (the right to terminate). Its own tests all passed, because they never used that wording. The second batch was downloaded only after the fix and shares no ruling with any earlier one.
+
+Read these numbers with care. The batches are small, came from different searches, retell clauses instead of quoting them, and only an AI judged them. The answer depends on which sentences a separate search picked out as clauses, so wordings that search missed are not counted. The errors from the second batch are fixed too, but not measured again. Some of the 79 are university or social housing documents, where other rules may apply.
+
+## Rent increases: a second rule without AI
 
 Rule R3 reads the notice period, frequency, form and indexation straight from the text. In a standard lease, less than three months' notice is a likely conflict with art. 8a. In the other two lease types the contract decides, so the rule only asks whether it states any conditions.
 
