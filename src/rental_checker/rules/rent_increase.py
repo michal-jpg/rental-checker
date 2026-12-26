@@ -25,15 +25,21 @@ CHANGE = r"(?:zmian|zmieni)\w*"
 INDEX = r"(?:(?:re|z)?walory|indeks)\w*"
 RENT = r"czynsz\w*"
 ABOUT = re.compile(
-    rf"\b{UP}[^.;]{{0,60}}?\b{RENT}|\b{RENT}[^.;]{{0,60}}?\b(?:{UP}|{INDEX}|(?:ulec|ulega\w*|podlega\w*) {CHANGE})|\b{INDEX}[^.;]{{0,30}}?\b{RENT}|"
+    rf"\b{UP}[^.;]{{0,60}}?\b{RENT}|\b{RENT}[^.;]{{0,60}}?\b(?:{UP}|{INDEX}|(?:ulec|ulega\w*|podlega\w*|zostać|zostanie) {CHANGE}|zmieniane przez)|\b{INDEX}[^.;]{{0,30}}?\b{RENT}|"
     rf"\b{CHANGE}(?: \w+)?(?: w)?(?: wysokości| wysokość| stawki| stawkę)? {RENT}|"
     rf"\bwypowi\w*[^.;]{{0,60}}?(?:wysokoś\w+|stawk\w+|w części dotyczącej)[^.;,]{{0,20}}?{RENT}", re.I)
 # Sentences that mention a rent change but do not say how the landlord may raise the rent.
 OTHER_TOPIC = re.compile(
-    r"zaleg|zwło|administrac|obniż|nie jest podwyż|zrzek|aneks|odszkodowa|"
-    r"\bnie (?:przewiduj|ulegni|będzie|może zostać|zostanie|podlega)\w*(?! \w* ?(?:częściej|wcześniej))|"
+    r"zaleg|zwło|administrac|obniż|nie jest podwyż|bez podwyż|zrzek|"
+    # indexing the deposit when it comes back, not the rent
+    r"\bzwróc|\bzwrac|\bzwroc|zwrotu|\bwraca|kwot\w* zwaloryzowan|zwaloryzowan\w* kwot|"
+    r"waloryzacj\w* (?:\w+ )?(?:według|ze wzrostu) (?:aktualnego )?czynszu|zabezpieczeni|dopłaty do|"
+    r"nie (?:zmienia|uprawnia)\b|\bpo (?:każdej )?(?:zmianie|podwyż)|"
+    r"odszkodowa|"
+    r"\bnie (?:przewiduj|ulega|ulegni|będzie|może zostać|zostanie|podlega)\w*(?! \w* ?(?:częściej|wcześniej))|"
     r"najemc\w* (?:może|mogą|przysługuje|ma prawo)|odmów", re.I)
 
+NO_AMENDMENT = re.compile(r"aneks", re.I)  # says how to record a change, not how the rent may rise
 DEPOSIT = re.compile(r"kaucj", re.I)  # only before or inside the match: the next clause may be about the deposit
 
 DAYS = {"day": 1, "week": 7, "month": Decimal(365) / 12}
@@ -53,7 +59,8 @@ AT_ONCE = re.compile(r"bez (?:zachowania )?(?:okresu |terminu )?(?:wypowiedzeni|
 INFORMAL = re.compile(r"\bustn|telefonicz|\bsms|e-?mail|mailow|drogą elektroniczn|poczt\w+ elektroniczn|komunikator|formie dokumentowej", re.I)
 WRITTEN = re.compile(r"pisemn|na piśmie|kwalifikowan", re.I)
 INFLATION = re.compile(rf"\b{INDEX}|inflacj|wskaźnik|\bGUS\b|Urzędu Statystycznego", re.I)
-STATUTE = re.compile(r"\bart\. \d|\bustaw|przepis\w* praw", re.I)
+# The Civil Code (k.c.) allows one month, so only a reference to another act counts.
+STATUTE = re.compile(r"\bart\. \d(?![^.;]{0,20}(?:\bk\. ?c|kodeks))|\bustaw|przepis\w* praw", re.I)
 CONDITION = re.compile(r"warunk|przypadk|w razie|jeżeli|jeśli|nie więcej|nieprzekraczaj|\d ?%|procent", re.I)
 FREELY = re.compile(r"dowoln|w każdym czasie|w każdej chwili|jednostronn|według (?:swojego |własnego )?uznania", re.I)
 
@@ -103,6 +110,8 @@ def check_rent_increase(text: str, lease: Lease, landlord: Landlord) -> list[Fin
     parts = sentences(text)
     for sentence, following in zip(parts, [*parts[1:], ""]):
         match = ABOUT.search(sentence)
+        if match and NO_AMENDMENT.search(sentence) and not (_notices(sentence) or INFLATION.search(sentence)):
+            continue
         if match and not OTHER_TOPIC.search(sentence) and not DEPOSIT.search(sentence[: match.end()]):
             # "The landlord may raise the rent:" continues in the first point of the list.
             whole = f"{sentence} {following}" if sentence.endswith(":") else sentence

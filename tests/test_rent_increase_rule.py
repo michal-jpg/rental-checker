@@ -128,6 +128,24 @@ def test_notice_written_in_the_next_sentence_is_found():
     ("O podwyżce czynszu na trzy miesiące naprzód Wynajmujący zawiadomi drogą mailową.", {"R3-form": CONFLICT}),
     ("Wynajmujący może podwyższyć czynsz:\na) z 3-miesięcznym okresem wypowiedzenia na piśmie,\nb) na koniec miesiąca.", {"R3": OK}),
     ("Wynajmujący zrzeka się prawa do podwyższenia czynszu.", {}),
+    # Missed in the unseen rulings:
+    ("Czynsz będzie waloryzowany corocznie o wskaźnik inflacji, co nie wymaga aneksu.", {"R3-indexation": CHECK}),
+    ("Czynsz będzie corocznie waloryzowany o wskaźnik GUS, niezależnie od prawa z art. 685(1) k.c.", {"R3-indexation": CHECK}),
+    ("Stawka czynszu może zostać zmieniona, o czym Wynajmujący poinformuje w adnotacji na fakturze.", {"R3": CHECK}),
+    ("Stawki czynszu są ustalane i zmieniane przez Radę Gminy.", {"R3": CHECK}),
+    ("Zmiana stawki czynszu wymaga trzymiesięcznego wypowiedzenia, a zmiana opłat za wodę nie wymaga aneksu.", {"R3": OK}),
+    # Wrong warnings on fair practice clauses, mostly about indexing the deposit:
+    ("Zwraca ją w terminie miesiąca od opróżnienia mieszkania, powiększoną o waloryzację wynikającą ze wzrostu czynszu.", {}),
+    ("Pozostałą sumę przekazuje w ciągu miesiąca, z waloryzacją liczoną według aktualnego czynszu.", {}),
+    ("Rozliczenie polega na odjęciu niezapłaconego czynszu i mediów od kwoty zwaloryzowanej.", {}),
+    ("Wypłata zwaloryzowanej kwoty, po odjęciu czynszu i opłat, przypada w ciągu miesiąca.", {}),
+    ("Kwota wraca do najemcy po waloryzacji według czynszu obowiązującego w miesiącu zwrotu.", {}),
+    ("Podwyżka czynszu nie wymaga dopłaty do kaucji, a przy zwrocie uwzględnia się jej waloryzację.", {}),
+    ("Podwyżka czynszu nie zmienia wysokości złożonego zabezpieczenia.", {}),
+    ("Czynsz za dany miesiąc nie ulega zmianie, a Właściciel może ponowić prośbę pocztą elektroniczną.", {}),
+    ("Towarzystwo aktualizuje je po każdej zmianie stawki czynszu.", {}),
+    ("Remont ścian nie uprawnia do podwyższenia czynszu.", {}),
+    ("Należy się kwota równa czynszowi z ostatniego miesiąca, bez podwyżek i kar.", {}),
     ("Wynajmujący może zmienić opłaty eksploatacyjne, gdy administracja zmieni wysokość czynszu.", {}),
 ])
 def test_wordings_from_real_texts(text, want):

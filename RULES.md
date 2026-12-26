@@ -1,8 +1,8 @@
 # Legal rules
 
-R1, R2 and R6 are built. R3 to R5 are researched but not built yet.
+R1, R2, R3 and R6 are built. R4 and R5 are researched but not built yet.
 
-- **Checked:** 2026-12-23 (R6: 2026-12-26)
+- **Checked:** 2026-12-23 (R3 and R6: 2026-12-26)
 - **Review status of every rule: NOT REVIEWED BY A LAWYER.** A review is required before any public launch.
 - This is information, not legal advice.
 
@@ -78,11 +78,17 @@ Most of UOPL is switched off for okazjonalny ([art. 19e](https://api.sejm.gov.pl
 
 - **Law, standard:** [UOPL art. 8a](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=7), [art. 9 ust. 1b](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=8)
 - **Law, other types:** [art. 19c ust. 2](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=12), [art. 19h ust. 2](https://api.sejm.gov.pl/eli/acts/DU/2023/725/text.pdf#page=13)
-- **Facts needed:** notice period, form of notice, frequency, how the increase is calculated
+- **Facts needed:** none from the AI. Code reads the notice period, form, frequency and any index from the contract text.
 - **Likely conflict (standard only):** less than 3 months' notice, no written form, or increases more often than every 6 months
 - **Worth checking (standard):** automatic indexation, for example by the GUS inflation rate
 - **Worth checking (other types):** the landlord may raise rent freely, with no stated conditions
+- **How three months are compared (added while building):** three months have 89 to 92 days, so fewer than 89 days is a likely conflict and 90 days gives no finding.
+- **No notice period found (added while building, standard):** worth checking, unless the clause refers to the act.
+- **Form (added while building):** only a clause that names another form, such as e-mail or SMS, and no written one is a likely conflict. A clause that is silent on form gives no finding.
+- **Lease type uncertain (added while building):** never a likely conflict, only worth checking.
+- **No clause on increases:** no finding. The act applies anyway to a standard lease; in the other types the rent can then not be raised.
 - **Exceptions:** charges outside the landlord's control (energy, gas, water, sewage, waste) follow different rules. A contract may set a notice period longer than 3 months.
+- **Does not cover:** the size of the increase (art. 8a ust. 4 to 4e), and TBS leases, which have their own rules and may be flagged wrongly.
 
 ## R4. Termination by the landlord
 

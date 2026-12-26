@@ -4,7 +4,7 @@
 
 Upload a Polish lease before signing. The app checks it against the law and shows the exact clause, the legal article and a polite question for the landlord.
 
-**Status:** first working version. It checks three rules: the deposit limit, the deposit return, and charges set as a multiple of the rent. A local model has been tried on 11 small checks (results below). That is far too few to call it accurate. Not legal advice, and no rule has been reviewed by a lawyer. See [RULES.md](RULES.md) and [PLAN.md](PLAN.md).
+**Status:** first working version. It checks four rules: the deposit limit, the deposit return, rent increases, and charges set as a multiple of the rent. A local model has been tried on 11 small checks (results below). That is far too few to call it accurate. Not legal advice, and no rule has been reviewed by a lawyer. See [RULES.md](RULES.md) and [PLAN.md](PLAN.md).
 
 **The idea: AI reads, code checks.** The AI copies facts and quotes out of the contract. It never says whether something is legal. Ordinary tested code does that. Where the wording is regular enough, code does the reading too.
 
@@ -51,7 +51,7 @@ Then open http://127.0.0.1:8765. Set `RENTAL_CHECKER_MODEL` to try another model
 | `uv run pytest` | Rules, masking, quote checks and all pages, with a fake AI. Free. |
 | `cd e2e && npm install && npx e2e run` | The full flow in a real browser, in demo mode. Free. |
 | `RENTAL_CHECKER_AI=local uv run pytest -m live` | A real local model reads the synthetic contracts, two of them again with hidden instructions, and five other wordings. Free. |
-| `uv run pytest -m live` | The same 12 checks with Claude. Costs a little. |
+| `uv run pytest -m live` | The same 13 checks with Claude. Costs a little. |
 
 ## Results so far
 
@@ -71,7 +71,19 @@ Then open http://127.0.0.1:8765. Set `RENTAL_CHECKER_MODEL` to try another model
 - **What it can't show.** We wrote both the contracts and the rules, and used these cases to fix the code. The planned 60-contract test, with some kept aside, is the real measurement.
 - **Claude:** read one contract correctly for the first rule. Not yet tried on the second.
 
-### Charges above the rent: a rule without AI
+### Rent increases: a second rule without AI
+
+Rule R3 reads the notice period, frequency, form and indexation straight from the text. In a standard lease, less than three months' notice is a likely conflict with art. 8a. In the other two lease types the contract decides, so the rule only asks whether it states any conditions.
+
+| Tested on | Result |
+|---|---|
+| 79 public leases and house rules | about 30 have a clause on increases; two-week, one-month and two-month notice, changes every two months and notice by e-mail alone were found |
+| 90 unseen court rulings, one run with the version frozen beforehand | 12 clauses let the rent rise without proper notice or by an index; 8 were flagged, 4 missed |
+| 6,813 practice clauses, about other topics | 35 flagged, nearly all wrongly: the rule mistook indexing the deposit for indexing the rent |
+
+The last two rows describe the frozen version. The mistakes are now fixed with a test each, so neither set can serve as a fresh test again. Twelve clauses is a small number, most of them came from commercial or municipal leases, and only an AI judged what counted. One of the 79 leases, from a social housing company (TBS), is flagged although a special rule may allow its one-month notice.
+
+## Charges above the rent: a rule without AI
 
 The trained model below missed two charges of 200% and 300% of the rent. These follow a pattern, so ordinary code finds them (rule R6). It reads the text itself, so text hidden in a contract to fool the AI can't switch it off.
 
