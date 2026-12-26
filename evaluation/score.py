@@ -62,7 +62,7 @@ def expected_facts(case: dict) -> ContractFacts:
 
 
 def findings(facts: ContractFacts, case: dict, text: str) -> dict[str, str]:
-    found = check_all(verify(facts, text), Lease(case["lease"]), Landlord(case["landlord"]))
+    found = check_all(verify(facts, text), text, Lease(case["lease"]), Landlord(case["landlord"]))
     return {f.rule_id: f.status.value for f in found}
 
 

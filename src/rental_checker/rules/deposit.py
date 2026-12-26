@@ -7,7 +7,7 @@ from decimal import Decimal
 
 from ..model import Finding, Landlord, Lease, Status
 from ..verify import VerifiedFacts
-from .common import source, type_is_uncertain
+from .common import multiple, source, type_is_uncertain
 
 TITLE = "Wysokość kaucji"
 
@@ -22,13 +22,6 @@ LIMITS = {Lease.STANDARD: 12, Lease.OKAZJONALNY: 6, Lease.INSTYTUCJONALNY: 6}
 
 def _zl(amount: Decimal) -> str:
     return f"{amount:,.2f}".replace(",", " ").replace(".", ",") + " zł"
-
-
-def _multiple(n: Decimal) -> str:
-    """8 -> "8-krotność". Says "ponad"/"prawie" when rounding would hide which side of a limit we are on."""
-    rounded = n.quantize(Decimal("0.01"))
-    prefix = "ponad " if rounded < n else "prawie " if rounded > n else ""
-    return f"{prefix}{rounded.normalize():f}-krotność".replace(".", ",")
 
 
 def check_deposit(facts: VerifiedFacts, lease: Lease, landlord: Landlord) -> Finding:
@@ -57,10 +50,10 @@ def check_deposit(facts: VerifiedFacts, lease: Lease, landlord: Landlord) -> Fin
         deposit, month = facts.deposit, facts.rent
         if facts.deposit_months is not None and deposit != facts.deposit_months * month:
             return unknown("Kwota kaucji nie zgadza się z podaną krotnością czynszu.")
-        what = f"Kaucja ({_zl(deposit)}) to {_multiple(deposit / month)} miesięcznego czynszu ({_zl(month)})."
+        what = f"Kaucja ({_zl(deposit)}) to {multiple(deposit / month)} miesięcznego czynszu ({_zl(month)})."
     elif facts.deposit_months is not None:
         deposit, month = facts.deposit_months, Decimal(1)
-        what = f"Kaucja to {_multiple(deposit)} miesięcznego czynszu."
+        what = f"Kaucja to {multiple(deposit)} miesięcznego czynszu."
     else:
         return unknown("Nie udało się potwierdzić wysokości kaucji w tekście umowy.")
 

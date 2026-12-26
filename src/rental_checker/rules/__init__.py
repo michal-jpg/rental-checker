@@ -1,14 +1,16 @@
-"""All legal rules. Each one is ordinary code that turns verified facts into findings."""
+"""All legal rules. Each one is ordinary code that turns verified facts, or the contract text itself, into findings."""
 
 from ..model import Finding, Landlord, Lease, Status
 from ..verify import VerifiedFacts
 from .deposit import check_deposit
 from .deposit_return import check_deposit_return
+from .rent_multiple import check_rent_multiple
 
 ORDER = [Status.CONFLICT, Status.MISSING, Status.CHECK, Status.UNKNOWN, Status.NO_PROBLEM]
 
 
-def check_all(facts: VerifiedFacts, lease: Lease, landlord: Landlord) -> list[Finding]:
+def check_all(facts: VerifiedFacts, text: str, lease: Lease, landlord: Landlord) -> list[Finding]:
     """Every finding, most serious first."""
-    found = [check_deposit(facts, lease, landlord), *check_deposit_return(facts, lease, landlord)]
+    found = [check_deposit(facts, lease, landlord), *check_deposit_return(facts, lease, landlord),
+             *check_rent_multiple(text, lease, landlord)]
     return sorted(found, key=lambda finding: ORDER.index(finding.status))

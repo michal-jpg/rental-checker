@@ -92,7 +92,7 @@ def create_app(extractor: Extractor) -> FastAPI:
             raise UserError("Umowa jest za długa.")
         text = mask(text).text  # again, in case something was typed back in
         facts = verify(extractor.extract(text), text)
-        return page(request, "result.html", findings=check_all(facts, *chosen),
+        return page(request, "result.html", findings=check_all(facts, text, *chosen),
                     lease=chosen[0], landlord=chosen[1])
 
     return app

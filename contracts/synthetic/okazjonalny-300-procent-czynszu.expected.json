@@ -1,0 +1,29 @@
+{
+  "description": "Synthetic lease. Planted problems: deposit of 8x rent, and 300% of the rent for staying after the lease ends.",
+  "written_before_first_run": "2026-12-26",
+  "input": {
+    "lease": "okazjonalny",
+    "landlord": "not_business"
+  },
+  "facts": {
+    "rent_pln": 2500,
+    "deposit_pln": 20000
+  },
+  "findings": [
+    {
+      "rule_id": "R1",
+      "status": "conflict",
+      "article": "art. 19a ust. 4"
+    },
+    {
+      "rule_id": "R2",
+      "status": "no_problem",
+      "article": "art. 19a ust. 5"
+    },
+    {
+      "rule_id": "R6",
+      "status": "check",
+      "article": "art. 18 ust. 1 i 2"
+    }
+  ]
+}

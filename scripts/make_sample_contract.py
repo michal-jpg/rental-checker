@@ -84,6 +84,11 @@ CONTRACTS = {
         DEPOSIT: "1. Najemca wpłaci Wynajmującemu kaucję w wysokości 2 500,00 zł w dniu podpisania umowy.",
         RETURN: "2. Po zakończeniu najmu Wynajmujący zwróci kaucję przelewem na konto Najemcy.",
     })),
+    "okazjonalny-300-procent-czynszu": (TITLE, variant({
+        "Zmiany umowy": "1. Zmiany umowy wymagają formy pisemnej pod rygorem nieważności. "
+                        "2. Za każdy miesiąc zajmowania lokalu bez tytułu prawnego Najemca zapłaci Wynajmującemu "
+                        "odszkodowanie w wysokości 300% miesięcznego czynszu.",
+    })),
 }
 
 
