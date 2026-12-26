@@ -1,3 +1,5 @@
 2026-12-24 03:37  clauses  keyword rules
 2026-12-25 08:55  final test  HerBERT 4 voting models
 2026-12-25 08:55  final test  HerBERT sketchy.safetensors
+2026-12-26 06:36  final test  HerBERT 4 voting models
+2026-12-26 06:37  comparison after the final test  HerBERT round-1 voters, their own limit 0.5

@@ -170,7 +170,6 @@ Three runs for each row, all scored on the same clauses:
 - The development clauses use more obvious wording, so the new wordings are the more honest number.
 - Earlier learning curve, one run each: 102, 203 and 406 wordings found 16, 17 and 25 of 46. False alarms did not fall (8, 12 and 9 of 50). The smallest run also had half the practice steps.
 - Highlights are weak. In new wordings it flags, they share about 74% of their words with the right ones; marking the entire clause would score about 65%.
-- The locked clauses are saved for the final model.
 
 #### Real leases
 
@@ -265,7 +264,40 @@ The final setup is four models that vote and warn above 50%, fixed before the fi
 
 The sealed clauses have now been read, so they can't be used as a final test again. About ten of the added practice wordings share a stock phrase of 6 to 8 words with a check. Leaving out every clause affected changes no result by more than one clause.
 
-To repeat it (about 3.7 GB of disk for the models and library, and roughly an hour on an M4 Mac):
+#### Second round: real leases, and a new sealed test
+
+The target was written down first, in `evaluation/TARGET.md`: on unseen court rulings, find at least 95% of the sketchy clauses and flag at most 5% of the fair ones. This round uses 68 real leases and rulings for practice and checking (links and labels only, no lease text in the repo). The score now also counts real leases, so it can't be compared with the first table. Every try is in `training/autoresearch_2.tsv`.
+
+| Kept change | Score |
+|---|---|
+| Starting point: the data of the first round | 0.557 |
+| Real leases: their traps three times, 1,500 fair clauses | 0.789 |
+| Long clauses with the bad part buried (`clause_long.py`) | 0.802 |
+| All 3,400 fair clauses of the real leases | 0.820 |
+| Two readings must agree (R-Drop) | 0.832 |
+| 399 pairs aimed at the remaining mistakes (`clause_dry.py`) | 0.875 |
+
+Judging by the most suspicious word, more copies of real traps, and 7 rounds instead of 5 were tried and dropped. Four models vote and warn above 15%. That limit was chosen on validation and committed before the sealed test, `evaluation/court_sealed_2.json`: 97 clauses that both AI labellers agreed on. It was scored once:
+
+| | Found | False alarms |
+|---|---|---|
+| Target | at least 22 of 23 | at most 3 of 74 |
+| **New model** | **19 of 23 (83%)** | **3 of 74 (4%)** |
+| First-round model, scored afterwards for comparison | 17 of 23 (74%) | 3 of 74 (4%) |
+
+**The target is missed: false alarms pass, finding traps does not.** What to know about these numbers:
+
+- Plain accuracy is 90 of 97 (93%). It doesn't decide, because most clauses are fair.
+- With 23 traps, the true share found could be anywhere from about 61% to 95%.
+- **The proven gain over the first round is small**, two more traps, which could be luck. The validation gain is larger, but the last pairs were written after reading validation mistakes, so that score flatters the model.
+- The misses: two charges of 200% and 300% of the rent (one for staying after the lease ends), immediate access that covers routine inspections as well as emergencies, and a total smoking ban. One of my practice pairs calls a smoking ban fair, while the sealed labels call one sketchy. That definition has to be settled.
+- The false alarms: a rent discount for wallpapering, double statutory interest, and a deposit returned without interest.
+- On the real leases kept for checking, it finds 46 of 60 traps and flags 30 of 1,321 fair clauses. In a real lease most clauses are fair, so even then about four warnings in ten are wrong.
+- All labels were made by AI. No lawyer has checked them.
+
+It is still **not used in the app**. These sealed clauses have now been read too, so the next final test needs new rulings.
+
+To repeat it (about 3.7 GB of disk for the models and library, and roughly four hours on an M4 Mac):
 
 ```bash
 uv venv training/.venv && uv pip install --python training/.venv/bin/python -r training/requirements.txt
