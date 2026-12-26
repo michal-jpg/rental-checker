@@ -23,6 +23,7 @@ class Status(StrEnum):
     CONFLICT = "conflict"      # breaks a clear rule; only code may say this
     CHECK = "check"            # unclear or depends on something we don't know
     MISSING = "missing"        # something important is not in the contract
+    PRACTICE = "practice"      # good advice the law doesn't ask for, so it has no legal source
     UNKNOWN = "unknown"        # a fact is missing or could not be verified
     NO_PROBLEM = "no_problem"  # this one rule found nothing; never means "safe"
 

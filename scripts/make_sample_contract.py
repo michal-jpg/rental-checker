@@ -62,6 +62,7 @@ def variant(changes: dict[str, str | None]) -> list[str]:
     return result
 
 
+ENDING = "Zmiany umowy wymagają formy pisemnej pod rygorem nieważności."
 DEPOSIT, RETURN = "1. Najemca wpłaci", "2. Kaucja zostanie"
 BUSINESS = "2. Wynajmujący oświadcza, że nie prowadzi"
 CONTRACTS = {
@@ -78,6 +79,14 @@ CONTRACTS = {
         DEPOSIT: "1. Najemca wpłaci Wynajmującemu kaucję w wysokości 2 500,00 zł w dniu podpisania umowy.",
         RETURN: "2. Kaucja podlega zwrotowi w ciągu 30 dni od dnia opróżnienia lokalu, po potrąceniu "
                 "zaległego czynszu i opłat należnych od Najemcy.",
+        "Zmiany umowy": f"1. {ENDING} 2. Przy przekazaniu kluczy strony zanotują stan liczników i podpiszą spis "
+                        "wyposażenia mieszkania. 3. Do umowy dołączono akt notarialny, w którym Najemca poddał się "
+                        "egzekucji i zobowiązał się opróżnić lokal.",
+    })),
+    "okazjonalny-bez-zalacznikow": (TITLE, variant({
+        "Umowa zostaje zawarta": "Umowa zostaje zawarta na czas nieoznaczony, począwszy od 1 lutego 2027 r.",
+        "1. Czynsz najmu": "1. Najemca będzie płacić Wynajmującemu czynsz najmu.",
+        "Zmiany umowy": f"1. {ENDING} 2. Do umowy dołączono akt notarialny, w którym Najemca poddał się egzekucji.",
     })),
     "zwykly-brak-terminu-zwrotu": ("UMOWA NAJMU LOKALU MIESZKALNEGO", variant({
         BUSINESS: None,

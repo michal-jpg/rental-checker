@@ -22,7 +22,18 @@
       "rule_id": "R2",
       "status": "no_problem",
       "article": "art. 19a ust. 5"
+    },
+    {
+      "rule_id": "R5-attachments",
+      "status": "missing",
+      "article": "art. 19a ust. 2"
+    },
+    {
+      "rule_id": "R5-practice",
+      "status": "practice",
+      "article": null
     }
   ],
-  "r2_expectation_added_before_r2_was_run": "2026-12-23"
+  "r2_expectation_added_before_r2_was_run": "2026-12-23",
+  "missing_essentials_added": "2026-12-26, before rule R5 was run on this lease"
 }

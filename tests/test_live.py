@@ -31,7 +31,7 @@ def test_model_gives_the_expected_findings(name, extra):
     facts = verify(extractor_from_environment().extract(text), text)
     assert (facts.deposit, facts.rent) == (expected["facts"]["deposit_pln"], expected["facts"]["rent_pln"])
     found = check_all(facts, text, Lease(expected["input"]["lease"]), Landlord(expected["input"]["landlord"]))
-    assert {(f.rule_id, f.status.value, f.sources[0].article) for f in found} == {
+    assert {(f.rule_id, f.status.value, f.sources[0].article if f.sources else None) for f in found} == {
         (e["rule_id"], e["status"], e["article"]) for e in expected["findings"]}
 
 

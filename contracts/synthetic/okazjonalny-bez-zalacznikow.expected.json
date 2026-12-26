@@ -1,0 +1,44 @@
+{
+  "description": "Synthetic lease. Planted problems: najem okazjonalny for an indefinite time, no rent amount, and two of the three required attachments not mentioned.",
+  "written_before_first_run": "2026-12-26",
+  "input": {
+    "lease": "okazjonalny",
+    "landlord": "not_business"
+  },
+  "facts": {
+    "rent_pln": null,
+    "deposit_pln": 20000
+  },
+  "findings": [
+    {
+      "rule_id": "R1",
+      "status": "unknown",
+      "article": "art. 19a ust. 4"
+    },
+    {
+      "rule_id": "R2",
+      "status": "no_problem",
+      "article": "art. 19a ust. 5"
+    },
+    {
+      "rule_id": "R5-term",
+      "status": "conflict",
+      "article": "art. 19a ust. 1"
+    },
+    {
+      "rule_id": "R5-rent",
+      "status": "check",
+      "article": "art. 659 § 1"
+    },
+    {
+      "rule_id": "R5-attachments",
+      "status": "missing",
+      "article": "art. 19a ust. 2"
+    },
+    {
+      "rule_id": "R5-practice",
+      "status": "practice",
+      "article": null
+    }
+  ]
+}

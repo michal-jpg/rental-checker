@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Wynik{% endblock %}
-{% set labels = {"conflict": "Prawdopodobna sprzeczność z prawem", "missing": "Brakuje w umowie", "check": "Warto sprawdzić", "unknown": "Nie udało się ustalić", "no_problem": "Bez uwag w tym punkcie"} %}
+{% set labels = {"conflict": "Prawdopodobna sprzeczność z prawem", "missing": "Nie znaleźliśmy w tym pliku", "check": "Warto sprawdzić", "unknown": "Nie udało się ustalić", "practice": "Dobra praktyka, nie wymóg prawa", "no_problem": "Bez uwag w tym punkcie"} %}
 {% block main %}
 <h1>Wynik</h1>
-<p class="lead">{{ leases[lease][0] }}. Wynajmujący: {{ landlords[landlord][0] | lower }}. Sprawdziliśmy tylko kaucję, podwyżki czynszu, wypowiedzenie przez wynajmującego i opłaty podane jako wielokrotność czynszu, nie całą umowę. O podwyżkach, wypowiedzeniu i opłatach piszemy tylko wtedy, gdy znajdziemy o nich zapis.</p>
+<p class="lead">{{ leases[lease][0] }}. Wynajmujący: {{ landlords[landlord][0] | lower }}. Sprawdziliśmy tylko kaucję, podwyżki czynszu, wypowiedzenie przez wynajmującego, opłaty podane jako wielokrotność czynszu i to, czy są podstawowe elementy, nie całą umowę. O podwyżkach, wypowiedzeniu i opłatach piszemy tylko wtedy, gdy znajdziemy o nich zapis.</p>
 {% for finding in findings %}
 <article class="finding {{ finding.status.value }}">
   <p class="status">{{ labels[finding.status.value] }}</p>
@@ -11,10 +11,10 @@
   <p>{{ finding.explanation | amounts }}</p>
   {% if finding.quotes %}<h3>Z umowy</h3>
   {% for quote in finding.quotes %}<blockquote>{{ quote | amounts }}</blockquote>{% endfor %}{% endif %}
-  <h3>Podstawa prawna</h3>
+  {% if finding.sources %}<h3>Podstawa prawna</h3>
   <ul class="sources">{% for s in finding.sources %}
     <li><a href="{{ s.url }}" target="_blank" rel="noreferrer">{{ s.article }}</a> ({{ s.applies_to }})<small>{{ s.act }}. Sprawdzono {{ s.checked_on }}.</small></li>{% endfor %}
-  </ul>
+  </ul>{% endif %}
   {% if finding.question %}<h3>O co zapytać wynajmującego</h3>
   <p class="question">{{ finding.question }}</p>{% endif %}
 </article>

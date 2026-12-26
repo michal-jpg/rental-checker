@@ -57,7 +57,7 @@ def test_every_finding_is_shown_with_the_most_serious_first():
     ai = FakeExtractor(make_facts(5000, 2500, deposit_quote="Kaucja wynosi 5 000 zł", rent_quote="Czynsz wynosi 2 500 zł",
                                   returned=make_return(3, "months", quote=text[44:-1].strip())))
     page = client_for(ai).post("/wynik", data={"text": text, "lease": "standard", "landlord": "unsure"}).text
-    assert page.count("<article") == 2
+    assert page.count("<article") == 5  # with the missing essentials
     assert page.index("Zwrot kaucji") < page.index("Wysokość kaucji")
 
 
@@ -80,13 +80,21 @@ def test_rent_increase_clause_is_shown_with_its_article():
 
 
 @pytest.mark.parametrize("name", ["okazjonalny-300-procent-czynszu", "zwykly-podwyzka-po-miesiacu",
-                                  "zwykly-wypowiedzenie-bez-powodu"])
+                                  "zwykly-wypowiedzenie-bez-powodu", "okazjonalny-bez-zalacznikow"])
 def test_sample_gives_exactly_the_expected_findings(expected, name):
     want = json.loads((SYNTHETIC / f"{name}.expected.json").read_text())
     text = mask(extract_text((SYNTHETIC / f"{name}.pdf").read_bytes())).text
     found = check_all(verify(sample_facts(expected), text), text, Lease(want["input"]["lease"]), Landlord(want["input"]["landlord"]))
-    assert {(f.rule_id, f.status.value, f.sources[0].article) for f in found} == {
+    assert {(f.rule_id, f.status.value, f.sources[0].article if f.sources else None) for f in found} == {
         (e["rule_id"], e["status"], e["article"]) for e in want["findings"]}
+
+
+def test_good_practice_is_shown_without_a_legal_basis():
+    page = client_for(FakeExtractor(make_facts(deposit_status="not_found", rent_status="not_found"))).post(
+        "/wynik", data={"text": "Umowa.", "lease": "standard", "landlord": "unsure"}).text
+    advice = next(a for a in page.split("<article")[1:] if "Co jeszcze warto zapisać" in a)
+    assert "Dobra praktyka, nie wymóg prawa" in advice and "Podstawa prawna" not in advice
+    assert page.count("Nie znaleźliśmy w tym pliku</p>") == 2  # core elements and the handover protocol
 
 
 def test_same_contract_as_a_standard_lease_has_no_conflict(sample_pdf, expected):

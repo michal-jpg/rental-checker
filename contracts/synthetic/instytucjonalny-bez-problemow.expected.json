@@ -19,6 +19,12 @@
       "rule_id": "R2",
       "status": "no_problem",
       "article": "art. 19f ust. 6"
+    },
+    {
+      "rule_id": "R5",
+      "status": "no_problem",
+      "article": "art. 659 § 1"
     }
-  ]
+  ],
+  "missing_essentials_added": "2026-12-26, before rule R5 was run on this lease"
 }
