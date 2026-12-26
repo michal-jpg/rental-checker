@@ -71,12 +71,21 @@ def test_charge_above_the_rent_is_found_even_if_the_ai_says_nothing():
     assert "art. 18 ust. 1 i 2" in page and "text.pdf#page=11" in page
 
 
-def test_sample_with_a_triple_rent_charge_gives_exactly_the_expected_findings(expected):
-    want = json.loads((SYNTHETIC / "okazjonalny-300-procent-czynszu.expected.json").read_text())["findings"]
-    text = mask(extract_text((SYNTHETIC / "okazjonalny-300-procent-czynszu.pdf").read_bytes())).text
-    found = check_all(verify(sample_facts(expected), text), text, Lease.OKAZJONALNY, Landlord.NOT_BUSINESS)
+def test_rent_increase_clause_is_shown_with_its_article():
+    text = "Wynajmujący może podwyższyć czynsz z dwumiesięcznym wypowiedzeniem."
+    page = client_for(FakeExtractor(make_facts(deposit_status="not_found", rent_status="not_found"))).post(
+        "/wynik", data={"text": text, "lease": "standard", "landlord": "unsure"}).text
+    assert "Termin podwyżki czynszu" in page and text in page
+    assert "art. 8a ust. 1–3" in page and "text.pdf#page=7" in page
+
+
+@pytest.mark.parametrize("name", ["okazjonalny-300-procent-czynszu", "zwykly-podwyzka-po-miesiacu"])
+def test_sample_gives_exactly_the_expected_findings(expected, name):
+    want = json.loads((SYNTHETIC / f"{name}.expected.json").read_text())
+    text = mask(extract_text((SYNTHETIC / f"{name}.pdf").read_bytes())).text
+    found = check_all(verify(sample_facts(expected), text), text, Lease(want["input"]["lease"]), Landlord(want["input"]["landlord"]))
     assert {(f.rule_id, f.status.value, f.sources[0].article) for f in found} == {
-        (e["rule_id"], e["status"], e["article"]) for e in want}
+        (e["rule_id"], e["status"], e["article"]) for e in want["findings"]}
 
 
 def test_same_contract_as_a_standard_lease_has_no_conflict(sample_pdf, expected):

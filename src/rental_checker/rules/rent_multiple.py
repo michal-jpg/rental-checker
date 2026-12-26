@@ -8,8 +8,8 @@ import re
 from decimal import Decimal
 
 from ..model import Finding, Landlord, Lease, Status
-from ..verify import MAX_QUOTE
 from .common import KC, KC_PDF, multiple, source, type_is_uncertain
+from .text import quote_around, sentences
 
 CHECKED = "2026-12-26"
 OVERSTAY = source("art. 18 ust. 1 i 2", 11, "wszystkie rodzaje najmu", CHECKED)
@@ -46,16 +46,6 @@ NOT_A_CHARGE = re.compile(r"egzekucj|art\. 777|przekr[ao]cz\w*(?: \w+)?\s*$|zale
 LIMIT = re.compile(r"(?:co najmniej|do kwoty|do wysokości)\s*$", re.I)  # but "up to 3 rents" for staying is still a charge
 OTHER_PERIOD = re.compile(r"okresow|tygodniow|odset", re.I)
 
-HEADING = re.compile(r"^(\s*§[^\n]{0,60}[^.;,\s])[ \t]*\n(?=\s*(?:\d{1,2}[.)]|[A-ZĄĆĘŁŃÓŚŹŻ]))", re.M)
-SENTENCE_END = re.compile(r"(?<=[.;])\s+(?=§|\d{1,2}[.)]\s|[a-z]\)\s|[A-ZĄĆĘŁŃÓŚŹŻ])|\n\s*(?=§|\d{1,2}[.)]\s|[a-z]\)\s|[-•–]\s)")
-NUMBERING = re.compile(r"^(?:§\s*\d+\.?\s*|\d{1,2}[.)]\s+|[a-z]\)\s+|[-•–]\s+)+")
-
-
-def _sentences(text: str) -> list[str]:
-    parts = SENTENCE_END.split(HEADING.sub(r"\1.\n", text))
-    return [NUMBERING.sub("", " ".join(part.split())) for part in parts]
-
-
 def _size(match: re.Match, sentence: str) -> tuple[Decimal, bool]:
     """How many monthly rents, and whether that is a daily percentage added up over a month."""
     groups = match.groupdict()
@@ -87,21 +77,11 @@ def _charges(sentence: str) -> list[tuple[str, Decimal, bool, re.Match]]:
     return found
 
 
-def _quote(sentence: str, match: re.Match) -> str:
-    """The whole sentence, or whole words around the match if the sentence is too long to quote."""
-    if len(sentence) <= MAX_QUOTE:
-        return sentence
-    start, end = max(0, match.start() - 250), min(len(sentence), match.end() + 250)
-    start = sentence.index(" ", start) + 1 if start else 0
-    end = sentence.rindex(" ", 0, end) if end < len(sentence) else end
-    return sentence[start:end]
-
-
 def check_rent_multiple(text: str, lease: Lease, landlord: Landlord) -> list[Finding]:
     by_kind: dict[str, list] = {"stays": [], "penalty": []}
-    for sentence in _sentences(text):
+    for sentence in sentences(text):
         for kind, size, daily, match in _charges(sentence):
-            by_kind[kind].append((size, daily, _quote(sentence, match)))
+            by_kind[kind].append((size, daily, quote_around(sentence, match)))
 
     def finding(kind: str, rule_id: str, title: str, why: str, sources: tuple, question: str) -> list[Finding]:
         if not by_kind[kind]:

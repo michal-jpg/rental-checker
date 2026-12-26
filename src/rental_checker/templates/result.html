@@ -3,7 +3,7 @@
 {% set labels = {"conflict": "Prawdopodobna sprzeczność z prawem", "missing": "Brakuje w umowie", "check": "Warto sprawdzić", "unknown": "Nie udało się ustalić", "no_problem": "Bez uwag w tym punkcie"} %}
 {% block main %}
 <h1>Wynik</h1>
-<p class="lead">{{ leases[lease][0] }}. Wynajmujący: {{ landlords[landlord][0] | lower }}. Sprawdziliśmy tylko kaucję i opłaty podane jako wielokrotność czynszu, nie całą umowę.</p>
+<p class="lead">{{ leases[lease][0] }}. Wynajmujący: {{ landlords[landlord][0] | lower }}. Sprawdziliśmy tylko kaucję, podwyżki czynszu i opłaty podane jako wielokrotność czynszu, nie całą umowę. O podwyżkach i opłatach piszemy tylko wtedy, gdy znajdziemy o nich zapis.</p>
 {% for finding in findings %}
 <article class="finding {{ finding.status.value }}">
   <p class="status">{{ labels[finding.status.value] }}</p>

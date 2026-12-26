@@ -1,0 +1,29 @@
+{
+  "description": "Synthetic lease. Planted problem: the rent may be raised with one month's notice instead of three.",
+  "written_before_first_run": "2026-12-26",
+  "input": {
+    "lease": "standard",
+    "landlord": "not_business"
+  },
+  "facts": {
+    "rent_pln": 2500,
+    "deposit_pln": 20000
+  },
+  "findings": [
+    {
+      "rule_id": "R1",
+      "status": "no_problem",
+      "article": "art. 6 ust. 1"
+    },
+    {
+      "rule_id": "R2",
+      "status": "no_problem",
+      "article": "art. 6 ust. 4"
+    },
+    {
+      "rule_id": "R3",
+      "status": "conflict",
+      "article": "art. 8a ust. 1–3"
+    }
+  ]
+}
