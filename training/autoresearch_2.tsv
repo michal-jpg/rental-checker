@@ -6,3 +6,8 @@ score	seeds	court	leases	formal	new wordings	found at 5% false	together	minutes	
 0.813	0.816/0.811	0.910	0.645	0.984	0.932	88%	0.818	59.9	no	lease_traps=6	real traps six times
 0.824	0.811/0.837	0.932	0.652	0.962	0.941	93%	0.842	57.9	no	pool=max	judge by the most suspicious word
 0.832	0.844/0.820	0.907	0.695	0.993	0.917	85%	0.838	113.4	yes	rdrop=1	two readings must agree
+0.836	0.842/0.831	0.930	0.680	0.994	0.930	87%	0.844	96.7	no	pool=max	most suspicious word, with the double reading
+0.875	0.878/0.871	0.966	0.738	0.996	0.932	93%	0.883	123.4	yes	dry=1	dry and retold clauses, aimed at the misses
+0.853	0.853	0.943	0.706	0.997	0.937	96%	0.853	64.3	no	first=4 seeds=1	the kept setup with a fourth seed
+0.859	0.856/0.862	0.962	0.701	0.987	0.953	95%	0.881	111.6	no	pool=max	most suspicious word, with the new pairs
+0.868	0.871/0.865	0.957	0.729	0.996	0.942	94%	0.879	149.7	no	epochs=7	two more rounds, with the new pairs

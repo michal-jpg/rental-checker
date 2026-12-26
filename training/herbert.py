@@ -32,7 +32,7 @@ SAVED = [HERE / "models" / f"sketchy-{n}.safetensors" for n in range(1, VOTERS +
 LABELS = [None, *exam.TYPES]  # 0 means fair
 DEVICE = "mps" if torch.backends.mps.is_available() else "cpu"
 BATCH = 16
-WARN_ABOVE = 0.5  # chosen on the validation rulings and leases: about 4% of their fair clauses are flagged
+WARN_ABOVE = 0.15  # the lowest of the limits tried that flags at most 5% of the fair clauses in the validation rulings (4 of 92)
 MARK_ABOVE = 0.1  # chosen on the new practice wordings, not on the test
 
 

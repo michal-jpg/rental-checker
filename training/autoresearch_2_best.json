@@ -19,16 +19,17 @@
   "average": 0.0,
   "extra": 1,
   "long": 1,
+  "dry": 1,
   "lease_traps": 3,
   "lease_fair": 3400,
   "half": 0,
   "seeds": 2,
   "first": 1
  },
- "score": 0.8317229897344105,
+ "score": 0.8745162409699581,
  "seeds": [
-  0.8435871570941812,
-  0.8198588223746397
+  0.8783447391924145,
+  0.8706877427475017
  ],
- "note": "two readings must agree"
+ "note": "dry and retold clauses, aimed at the misses"
 }
